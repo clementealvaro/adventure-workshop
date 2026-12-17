@@ -49,7 +49,12 @@ function build(dir, opts) {
   let report = null;
   if (!problems.length) {
     const world = AW.compile(def);
-    report = AW.explore(world, { limit: opts.limit || 200000 });
+    const exOpts = Object.assign({ limit: opts.limit || 200000 }, (def.testing && def.testing.explore) || {});
+    report = AW.explore(world, exOpts);
+    if (exOpts.drop === false) {
+      warnings.push('busca sem LARGAR: largar é seguro só porque nenhum item exigido por saída pode ser largado');
+      for (const id of report.dropRisks) problems.push(`item "${id}" é exigido por uma saída e pode ser largado (risco de softlock)`);
+    }
     if (report.truncated) warnings.push(`exploração truncada em ${report.states} estados: cobertura parcial`);
     for (const e of report.missingEndings) problems.push(`final inalcançável: ${e}`);
     if (report.softlocks.length) problems.push(`${report.softlocks.length} estado(s) sem caminho para nenhum final (softlock)`);

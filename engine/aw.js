@@ -337,7 +337,10 @@
         if (!dirNames.has(dir)) err(ep, `direção desconhecida (use ${[...dirNames].join(', ')})`);
         const to = typeof ex === 'string' ? ex : ex && ex.to;
         if (!isLoc(to)) err(ep, `destino inexistente "${to}"`);
-        if (ex && typeof ex === 'object') checkCond(ex.when, ep + '.when');
+        if (ex && typeof ex === 'object') {
+          checkCond(ex.when, ep + '.when');
+          if (ex.else != null) checkText(ex.else, ep + '.else');
+        }
       }
     }
 
@@ -367,6 +370,7 @@
     }
 
     // regras
+    const freeform = new Set(((def.lexicon && def.lexicon.freeform) || []));
     const knownVerbs = new Set([...Object.keys(DEFAULT_VERBS), ...Object.keys((def.lexicon && def.lexicon.verbs) || {})]);
     const ruleIds = new Set();
     asArray(rules).forEach((r, i) => {
@@ -382,9 +386,16 @@
         const vs = asArray(r.verb);
         if (!vs.length) err(p + '.verb', 'obrigatório (ou use "on")');
         for (const v of vs) if (!knownVerbs.has(v)) err(p + '.verb', `verbo desconhecido "${v}" (declare em lexicon.verbs)`);
-        if (r.object && !isItem(r.object)) err(p + '.object', `item inexistente "${r.object}"`);
+        for (const o of asArray(r.object)) if (!isItem(o)) err(p + '.object', `item inexistente "${o}"`);
+        if (r.text != null) checkText(r.text, p + '.text');
+        if (r.else != null) checkText(r.else, p + '.else');
         if (r.with && !isItem(r.with)) err(p + '.with', `item inexistente "${r.with}"`);
         if (r.with && !r.object) err(p + '.with', '"with" exige "object"');
+        if (r.literal != null) {
+          if (typeof r.literal !== 'string' || !normalize(r.literal)) err(p + '.literal', 'deve ser texto não vazio');
+          if (r.object) err(p + '.literal', '"literal" não combina com "object"');
+          for (const v of vs) if (!freeform.has(v)) err(p + '.literal', `verbo "${v}" não está em lexicon.freeform`);
+        }
         if (r.at && !isLoc(r.at)) err(p + '.at', `local inexistente "${r.at}"`);
       }
       checkCond(r.when, p + '.when');
@@ -399,6 +410,7 @@
     for (const [v, forms] of Object.entries(lexVerbs)) {
       if (!Array.isArray(forms)) err('lexicon.verbs.' + v, 'deve ser lista de formas');
     }
+    for (const v of freeform) if (!knownVerbs.has(v)) err('lexicon.freeform', `verbo desconhecido "${v}"`);
 
     // finais: cada um com arte exclusiva (OBR-09)
     const locArts = new Set();
@@ -477,7 +489,13 @@
     const dirMap = {};
     for (const [canon, forms] of Object.entries(DEFAULT_DIRECTIONS)) for (const f of forms) dirMap[normalize(f)] = canon;
 
-    world._lex = { verbs: verbMap, dirs: dirMap };
+    world._lex = {
+      verbs: verbMap,
+      dirs: dirMap,
+      freeform: new Set((def.lexicon && def.lexicon.freeform) || []),
+      // Palavras que o parser descarta nesta aventura ("amarrar meia no ROSTO").
+      ignore: new Set(((def.lexicon && def.lexicon.ignore) || []).map(normalize))
+    };
 
     // Itens: defaults e vocabulário normalizado.
     for (const [id, it] of Object.entries(world.items || {})) {
@@ -570,7 +588,14 @@
     const loose = visibleItems(world, s).filter(id => s.items[id] === s.location && world.items[id].listed);
     if (loose.length) out.push(fill(world.messages.youSee, { list: listJoin(loose.map(id => world.items[id].name)) }));
     if (loc.showExits !== false) {
-      const ex = openExits(world, s);
+      // Uma direção por destino: "fora" e "leste" para o mesmo lugar viram só a primeira.
+      const dests = new Set();
+      const ex = openExits(world, s).filter(d => {
+        const to = exitOf(loc, d).to;
+        if (dests.has(to)) return false;
+        dests.add(to);
+        return true;
+      });
       out.push(ex.length ? fill(world.messages.exits, { list: listJoin(ex) }) : world.messages.noExits);
     }
     return { title: loc.name, text: out.filter(Boolean) };
@@ -640,12 +665,12 @@
     return { kind: 'missing' };
   }
 
-  function splitPhrases(toks) {
+  function splitPhrases(toks, ignore) {
     const direct = [];
     const indirect = [];
     let cur = direct;
     for (const t of toks) {
-      if (STOP.has(t)) continue;
+      if (STOP.has(t) || (ignore && ignore.has(t))) continue;
       if (PREPS.has(t)) { if (cur === direct && direct.length) cur = indirect; continue; }
       cur.push(t);
     }
@@ -677,8 +702,15 @@
 
     if (verb === 'ir') return parseGo(world, s, rest);
 
+    // Verbos de texto livre ("digitar 9402", "dizer abracadabra"): a frase vai
+    // crua para as regras, sem resolver objeto.
+    if (lx.freeform.has(verb)) {
+      const lit = rest.filter(t => !STOP.has(t) && !PREPS.has(t)).join('');
+      return { kind: 'intent', verb, object: null, with: null, literal: lit };
+    }
+
     // "olhar X" = examinar X; "olhar" sozinho = descrever o lugar.
-    const { direct, indirect } = splitPhrases(rest);
+    const { direct, indirect } = splitPhrases(rest, lx.ignore);
     if (verb === 'olhar' && direct.some(t => !AROUND.has(t))) verb = 'examinar';
     if (META_VERBS.has(verb) && verb !== 'olhar') return { kind: 'intent', verb };
     if (verb === 'olhar') return { kind: 'intent', verb };
@@ -713,7 +745,9 @@
         const names = asArray(ex.aliases).concat(asArray(world.locations[ex.to].nouns)).map(words);
         if (names.some(nw => nw.length && nw.every(w => content.includes(w) || content.includes(w + 's')))) matches.push(d);
       }
-      if (matches.length === 1) return { kind: 'intent', verb: 'ir', dir: matches[0] };
+      // Várias direções para o mesmo destino ("norte" e "dentro" dão na oficina) não são ambiguidade.
+      const dests = new Set(matches.map(d => exitOf(loc, d).to));
+      if (dests.size === 1) return { kind: 'intent', verb: 'ir', dir: matches[0] };
     }
     for (let i = 0; i < toks.length; i++) {
       const two = toks[i] + ' ' + (toks[i + 1] || '');
@@ -729,13 +763,14 @@
     if (r.on) return false;
     if (!asArray(r.verb).includes(intent.verb)) return false;
     if (r.at && r.at !== s.location) return false;
+    if (r.literal != null) return intent.literal === normalize(r.literal).replace(/ /g, '');
     const o = intent.object || null;
     const w = intent.with || null;
-    const ro = r.object || null;
+    const ros = r.object ? asArray(r.object) : [null];
     const rw = r.with || null;
-    if (ro === o && rw === w) return true;
+    if (ros.includes(o) && rw === w) return true;
     // Simetria: "usar chave na porta" == "usar porta com chave".
-    if (rw && r.symmetric !== false && ro === w && rw === o) return true;
+    if (rw && r.symmetric !== false && ros.includes(w) && rw === o) return true;
     return false;
   }
 
@@ -768,15 +803,16 @@
 
     // Auto-completar o "com o quê": se só existe uma regra possível para este
     // objeto com um segundo item visível, usamos esse item.
-    const plainMatch = world.rules.some(r => ruleMatches(r, intent, state));
+    const plainMatch = world.rules.some(r => ruleMatches(r, intent, state) &&
+      (r.else != null || test(world, state, r.when)));
     if (intent.object && !intent.with && !plainMatch) {
       const cands = new Set();
       for (const r of world.rules) {
         if (r.on || !r.with || !asArray(r.verb).includes(intent.verb)) continue;
         if (r.at && r.at !== state.location) continue;
         let other = null;
-        if (r.object === intent.object) other = r.with;
-        else if (r.symmetric !== false && r.with === intent.object) other = r.object;
+        if (asArray(r.object).includes(intent.object)) other = r.with;
+        else if (r.symmetric !== false && r.with === intent.object && !Array.isArray(r.object)) other = r.object;
         if (other && isPresent(world, state, other)) cands.add(other);
       }
       if (cands.size === 1) intent = Object.assign({}, intent, { with: [...cands][0] });
@@ -787,10 +823,10 @@
       if (!ruleMatches(r, intent, state)) continue;
       if (r.once && state.fired[r.id]) continue;
       if (!test(world, state, r.when)) {
-        if (r.else != null) return fail(r.else);
+        if (r.else != null) return fail(pickText(world, state, r.else));
         continue;
       }
-      if (r.text) out.push(r.text);
+      if (r.text) out.push(pickText(world, state, r.text));
       if (r.once) draft.fired[r.id] = true;
       applyEffects(world, draft, r.do, out, ctx, 0);
       return commit(world, state, draft, out, ctx);
@@ -804,7 +840,7 @@
         const loc = world.locations[state.location];
         const ex = exitOf(loc, intent.dir);
         if (!ex || (ex.hidden && !test(world, state, ex.when))) return fail(loc.noExit || M.noExit);
-        if (!test(world, state, ex.when)) return fail(ex.else || M.exitBlocked);
+        if (!test(world, state, ex.when)) return fail(pickText(world, state, ex.else) || M.exitBlocked);
         if (ex.text) out.push(ex.text);
         moveTo(world, draft, ex.to, out, ctx, 0);
         return commit(world, state, draft, out, ctx);
@@ -872,7 +908,7 @@
       if (r.once && draft.fired[r.id]) continue;
       if (!test(world, draft, r.when)) continue;
       if (r.once) draft.fired[r.id] = true;
-      if (r.text) out.push(r.text);
+      if (r.text) out.push(pickText(world, draft, r.text));
       applyEffects(world, draft, r.do, out, ctx, depth + 1);
       if (draft.ending) return;
     }
@@ -1037,20 +1073,35 @@
    * Todas as intenções que fazem sentido tentar num estado (para a busca
    * exaustiva dos testes). Não inclui meta-verbos.
    */
-  function candidateIntents(world, s) {
+  function candidateIntents(world, s, opts) {
+    const drop = !opts || opts.drop !== false;
+    // Só intenções que podem fazer diferença: as que alguma regra reconhece,
+    // pegar/largar e as saídas. O resto cai em respostas que não mudam nada.
     const list = [];
-    for (const d of Object.keys(world.locations[s.location].exits || {})) list.push({ verb: 'ir', dir: d });
-    const vis = visibleItems(world, s);
-    const verbs = new Set(['pegar', 'largar']);
-    for (const r of world.rules) if (!r.on) asArray(r.verb).forEach(v => verbs.add(v));
-    for (const v of verbs) {
-      list.push({ verb: v });
-      for (const a of vis) {
-        list.push({ verb: v, object: a });
-        for (const b of vis) if (a !== b) list.push({ verb: v, object: a, with: b });
+    const seen = new Set();
+    const vis = new Set(visibleItems(world, s));
+    const add = it => {
+      if (it.object && !vis.has(it.object)) return;
+      if (it.with && !vis.has(it.with)) return;
+      const k = stable(it);
+      if (!seen.has(k)) { seen.add(k); list.push(it); }
+    };
+    for (const d of Object.keys(world.locations[s.location].exits || {})) add({ verb: 'ir', dir: d });
+    for (const id of vis) { add({ verb: 'pegar', object: id }); if (drop) add({ verb: 'largar', object: id }); }
+    for (const r of world.rules) {
+      if (r.on) continue;
+      for (const v of asArray(r.verb)) {
+        if (r.literal != null) { add({ verb: v, literal: normalize(r.literal).replace(/ /g, '') }); continue; }
+        for (const o of (r.object ? asArray(r.object) : [null])) {
+          add({ verb: v, object: o, with: null });
+          if (r.with) {
+            add({ verb: v, object: o, with: r.with });
+            if (r.symmetric !== false) add({ verb: v, object: r.with, with: o });
+          }
+        }
       }
     }
-    list.push({ verb: 'esperar' });
+    add({ verb: 'esperar' });
     return list;
   }
 
@@ -1074,7 +1125,7 @@
       const k = key(s);
       const outs = [];
       if (s.ending) { endings.add(s.ending); edges.set(k, outs); continue; }
-      for (const intent of candidateIntents(world, s)) {
+      for (const intent of candidateIntents(world, s, opts)) {
         let r;
         try { r = execute(world, s, intent); } catch (e) { violations.push({ state: s, intent, error: e.message }); continue; }
         if (r.result.internalError) violations.push({ state: s, intent, error: r.result.text.join(' ') });
@@ -1105,7 +1156,29 @@
     const softlocks = [];
     for (const [k, st] of seen) if (!good.has(k)) softlocks.push(st);
     const missingEndings = Object.keys(world.endings).filter(e => !endings.has(e));
-    return { states: seen.size, endings: [...endings], missingEndings, softlocks, violations, truncated };
+    return { states: seen.size, endings: [...endings], missingEndings, softlocks, violations, truncated, dropRisks: dropRisks(world) };
+  }
+
+  /**
+   * Com a busca sem "largar" (opts.drop = false), largar só cria softlock se
+   * voltar a algum lugar depender de carregar um item. Estes são os itens que
+   * aparecem em condição "has" de saída e que o jogador consegue largar.
+   */
+  function dropRisks(world) {
+    const needed = new Set();
+    const walk = c => {
+      if (c == null) return;
+      if (Array.isArray(c)) return c.forEach(walk);
+      if (c.has) needed.add(c.has);
+      if (c.all) walk(c.all);
+      if (c.any) asArray(c.any).forEach(walk);
+    };
+    for (const loc of Object.values(world.locations)) {
+      for (const d of Object.keys(loc.exits || {})) walk(exitOf(loc, d).when);
+    }
+    const refused = id => world.rules.some(r => !r.on && asArray(r.verb).includes('largar') &&
+      asArray(r.object).includes(id) && !r.when && !asArray(r.do).length);
+    return [...needed].filter(id => world.items[id].portable && !refused(id));
   }
 
   return {

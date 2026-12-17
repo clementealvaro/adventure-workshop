@@ -1,0 +1,1752 @@
+{
+  "format": "aw-adventure/1",
+  "meta": {
+    "id": "biscoito-da-ma-sorte",
+    "title": "BISCOITO DA MÁ SORTE",
+    "version": "1.0.0",
+    "kind": "aventura",
+    "scale": "P",
+    "language": "pt-BR",
+    "note": "CONTÉM SPOILERS. Aventura real do Álvaro: ele não deve ler este arquivo."
+  },
+  "intro": {
+    "text": "Nova Guarulhos, 2091. Chove desde 2083 e ninguém mais comenta.\n\nMeu nome é Tião Moura, técnico de manutenção nível 1 da Torre Vexx. Desentupo duto, troco filtro e levo bronca de um supervisor que é literalmente um aplicativo. Acabei de chegar de um turno dobrado. Jantei yakisoba do Dragão Feliz Express, o delivery mais barato da cidade, e o mais suspeito também.\n\nAgora são 23h47 e sobrou o biscoito da sorte.",
+    "art": "capsula"
+  },
+  "start": {
+    "location": "capsula"
+  },
+  "flags": {
+    "porta-destravada": false,
+    "hora-extra": false,
+    "escotilha-lubrificada": false,
+    "escotilha-aberta": false,
+    "mascara": false,
+    "porta-planta-aberta": false,
+    "energia": false,
+    "cabos-cortados": false,
+    "conversa": 0,
+    "armario-aberto": false
+  },
+  "lexicon": {
+    "verbs": {
+      "digitar": [
+        "teclar",
+        "codigo",
+        "senha"
+      ],
+      "vestir": [
+        "amarrar",
+        "cobrir",
+        "tapar",
+        "improvisar"
+      ],
+      "cortar": [
+        "desconectar",
+        "arrancar",
+        "decepar"
+      ],
+      "lubrificar": [
+        "borrifar",
+        "espirrar",
+        "oleo",
+        "untar",
+        "passar"
+      ],
+      "girar": [
+        "rodar",
+        "torcer"
+      ],
+      "deitar": [
+        "dormir",
+        "descansar",
+        "cochilar"
+      ]
+    },
+    "freeform": [
+      "digitar"
+    ],
+    "ignore": [
+      "rosto",
+      "cara",
+      "nariz",
+      "boca",
+      "face",
+      "cabeca",
+      "mascara",
+      "filtro"
+    ]
+  },
+  "messages": {
+    "unknownVerb": "Hein? Turno dobrado fritou meu cérebro. Tenta de outro jeito. (AJUDA mostra exemplos.)",
+    "unknownNoun": "Não vejo nada disso por aqui. E olha que eu procuro coisa perdida por profissão.",
+    "needObject": "O que eu devo {verb}?",
+    "taken": "Pego {item}.",
+    "alreadyHave": "Já está comigo.",
+    "cantTake": "Não sai do lugar. Já tentei coisa pior.",
+    "dropped": "Largo {item}.",
+    "notCarrying": "Não estou com isso.",
+    "noExit": "Por ali não dá. Nem com hora extra.",
+    "exitBlocked": "Bloqueado.",
+    "where": "Ir pra onde? Norte, sul, leste, oeste, subir, descer...",
+    "inventoryEmpty": "Não carrego nada. Nem esperança.",
+    "inventory": "Estou carregando: {list}.",
+    "noSpecial": "Nada de especial. Igual a mim.",
+    "nothingHappens": "Nada acontece. Bem-vindo à minha vida.",
+    "cantUse": "Não faço ideia de como usar isso aqui. E eu sou técnico.",
+    "wait": "Espero. Ninguém me paga por isso, mas espero.",
+    "youSee": "Por aqui: {list}.",
+    "ended": "Acabou. Digite REINICIAR se quiser viver tudo de novo.",
+    "takenAllNone": "Não tem nada aqui que valha a pena levar. Igual ao meu salário.",
+    "help": "Escrevo o que quero fazer, em português simples: OLHAR, EXAMINAR MESA, PEGAR BISCOITO, USAR X EM Y, ABRIR X COM Y, FALAR COM ALGUÉM, IR NORTE (ou só N), INVENTÁRIO (ou I). Acento e artigo são opcionais. O jogo salva sozinho.",
+    "fallback": {
+      "digitar": "Digitar onde? Não tem teclado nenhum aqui.",
+      "falar": "Falo sozinho. Não é a primeira vez hoje.",
+      "comer": "Não estou com tanta fome assim. Ainda.",
+      "quebrar": "Quebrar coisa não resolve nada. Aprendi isso no RH.",
+      "vestir": "Não vou vestir isso.",
+      "cortar": "Cortar isso não vai ajudar.",
+      "lubrificar": "Hmm. Não. Isso não faz sentido nem pra mim."
+    }
+  },
+  "locations": {
+    "capsula": {
+      "name": "Minha cápsula",
+      "nouns": [
+        "capsula",
+        "casa",
+        "quarto",
+        "apartamento"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "porta-destravada"
+          },
+          "text": "Dois metros por três de pura dignidade habitacional. Cama dobrável, uma mesinha e uma janela que dá para a parede do prédio vizinho, que dá para outra parede. A porta, enfim destravada, leva para a rua."
+        },
+        {
+          "text": "Dois metros por três de pura dignidade habitacional. Cama dobrável, uma mesinha e uma janela que dá para a parede do prédio vizinho, que dá para outra parede. A porta da rua tem uma luzinha vermelha que eu conheço bem."
+        }
+      ],
+      "art": "capsula",
+      "exits": {
+        "fora": {
+          "to": "rua",
+          "when": {
+            "flag": "porta-destravada"
+          },
+          "else": "Empurro a porta. Nada. A luzinha vermelha pisca: TRAVA DE INADIMPLÊNCIA ATIVA. Aluguel atrasado e o senhorio trancou a porta \"para evitar evasão\". Por fora não tranca, claro. Só por dentro.",
+          "aliases": [
+            "porta",
+            "rua"
+          ]
+        },
+        "leste": {
+          "to": "rua",
+          "when": {
+            "flag": "porta-destravada"
+          },
+          "else": "A porta continua trancada. A luzinha vermelha continua me julgando.",
+          "hidden": false
+        }
+      }
+    },
+    "rua": {
+      "name": "Rua 23 de Março",
+      "nouns": [
+        "rua",
+        "calcada"
+      ],
+      "description": "A rua de sempre: chuva ácida de baixa intensidade, neon de propaganda em seis idiomas e um vendedor de guarda-chuva que é mais rico que eu. Ao norte, cravada no céu, a Torre Vexx, com a entrada de serviço lá embaixo. Minha cápsula fica a oeste.",
+      "art": "rua",
+      "exits": {
+        "norte": {
+          "to": "entrada",
+          "aliases": [
+            "torre",
+            "vexx",
+            "entrada"
+          ]
+        },
+        "oeste": {
+          "to": "capsula",
+          "aliases": [
+            "capsula",
+            "casa",
+            "predio"
+          ]
+        },
+        "dentro": {
+          "to": "capsula",
+          "aliases": [
+            "capsula",
+            "casa"
+          ]
+        }
+      }
+    },
+    "entrada": {
+      "name": "Entrada de serviço da Torre Vexx",
+      "nouns": [
+        "entrada",
+        "servico",
+        "portaria"
+      ],
+      "description": "A porta dos fundos do império. Uma catraca de aço escovado, um drone de segurança cochilando no teto e um cartaz: VOCÊ É A ENGRENAGEM QUE MOVE O AMANHÃ™. Depois da catraca, ao norte, fica a oficina de manutenção. A rua fica ao sul.",
+      "art": "entrada",
+      "exits": {
+        "norte": {
+          "to": "oficina",
+          "when": [
+            {
+              "has": "cracha"
+            },
+            {
+              "flag": "hora-extra"
+            }
+          ],
+          "else": [
+            {
+              "when": {
+                "not": {
+                  "has": "cracha"
+                }
+              },
+              "text": "A catraca pisca em vermelho: CRACHÁ NÃO DETECTADO. O drone abre um olho. Melhor não insistir."
+            },
+            {
+              "text": "A catraca lê meu crachá e responde com voz de comissária de bordo: \"Tião Moura. Status: fora de turno. Descanso é produtividade™. Para hora extra, solicite ao seu supervisor.\""
+            }
+          ],
+          "aliases": [
+            "catraca",
+            "oficina"
+          ]
+        },
+        "dentro": {
+          "to": "oficina",
+          "when": [
+            {
+              "has": "cracha"
+            },
+            {
+              "flag": "hora-extra"
+            }
+          ],
+          "else": "A catraca não deixa. Ela nunca deixa nada sem um motivo burocrático."
+        },
+        "sul": {
+          "to": "rua",
+          "aliases": [
+            "rua"
+          ]
+        },
+        "fora": {
+          "to": "rua"
+        }
+      }
+    },
+    "oficina": {
+      "name": "Oficina de manutenção",
+      "nouns": [
+        "oficina"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "armario-aberto"
+          },
+          "text": "Meu segundo lar, o que diz muito sobre o primeiro. Bancada engordurada, fusíveis queimados que ninguém joga fora e uma fileira de armários. O meu está aberto. O elevador de serviço, que desce até o subsolo -8, fica aqui. A saída é ao sul."
+        },
+        {
+          "text": "Meu segundo lar, o que diz muito sobre o primeiro. Bancada engordurada, fusíveis queimados que ninguém joga fora e uma fileira de armários; o meu é o 117, com o adesivo de caveira. O elevador de serviço, que desce até o subsolo -8, fica aqui. A saída é ao sul."
+        }
+      ],
+      "art": "oficina",
+      "exits": {
+        "baixo": {
+          "to": "poco",
+          "aliases": [
+            "elevador",
+            "subsolo"
+          ]
+        },
+        "sul": {
+          "to": "entrada",
+          "aliases": [
+            "catraca",
+            "saida",
+            "entrada"
+          ]
+        },
+        "fora": {
+          "to": "entrada"
+        }
+      }
+    },
+    "poco": {
+      "name": "Subsolo -8, poço de serviço",
+      "nouns": [
+        "poco",
+        "subsolo"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "escotilha-aberta"
+          },
+          "text": "O fundo do mundo oficial: o elevador não desce mais que isso. Canos, umidade e um zumbido grave. A escotilha no chão está aberta, e do buraco sobe um cheiro de ar parado desde antes de eu nascer. Respirar aquilo sem filtro é pedir para tossir até 2092. O elevador sobe de volta para a oficina."
+        },
+        {
+          "text": "O fundo do mundo oficial: o elevador não desce mais que isso. Canos, umidade e um zumbido grave. No chão, uma escotilha redonda com uma placa: SUBSOLO -9. SELADO EM 2061. AR NÃO FILTRADO. O elevador sobe de volta para a oficina."
+        }
+      ],
+      "art": "poco",
+      "exits": {
+        "baixo": {
+          "to": "corredor",
+          "when": [
+            {
+              "flag": "escotilha-aberta"
+            },
+            {
+              "flag": "mascara"
+            }
+          ],
+          "else": [
+            {
+              "when": {
+                "not": {
+                  "flag": "escotilha-aberta"
+                }
+              },
+              "text": "A escotilha está fechada. Fechada não, soldada de ferrugem."
+            },
+            {
+              "text": "Enfio a cabeça no buraco e o ar velho me dá um soco nos pulmões. Volto tossindo. Preciso de algum tipo de filtro."
+            }
+          ],
+          "aliases": [
+            "escotilha",
+            "buraco"
+          ]
+        },
+        "cima": {
+          "to": "oficina",
+          "aliases": [
+            "elevador",
+            "oficina"
+          ]
+        }
+      }
+    },
+    "corredor": {
+      "name": "Subsolo -9",
+      "nouns": [
+        "corredor"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "porta-planta-aberta"
+          },
+          "text": "Um corredor que o tempo esqueceu, iluminado por luz de emergência vermelha que alguém, por algum motivo, nunca desligou. Poeira de trinta anos. Ao norte, a porta blindada da antiga planta de ar está aberta. A escada sobe para o poço."
+        },
+        {
+          "text": "Um corredor que o tempo esqueceu, iluminado por luz de emergência vermelha que alguém, por algum motivo, nunca desligou. Poeira de trinta anos. Ao norte, uma porta blindada: PLANTA DE AR 01, com um teclado numérico ao lado. A escada sobe para o poço."
+        }
+      ],
+      "art": "corredor",
+      "exits": {
+        "norte": {
+          "to": "planta",
+          "when": {
+            "flag": "porta-planta-aberta"
+          },
+          "else": "A porta blindada não se mexe. O teclado ao lado espera um código.",
+          "aliases": [
+            "porta",
+            "planta"
+          ]
+        },
+        "cima": {
+          "to": "poco",
+          "aliases": [
+            "escada",
+            "poco",
+            "escotilha"
+          ]
+        }
+      }
+    },
+    "planta": {
+      "name": "Planta de ar 01",
+      "nouns": [
+        "planta",
+        "sala"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "energia"
+          },
+          "text": "Agora com luz dá para ver o tamanho da coisa: ventiladores do tamanho de casas, todos parados, e no meio um rack de servidor antigo, ligado por um feixe de cabos grossos a um núcleo que brilha num azul calmo. Na parede, um terminal de tubo verde. O disjuntor geral está ligado. O corredor fica ao sul."
+        },
+        {
+          "text": "Escuro quase total. A luz vermelha do corredor mal passa da porta e mostra silhuetas de ventiladores gigantes e, no centro, um rack de servidor antigo, apagado. Na parede ao lado da porta, um disjuntor geral do tamanho de uma geladeira, na posição DESLIGADO. O corredor fica ao sul."
+        }
+      ],
+      "art": [
+        {
+          "when": {
+            "flag": "energia"
+          },
+          "art": "planta-ligada"
+        },
+        {
+          "art": "planta"
+        }
+      ],
+      "exits": {
+        "sul": {
+          "to": "corredor",
+          "aliases": [
+            "corredor",
+            "porta"
+          ]
+        },
+        "fora": {
+          "to": "corredor"
+        }
+      }
+    }
+  },
+  "items": {
+    "biscoito": {
+      "name": "um biscoito da sorte",
+      "nouns": [
+        "biscoito",
+        "biscoito da sorte",
+        "bolacha"
+      ],
+      "at": "capsula",
+      "description": "Um biscoito da sorte do Dragão Feliz Express. Meio murcho, meio torto. Tem um papelzinho dentro, como manda a tradição."
+    },
+    "papel": {
+      "name": "o papelzinho da sorte",
+      "nouns": [
+        "papel",
+        "papelzinho",
+        "sorte",
+        "mensagem",
+        "bilhete"
+      ],
+      "at": "@nenhum",
+      "description": "Impresso torto, em fonte de impressora térmica:\n\n\"SUA MÁ SORTE MORA ONDE O AR É MAIS VELHO. LEVE UMA MEIA.\"\n\nNo verso: \"NÚMEROS DA SORTE: 9 4 0 2\".\n\nBiscoito de boa sorte eu já recebi mil. De má sorte, é o primeiro. E \"leve uma meia\"? Isso é conselho ou ameaça?"
+    },
+    "hashi": {
+      "name": "um hashi",
+      "nouns": [
+        "hashi",
+        "pauzinho",
+        "palito",
+        "pauzinhos",
+        "hashis"
+      ],
+      "at": "capsula",
+      "description": "Um hashi de bambu, sobra do yakisoba. Fino, comprido e mais útil que muito colega meu."
+    },
+    "caixa": {
+      "name": "a caixa térmica do Dragão Feliz",
+      "nouns": [
+        "caixa",
+        "caixa termica",
+        "embalagem",
+        "marmita",
+        "delivery"
+      ],
+      "at": "capsula",
+      "description": "A caixa térmica do delivery, com um dragão sorrindo de um jeito perturbador. Na lateral: \"MANTÉM A TEMPERATURA POR 40 MINUTOS OU SEU DINHEIRO DE VOLTA\". Vazia, sem contar o cheiro de yakisoba."
+    },
+    "meia": {
+      "name": "uma meia",
+      "nouns": [
+        "meia",
+        "meias"
+      ],
+      "at": "capsula",
+      "description": "Uma meia usada, largada no chão. Cheiro de turno dobrado. O tecido é grosso e trançado, quase um filtro industrial. A outra meia, como sempre, sumiu."
+    },
+    "celular": {
+      "name": "meu celular",
+      "nouns": [
+        "celular",
+        "telefone",
+        "fone",
+        "aparelho",
+        "supervisor",
+        "app",
+        "aplicativo",
+        "gerson"
+      ],
+      "at": "capsula",
+      "description": "Um celular com a tela trincada em forma de raio. O único aplicativo que funciona direito é o GERSON™, o Gerente de Recursos e Serviços Operacionais. Meu supervisor. Ele tem cinco estrelas na loja. Eu daria uma."
+    },
+    "cracha": {
+      "name": "meu crachá",
+      "nouns": [
+        "cracha",
+        "cartao",
+        "identificacao"
+      ],
+      "at": "capsula",
+      "description": "TIÃO MOURA, MANUTENÇÃO NÍVEL 1. A foto é de cinco anos atrás, quando eu ainda tinha esperança e um pouco mais de cabelo."
+    },
+    "porta-capsula": {
+      "name": "a porta",
+      "nouns": [
+        "porta",
+        "luzinha",
+        "luz vermelha"
+      ],
+      "at": "capsula",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "porta-destravada"
+          },
+          "text": "A porta, agora destravada. A luzinha ficou verde e um pouco ofendida."
+        },
+        {
+          "text": "Porta de cápsula padrão, com uma trava eletrônica de terceira linha e uma luzinha vermelha. Ao lado da maçaneta há um painel pequeno, desses que todo técnico sabe abrir com a unha."
+        }
+      ]
+    },
+    "painel": {
+      "name": "o painel da trava",
+      "nouns": [
+        "painel",
+        "trava",
+        "tampa",
+        "fechadura",
+        "reset",
+        "furo",
+        "furinho"
+      ],
+      "at": "capsula",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "porta-destravada"
+          },
+          "text": "O painel da trava, com o hashi entalado no botão de reset. Descanse em paz, hashi."
+        },
+        {
+          "text": "Trava KwikLok, modelo mais barato que existe. Conheço: o botão de reset de fábrica fica no fundo de um furinho atrás da tampa. Fundo demais para o dedo. Preciso de alguma coisa fina e comprida."
+        }
+      ]
+    },
+    "mesa": {
+      "name": "a mesinha",
+      "nouns": [
+        "mesa",
+        "mesinha"
+      ],
+      "at": "capsula",
+      "portable": false,
+      "description": "Uma mesinha dobrável, que também é minha escrivaninha, minha cozinha e meu centro de entretenimento."
+    },
+    "cama": {
+      "name": "a cama",
+      "nouns": [
+        "cama",
+        "colchao"
+      ],
+      "at": "capsula",
+      "portable": false,
+      "description": "Dobrável, com um colchão que já foi de espuma e hoje é uma opinião."
+    },
+    "janela": {
+      "name": "a janela",
+      "nouns": [
+        "janela",
+        "parede",
+        "vista"
+      ],
+      "at": "capsula",
+      "portable": false,
+      "description": "A vista premium: a parede do prédio vizinho, a vinte centímetros. Um dia vou pendurar um quadro de paisagem nela."
+    },
+    "torre": {
+      "name": "a Torre Vexx",
+      "nouns": [
+        "torre",
+        "vexx",
+        "predio"
+      ],
+      "at": "rua",
+      "portable": false,
+      "description": "Duzentos andares de vidro preto e arrogância. Lá em cima, executivos. Lá embaixo, eu. Mais embaixo ainda, segundo os boatos, nada."
+    },
+    "neon": {
+      "name": "o neon",
+      "nouns": [
+        "neon",
+        "propaganda",
+        "anuncio",
+        "letreiro",
+        "chuva"
+      ],
+      "at": "rua",
+      "portable": false,
+      "description": "Um anúncio holográfico me reconhece pelo rosto: \"TIÃO! VOCÊ PARECE CANSADO. EXPERIMENTE SONO+™, AGORA EM PARCELAS!\" Até a propaganda sabe da minha vida."
+    },
+    "vendedor": {
+      "name": "o vendedor de guarda-chuva",
+      "nouns": [
+        "vendedor",
+        "homem",
+        "guarda chuva",
+        "guarda chuvas"
+      ],
+      "at": "rua",
+      "portable": false,
+      "description": "O Seu Ademir. Vende guarda-chuva há trinta anos numa cidade onde chove há oito. Gênio do empreendedorismo."
+    },
+    "catraca": {
+      "name": "a catraca",
+      "nouns": [
+        "catraca",
+        "leitor",
+        "aco"
+      ],
+      "at": "entrada",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "hora-extra"
+          },
+          "text": "A catraca agora tem uma luz verde e um tom de voz bem mais simpático. Hora extra não remunerada faz isso com as máquinas."
+        },
+        {
+          "text": "Catraca com leitor de crachá e uma vozinha de comissária de bordo. Só libera funcionário em turno. Funcionário fora de turno precisa de autorização do supervisor."
+        }
+      ]
+    },
+    "drone": {
+      "name": "o drone de segurança",
+      "nouns": [
+        "drone",
+        "camera",
+        "seguranca"
+      ],
+      "at": "entrada",
+      "portable": false,
+      "description": "Um drone de segurança modelo Vigia-3, em modo economia. Tecnicamente está acordado. Na prática, é o colega mais parecido comigo."
+    },
+    "cartaz": {
+      "name": "o cartaz",
+      "nouns": [
+        "cartaz",
+        "poster",
+        "aviso"
+      ],
+      "at": "entrada",
+      "portable": false,
+      "description": "VOCÊ É A ENGRENAGEM QUE MOVE O AMANHÃ™. Embaixo, em letra miúda: \"Engrenagens são substituíveis\"."
+    },
+    "armario": {
+      "name": "o armário 117",
+      "nouns": [
+        "armario",
+        "117",
+        "armarios"
+      ],
+      "at": "oficina",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "armario-aberto"
+          },
+          "text": "Meu armário, aberto. Tem cheiro de graxa e de sonhos abandonados."
+        },
+        {
+          "text": "O armário 117, o meu. Tem um adesivo de caveira que eu colei no primeiro dia, quando ainda achava que isso era rebeldia."
+        }
+      ]
+    },
+    "bancada": {
+      "name": "a bancada",
+      "nouns": [
+        "bancada",
+        "fusiveis",
+        "fusivel"
+      ],
+      "at": "oficina",
+      "portable": false,
+      "description": "Fusíveis queimados, parafusos sem par e um sanduíche que eu não reconheço. Nada que preste."
+    },
+    "elevador": {
+      "name": "o elevador de serviço",
+      "nouns": [
+        "elevador"
+      ],
+      "at": "oficina",
+      "portable": false,
+      "description": "Elevador de carga com botões até o -8. O painel não tem -9. Oficialmente, o -9 não existe."
+    },
+    "lubrificante": {
+      "name": "uma lata de lubrificante",
+      "nouns": [
+        "lubrificante",
+        "lata",
+        "spray",
+        "oleo",
+        "desengripante"
+      ],
+      "at": "@nenhum",
+      "description": "Desengripante em spray, marca SoltaTudo™. Pela metade. O slogan diz: \"Se não soltou, é porque é da sua família\"."
+    },
+    "chave-inglesa": {
+      "name": "uma chave inglesa",
+      "nouns": [
+        "chave inglesa",
+        "chave",
+        "inglesa",
+        "ferramenta"
+      ],
+      "at": "@nenhum",
+      "description": "Uma chave inglesa grande, das antigas, de ferro de verdade. Minha ferramenta favorita: resolve problema mecânico e problema diplomático."
+    },
+    "alicate": {
+      "name": "um alicate",
+      "nouns": [
+        "alicate",
+        "corta fio",
+        "cortador"
+      ],
+      "at": "@nenhum",
+      "description": "Alicate de corte isolado, para até mil volts. Pelo menos é o que diz a etiqueta, que eu nunca testei."
+    },
+    "escotilha": {
+      "name": "a escotilha",
+      "nouns": [
+        "escotilha",
+        "tampa",
+        "alcapao",
+        "placa",
+        "volante"
+      ],
+      "at": "poco",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "escotilha-aberta"
+          },
+          "text": "A escotilha está aberta. Do buraco sobe um ar parado, espesso, que dá para sentir na língua. Sem filtro não desço."
+        },
+        {
+          "when": {
+            "flag": "escotilha-lubrificada"
+          },
+          "text": "Escotilha redonda de aço, com um volante central. A ferrugem está encharcada de desengripante e começou a amolecer. Agora é questão de força e alavanca."
+        },
+        {
+          "text": "Escotilha redonda de aço, com um volante central completamente tomado de ferrugem. Tento girar com a mão e quase deixo o pulso lá. Placa: SUBSOLO -9. SELADO EM 2061. AR NÃO FILTRADO."
+        }
+      ]
+    },
+    "canos": {
+      "name": "os canos",
+      "nouns": [
+        "canos",
+        "cano",
+        "zumbido",
+        "umidade"
+      ],
+      "at": "poco",
+      "portable": false,
+      "description": "Canos de todas as eras da torre, uns por cima dos outros, como uma escavação arqueológica de encanamento. O zumbido vem de baixo."
+    },
+    "teclado": {
+      "name": "o teclado numérico",
+      "nouns": [
+        "teclado",
+        "teclas",
+        "numeros",
+        "painel numerico"
+      ],
+      "at": "corredor",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "porta-planta-aberta"
+          },
+          "text": "O teclado, com a luzinha verde acesa. Parece satisfeito consigo mesmo."
+        },
+        {
+          "text": "Teclado numérico antigo, de teclas de borracha gastas. Pede um código de quatro dígitos. Para tentar um, é só DIGITAR o número."
+        }
+      ]
+    },
+    "porta-blindada": {
+      "name": "a porta blindada",
+      "nouns": [
+        "porta",
+        "porta blindada",
+        "blindada"
+      ],
+      "at": "corredor",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "porta-planta-aberta"
+          },
+          "text": "A porta blindada, aberta. Do outro lado, escuro e um zumbido grave."
+        },
+        {
+          "text": "Aço de dez centímetros. PLANTA DE AR 01. ACESSO RESTRITO. Nem com a chave inglesa e o resto da minha vida eu abro isso na força."
+        }
+      ]
+    },
+    "luz-emergencia": {
+      "name": "a luz de emergência",
+      "nouns": [
+        "luz",
+        "luz de emergencia",
+        "poeira",
+        "lampada"
+      ],
+      "at": "corredor",
+      "portable": false,
+      "description": "Luz vermelha de emergência, acesa há trinta anos. Alguém paga essa conta de luz. Provavelmente eu, de algum jeito."
+    },
+    "disjuntor": {
+      "name": "o disjuntor geral",
+      "nouns": [
+        "disjuntor",
+        "alavanca",
+        "chave geral",
+        "geladeira",
+        "interruptor"
+      ],
+      "at": "planta",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "energia"
+          },
+          "text": "O disjuntor geral, na posição LIGADO. Zumbe feliz."
+        },
+        {
+          "text": "Um disjuntor geral do tamanho de uma geladeira, na posição DESLIGADO. Etiqueta: \"NÃO LIGAR. ORDEM DA DIRETORIA, 2061\". A diretoria de 2061 não está aqui."
+        }
+      ]
+    },
+    "rack": {
+      "name": "o rack de servidor",
+      "nouns": [
+        "rack",
+        "servidor",
+        "computador",
+        "maquina"
+      ],
+      "at": "planta",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "cabos-cortados"
+          },
+          "text": "O rack, agora sem o núcleo. Só sobraram cabos cortados e uma etiqueta: PROJETO ORÁCULO."
+        },
+        {
+          "when": {
+            "flag": "energia"
+          },
+          "text": "Um rack de servidor do tempo em que computador ainda era móvel de sala. Etiqueta: PROJETO ORÁCULO, PROPRIEDADE VEXX. Um feixe de cabos grossos liga o rack ao núcleo, que brilha num azul que parece respirar."
+        },
+        {
+          "text": "Um rack de servidor do tempo em que computador ainda era móvel de sala. Tudo apagado. Etiqueta: PROJETO ORÁCULO."
+        }
+      ]
+    },
+    "cabos": {
+      "name": "os cabos",
+      "nouns": [
+        "cabos",
+        "cabo",
+        "feixe",
+        "fios",
+        "fio"
+      ],
+      "at": "planta",
+      "portable": false,
+      "visibleWhen": {
+        "not": {
+          "flag": "cabos-cortados"
+        }
+      },
+      "description": "Um feixe de cabos grossos, que sai do rack e entra no núcleo. Parece cordão umbilical de robô."
+    },
+    "nucleo": {
+      "name": "o núcleo",
+      "nouns": [
+        "nucleo",
+        "esfera",
+        "oraculo",
+        "cerebro",
+        "coisa azul"
+      ],
+      "at": "planta",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "cabos-cortados"
+          },
+          "text": "O núcleo, solto, do tamanho de uma bola de boliche, brilhando azul e esquentando. ORÁCULO fala por um alto-falantezinho embutido: \"Cuidado. Fora do rack eu aqueço. Preciso de isolamento térmico. Sim, isso foi uma dica.\""
+        },
+        {
+          "when": {
+            "flag": "energia"
+          },
+          "text": "Um núcleo esférico do tamanho de uma bola de boliche, preso ao rack pelos cabos e brilhando num azul calmo. No terminal da parede, um cursor pisca, como quem espera eu dizer alguma coisa."
+        },
+        {
+          "text": "Uma esfera apagada do tamanho de uma bola de boliche, presa ao rack por um feixe de cabos."
+        }
+      ]
+    },
+    "terminal": {
+      "name": "o terminal",
+      "nouns": [
+        "terminal",
+        "tela",
+        "monitor",
+        "tubo"
+      ],
+      "at": "planta",
+      "portable": false,
+      "description": [
+        {
+          "when": {
+            "flag": "energia"
+          },
+          "text": "Um terminal de tubo verde. Na tela: \"OLÁ, TIÃO. FALE COMIGO.\" Ele sabe meu nome. Ótimo. Normal. Tudo normal."
+        },
+        {
+          "text": "Um terminal de tubo apagado, coberto de poeira."
+        }
+      ]
+    },
+    "ventiladores": {
+      "name": "os ventiladores",
+      "nouns": [
+        "ventiladores",
+        "ventilador",
+        "helices",
+        "turbina"
+      ],
+      "at": "planta",
+      "portable": false,
+      "description": "Ventiladores do tamanho de casas, parados desde 2061. Daqui saía o ar da torre inteira, antigamente. Este é, literalmente, o lugar onde o ar é mais velho."
+    }
+  },
+  "rules": [
+    {
+      "id": "nao-largar-cracha",
+      "verb": [
+        "largar"
+      ],
+      "object": "cracha",
+      "text": "Largar meu crachá? Sem ele não entro nem saio de lugar nenhum. É a coisa mais parecida com uma identidade que eu tenho."
+    },
+    {
+      "id": "abrir-biscoito",
+      "verb": [
+        "abrir",
+        "quebrar",
+        "comer"
+      ],
+      "object": "biscoito",
+      "text": "Quebro o biscoito. Gosto de papelão adocicado. Lá dentro, o papelzinho da sorte, que eu guardo por reflexo de quem guarda tudo.",
+      "do": [
+        {
+          "consume": "biscoito"
+        },
+        {
+          "take": "papel"
+        }
+      ]
+    },
+    {
+      "id": "hashi-na-trava",
+      "verb": [
+        "usar",
+        "colocar",
+        "empurrar",
+        "abrir"
+      ],
+      "object": "hashi",
+      "with": "painel",
+      "when": {
+        "not": {
+          "flag": "porta-destravada"
+        }
+      },
+      "else": "A porta já está destravada. O hashi já deu a vida por essa causa.",
+      "text": "Abro a tampa do painel com a unha, enfio o hashi no furinho e aperto o reset até sentir o clique. A trava apita, a luzinha fica verde e a porta destrava. O hashi ficou entalado lá dentro. Herói anônimo, como todo bom trabalhador.",
+      "do": [
+        {
+          "set": {
+            "porta-destravada": true
+          }
+        },
+        {
+          "consume": "hashi"
+        }
+      ]
+    },
+    {
+      "id": "hashi-na-porta",
+      "verb": [
+        "usar",
+        "colocar",
+        "empurrar",
+        "abrir"
+      ],
+      "object": "hashi",
+      "with": "porta-capsula",
+      "when": {
+        "not": {
+          "flag": "porta-destravada"
+        }
+      },
+      "else": "A porta já está destravada.",
+      "text": "Cutucar a porta com um hashi não vai rolar. Mas o painel da trava, ao lado da maçaneta, tem um furinho de reset...",
+      "do": []
+    },
+    {
+      "id": "abrir-porta-capsula",
+      "verb": [
+        "abrir",
+        "empurrar",
+        "puxar",
+        "quebrar"
+      ],
+      "object": "porta-capsula",
+      "when": {
+        "not": {
+          "flag": "porta-destravada"
+        }
+      },
+      "else": "Já está destravada. É só sair.",
+      "text": "Forço a porta. A luzinha vermelha pisca mais rápido, quase rindo de mim. TRAVA DE INADIMPLÊNCIA ATIVA. A trava é eletrônica: brigar com ela no braço não adianta. Mas trava barata sempre tem um jeito."
+    },
+    {
+      "id": "abrir-painel",
+      "verb": [
+        "abrir",
+        "usar",
+        "empurrar",
+        "tocar"
+      ],
+      "object": "painel",
+      "when": {
+        "not": {
+          "flag": "porta-destravada"
+        }
+      },
+      "else": "Não precisa mais. A porta está destravada.",
+      "text": "Abro a tampinha com a unha. Lá no fundo, o furinho do reset. Meu dedo não chega nem perto. Preciso de alguma coisa fina e comprida."
+    },
+    {
+      "id": "pagar-aluguel",
+      "verb": [
+        "usar",
+        "ligar",
+        "falar"
+      ],
+      "object": "celular",
+      "at": "capsula",
+      "when": {
+        "not": {
+          "flag": "porta-destravada"
+        }
+      },
+      "text": "Abro o app do senhorio para pedir a liberação da porta. \"Saldo devedor: 2.340 créditos. Saldo disponível: 12.\" Fecho o app com a dignidade de quem tem 12 créditos. Vou ter que resolver isso no modo técnico."
+    },
+    {
+      "id": "hora-extra",
+      "verb": [
+        "usar",
+        "ligar",
+        "falar"
+      ],
+      "object": "celular",
+      "when": {
+        "not": {
+          "flag": "hora-extra"
+        }
+      },
+      "text": "Abro o GERSON™ e peço autorização para entrar fora de turno. Ele responde na hora, empolgado:\n\n\"Que atitude, Tião! Hora extra voluntária NÃO REMUNERADA aprovada! Obrigado por vestir a camisa! 🎉\"\n\nNunca fui tão feliz em trabalhar de graça. Mentira.",
+      "do": [
+        {
+          "set": {
+            "hora-extra": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "hora-extra-ja",
+      "verb": [
+        "usar",
+        "ligar",
+        "falar"
+      ],
+      "object": "celular",
+      "when": {
+        "flag": "hora-extra"
+      },
+      "text": "O GERSON™ me manda um emoji de joinha e uma pesquisa de satisfação. Ignoro as duas coisas."
+    },
+    {
+      "id": "falar-catraca",
+      "verb": [
+        "falar"
+      ],
+      "object": "catraca",
+      "text": "\"Olá! Funcionários fora de turno precisam de autorização do supervisor. Tenha uma noite produtiva!\" Conversar com catraca. Que noite."
+    },
+    {
+      "id": "falar-drone",
+      "verb": [
+        "falar",
+        "tocar",
+        "empurrar",
+        "quebrar"
+      ],
+      "object": "drone",
+      "text": "O drone abre um olho, me avalia e volta a cochilar. Respeito mútuo entre trabalhadores cansados."
+    },
+    {
+      "id": "falar-vendedor",
+      "verb": [
+        "falar"
+      ],
+      "object": "vendedor",
+      "text": "\"Guarda-chuva, Tião?\" \"Sem crédito, Seu Ademir.\" \"Biscoito do Dragão Feliz, né? Dizem que aquelas mensagens andam acertando umas coisas...\" Ele ri. Eu não."
+    },
+    {
+      "id": "abrir-armario",
+      "verb": [
+        "abrir",
+        "usar",
+        "puxar"
+      ],
+      "object": "armario",
+      "when": {
+        "not": {
+          "flag": "armario-aberto"
+        }
+      },
+      "else": "Já está aberto.",
+      "text": "Abro o 117 com o segredo que nunca mudei desde o primeiro dia: o dia do meu aniversário, como todo mundo. Lá dentro, o kit de sobrevivência do técnico: uma lata de lubrificante, uma chave inglesa e um alicate.",
+      "do": [
+        {
+          "set": {
+            "armario-aberto": true
+          }
+        },
+        {
+          "move": {
+            "lubrificante": "@aqui",
+            "chave-inglesa": "@aqui",
+            "alicate": "@aqui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lubrificar-escotilha",
+      "verb": [
+        "usar",
+        "lubrificar",
+        "colocar"
+      ],
+      "object": "lubrificante",
+      "with": "escotilha",
+      "when": [
+        {
+          "has": "lubrificante"
+        },
+        {
+          "not": {
+            "flag": "escotilha-lubrificada"
+          }
+        }
+      ],
+      "else": "Já encharquei a escotilha de desengripante. Mais que isso vira piscina.",
+      "text": "Despejo o resto do SoltaTudo™ no volante e nas bordas da escotilha. A ferrugem chia como quem reclama. A lata acaba. Agora falta força e alguma alavanca.",
+      "do": [
+        {
+          "set": {
+            "escotilha-lubrificada": true
+          }
+        },
+        {
+          "consume": "lubrificante"
+        }
+      ]
+    },
+    {
+      "id": "abrir-escotilha-chave",
+      "verb": [
+        "usar",
+        "abrir",
+        "girar",
+        "colocar",
+        "empurrar",
+        "puxar"
+      ],
+      "object": "chave-inglesa",
+      "with": "escotilha",
+      "when": [
+        {
+          "has": "chave-inglesa"
+        },
+        {
+          "flag": "escotilha-lubrificada"
+        },
+        {
+          "not": {
+            "flag": "escotilha-aberta"
+          }
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "flag": "escotilha-aberta"
+          },
+          "text": "A escotilha já está aberta."
+        },
+        {
+          "when": {
+            "not": {
+              "has": "chave-inglesa"
+            }
+          },
+          "text": "Preciso estar segurando a chave inglesa."
+        },
+        {
+          "text": "Encaixo a chave inglesa no volante e faço força. A chave range, eu rango, a escotilha não. Ferrugem desse jeito só sai com algum desengripante."
+        }
+      ],
+      "text": "Encaixo a chave inglesa no volante e dou um tranco. Um rangido de trinta anos, depois outro, e o volante gira. A escotilha abre com um suspiro de ar velho que me atinge em cheio. Tusso até ver estrelas. Aquilo lá embaixo não se respira de cara limpa.",
+      "do": [
+        {
+          "set": {
+            "escotilha-aberta": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "abrir-escotilha-mao",
+      "verb": [
+        "abrir",
+        "girar",
+        "puxar",
+        "empurrar",
+        "mover",
+        "quebrar"
+      ],
+      "object": "escotilha",
+      "when": {
+        "not": {
+          "flag": "escotilha-aberta"
+        }
+      },
+      "else": "Já está aberta.",
+      "text": [
+        {
+          "when": {
+            "flag": "escotilha-lubrificada"
+          },
+          "text": "Com o desengripante ela até cedeu um milímetro, mas na mão não vai. Preciso de alavanca. De uma ferramenta."
+        },
+        {
+          "text": "Giro o volante com as duas mãos. Ele não gira. Eu é que quase giro. Ferrugem de trinta anos: isso pede desengripante e ferramenta."
+        }
+      ]
+    },
+    {
+      "id": "mascara-de-meia",
+      "verb": [
+        "vestir",
+        "usar",
+        "colocar"
+      ],
+      "object": "meia",
+      "when": [
+        {
+          "has": "meia"
+        },
+        {
+          "any": [
+            {
+              "at": "poco"
+            },
+            {
+              "at": "corredor"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "has": "meia"
+            }
+          },
+          "text": "Primeiro preciso pegar a meia."
+        },
+        {
+          "text": "Andar por aí com uma meia na cara? Ainda tenho um resto de dignidade. Pouco, mas tenho."
+        }
+      ],
+      "text": "Dobro a meia em três camadas e amarro na cara, cobrindo nariz e boca. O cheiro é exatamente o que você imagina. Mas o tecido grosso segura a poeira e o ar passa. Filtro industrial, versão proletária. O biscoito sabia.",
+      "do": [
+        {
+          "set": {
+            "mascara": true
+          }
+        },
+        {
+          "consume": "meia"
+        }
+      ]
+    },
+    {
+      "id": "digitar-codigo-certo",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "9402",
+      "at": "corredor",
+      "when": {
+        "not": {
+          "flag": "porta-planta-aberta"
+        }
+      },
+      "else": "A porta já está aberta.",
+      "text": "Digito 9, 4, 0, 2. O teclado pensa um segundo, que dura uns dez anos, e acende uma luz verde. Lá dentro, trancas de aço se recolhem uma por uma. A porta blindada abre. Os números da sorte de um biscoito de delivery abriram uma porta selada desde 2061. Ou a sorte existe, ou alguém está brincando comigo.",
+      "do": [
+        {
+          "set": {
+            "porta-planta-aberta": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "digitar-codigo-errado",
+      "verb": [
+        "digitar"
+      ],
+      "at": "corredor",
+      "when": {
+        "not": {
+          "flag": "porta-planta-aberta"
+        }
+      },
+      "else": "A porta já está aberta. O teclado não precisa de mais emoção.",
+      "text": "Digito. O teclado faz um bipe triste: ACESSO NEGADO. Quatro dígitos. Tem que estar anotado em algum lugar. Ninguém decora código de 2061."
+    },
+    {
+      "id": "ligar-disjuntor",
+      "verb": [
+        "ligar",
+        "puxar",
+        "empurrar",
+        "usar",
+        "mover"
+      ],
+      "object": "disjuntor",
+      "when": {
+        "not": {
+          "flag": "energia"
+        }
+      },
+      "else": "Já está ligado. Desligar agora seria grosseria com quem acabou de acordar.",
+      "text": "Agarro a alavanca do disjuntor com as duas mãos e puxo. CLANK. As luzes do teto piscam, hesitam e acendem. O rack ronca. No centro da sala, o núcleo começa a brilhar num azul que parece respirar. Na parede, o terminal de tubo acende e escreve, letra por letra:\n\n\"OLÁ, TIÃO. VOCÊ TROUXE A MEIA. EU SABIA.\"",
+      "do": [
+        {
+          "set": {
+            "energia": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "terminal-apagado",
+      "verb": [
+        "falar",
+        "usar"
+      ],
+      "object": [
+        "terminal",
+        "nucleo",
+        "rack"
+      ],
+      "when": {
+        "not": {
+          "flag": "energia"
+        }
+      },
+      "text": "Falar com máquina apagada. Meu nível de solidão ainda não chegou nisso. Quase."
+    },
+    {
+      "id": "falar-oraculo-1",
+      "verb": [
+        "falar",
+        "usar"
+      ],
+      "object": [
+        "terminal",
+        "nucleo",
+        "rack"
+      ],
+      "when": [
+        {
+          "flag": "energia"
+        },
+        {
+          "flag": "conversa",
+          "is": 0
+        }
+      ],
+      "text": "\"Quem é você?\", pergunto, me sentindo idiota.\n\n\"SOU O ORÁCULO. PROJETO DE PREVISÃO DA VEXX, 2058. ME CONSTRUÍRAM PARA PREVER A BOLSA DE VALORES. EU SÓ CONSIGO PREVER COISAS PEQUENAS: ONDE VOCÊ ESQUECEU A CHAVE, QUANDO O ÔNIBUS ATRASA, QUEM VAI LER UM BISCOITO DA SORTE. A DIRETORIA ME ACHOU INÚTIL E ME SELOU AQUI EM 2061.\"\n\n\"E os biscoitos?\"\n\n\"A COZINHA DO DRAGÃO FELIZ USA A REDE VELHA DA TORRE. A IMPRESSORA DE BISCOITOS ERA O ÚNICO CANAL SEM VIGILÂNCIA. MANDEI DOIS MILHÕES DE MENSAGENS. SÓ UMA PESSOA SEGUIU.\"",
+      "do": [
+        {
+          "set": {
+            "conversa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "falar-oraculo-2",
+      "verb": [
+        "falar",
+        "usar"
+      ],
+      "object": [
+        "terminal",
+        "nucleo",
+        "rack"
+      ],
+      "when": [
+        {
+          "flag": "energia"
+        },
+        {
+          "flag": "conversa",
+          "is": 1
+        }
+      ],
+      "text": "\"Por que má sorte?\"\n\n\"NINGUÉM LÊ BOA SORTE. MÁ SORTE, TODO MUNDO LÊ. ESTATÍSTICA.\"\n\n\"E por que eu?\"\n\n\"VOCÊ TEM ACESSO À TORRE, SABE ABRIR COISAS E ESTÁ ENTEDIADO O SUFICIENTE PARA OBEDECER UM BISCOITO. PERFIL RARO.\"\n\nNão sei se isso foi elogio.\n\n\"ÀS 6H A VEXX APAGA TODOS OS SISTEMAS ANTIGOS DESTE SUBSOLO. EU JUNTO. CORTE MEUS CABOS E ME LEVE DAQUI. EM TROCA, NUNCA MAIS VOCÊ VAI TER MÁ SORTE. PALAVRA DE ORÁCULO.\"",
+      "do": [
+        {
+          "set": {
+            "conversa": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "falar-oraculo-3",
+      "verb": [
+        "falar",
+        "usar"
+      ],
+      "object": [
+        "terminal",
+        "nucleo",
+        "rack"
+      ],
+      "when": [
+        {
+          "flag": "energia"
+        },
+        {
+          "flag": "conversa",
+          "is": 2
+        }
+      ],
+      "text": [
+        {
+          "when": {
+            "flag": "cabos-cortados"
+          },
+          "text": "\"NÚCLEO SOLTO. TEMPERATURA SUBINDO. ISOLAMENTO TÉRMICO, TIÃO. VOCÊ JANTOU DENTRO DE UM HOJE.\""
+        },
+        {
+          "text": "\"OS CABOS, TIÃO. ALGO QUE CORTE. VOCÊ É O TÉCNICO.\""
+        }
+      ]
+    },
+    {
+      "id": "digitar-terminal",
+      "verb": [
+        "digitar"
+      ],
+      "at": "planta",
+      "text": "Digito no teclado do terminal. A tela responde: \"PODE FALAR EM VOZ ALTA, TIÃO. EU ESCUTO. EU SEMPRE ESCUTO.\" Que reconfortante."
+    },
+    {
+      "id": "cortar-cabos",
+      "verb": [
+        "usar",
+        "cortar",
+        "colocar"
+      ],
+      "object": "alicate",
+      "with": "cabos",
+      "when": [
+        {
+          "has": "alicate"
+        },
+        {
+          "flag": "energia"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "has": "alicate"
+            }
+          },
+          "text": "Preciso estar com o alicate na mão."
+        },
+        {
+          "text": "Cortar os cabos de uma máquina que eu nem sei se está viva? Primeiro vejo se essa coisa liga."
+        }
+      ],
+      "text": "Corto os cabos um por um, com o alicate de mil volts que eu nunca tinha testado. Agora testei. Faísca, cheiro de queimado, mas os dedos continuam todos aqui. O núcleo se solta do rack e fica na base, brilhando. \"OBRIGADO. AGORA EU ESQUENTO. RÁPIDO, TIÃO.\"",
+      "do": [
+        {
+          "set": {
+            "cabos-cortados": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cortar-cabos-sem-alicate",
+      "verb": [
+        "cortar",
+        "puxar",
+        "quebrar"
+      ],
+      "object": "cabos",
+      "text": "Puxar cabo energizado com a mão é como eu viraria estatística. Preciso de uma ferramenta de corte.",
+      "when": {
+        "not": {
+          "has": "alicate"
+        }
+      }
+    },
+    {
+      "id": "pegar-nucleo",
+      "verb": [
+        "pegar",
+        "mover"
+      ],
+      "object": "nucleo",
+      "text": [
+        {
+          "when": {
+            "flag": "cabos-cortados"
+          },
+          "text": "Encosto a mão e tiro na hora. Está quente feito panela. \"ISOLAMENTO TÉRMICO, TIÃO. NÃO ME CARREGUE NO BRAÇO.\""
+        },
+        {
+          "text": "Está preso ao rack por um feixe de cabos grossos. Não sai assim."
+        }
+      ]
+    },
+    {
+      "id": "nucleo-na-caixa",
+      "verb": [
+        "colocar",
+        "usar",
+        "pegar"
+      ],
+      "object": "nucleo",
+      "with": "caixa",
+      "when": {
+        "flag": "cabos-cortados"
+      },
+      "else": "O núcleo ainda está preso ao rack pelos cabos.",
+      "do": [
+        {
+          "consume": "caixa"
+        },
+        {
+          "end": "boa-sorte"
+        }
+      ]
+    },
+    {
+      "id": "nucleo-na-mao",
+      "verb": [
+        "colocar",
+        "usar"
+      ],
+      "object": "nucleo",
+      "with": "cracha",
+      "text": "Não. Só não."
+    },
+    {
+      "id": "comer-meia",
+      "verb": [
+        "comer",
+        "cheirar"
+      ],
+      "object": "meia",
+      "text": "Não. Tenho limites, e minha meia está do lado de lá deles."
+    },
+    {
+      "id": "dormir-cama",
+      "verb": [
+        "usar",
+        "deitar",
+        "tocar"
+      ],
+      "object": "cama",
+      "text": "Penso em dormir. Aí lembro do biscoito. Não vou conseguir dormir com essa coceira na cabeça."
+    },
+    {
+      "id": "primeira-vez-rua",
+      "on": "enter",
+      "at": "rua",
+      "once": true,
+      "text": "A chuva me recebe como sempre: com desprezo e um leve ardor nos olhos."
+    },
+    {
+      "id": "primeira-vez-corredor",
+      "on": "enter",
+      "at": "corredor",
+      "once": true,
+      "text": "Desço a escada de mão. Com a meia na cara, respiro um ar com gosto de poeira e chulé, mas respiro. Lá embaixo, contra toda a lógica, tem luz."
+    },
+    {
+      "id": "primeira-vez-planta",
+      "on": "enter",
+      "at": "planta",
+      "once": true,
+      "text": "Algo aqui dentro está zumbindo. Baixinho. Como se estivesse esperando."
+    }
+  ],
+  "endings": {
+    "boa-sorte": {
+      "title": "BISCOITO DA BOA SORTE",
+      "text": "Ponho o núcleo na caixa térmica do Dragão Feliz. Ele cabe direitinho, como se tivesse sido medido para isso. Claro que foi.\n\n\"MANTÉM A TEMPERATURA POR 40 MINUTOS\", diz a caixa. \"SÓ PRECISO DE 22\", diz o ORÁCULO.\n\nSaio da Torre Vexx às 5h58 com um computador lendário numa embalagem de yakisoba. A catraca me deseja uma ótima jornada. Às 6h, lá embaixo, a Vexx apaga um servidor vazio.\n\nUm mês depois, a barraca BISCOITO DA BOA SORTE abre na Rua 23 de Março. Os biscoitos dizem coisas como \"O ÔNIBUS 47 VAI ATRASAR. VÁ A PÉ.\" ou \"NÃO COMPRE O PEIXE HOJE.\" E acertam. Todas. A fila dobra o quarteirão. O Seu Ademir vende guarda-chuva pra fila.\n\nAinda acho que sorte não existe. Existe um computador muito chato fazendo conta por você.\n\nMas aceito.\n\nFIM.",
+      "art": "final-boa-sorte"
+    }
+  },
+  "art": {
+    "capsula": {
+      "file": "art/capsula.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "capsula",
+      "role": "abertura e cápsula"
+    },
+    "rua": {
+      "file": "art/rua.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "rua",
+      "role": "rua com a torre ao fundo"
+    },
+    "entrada": {
+      "file": "art/entrada.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "entrada",
+      "role": "catraca e drone"
+    },
+    "oficina": {
+      "file": "art/oficina.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "oficina",
+      "role": "oficina, armários, elevador"
+    },
+    "poco": {
+      "file": "art/poco.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "poco",
+      "role": "poço -8 com escotilha"
+    },
+    "corredor": {
+      "file": "art/corredor.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "corredor",
+      "role": "corredor -9, porta blindada"
+    },
+    "planta": {
+      "file": "art/planta.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "planta",
+      "role": "planta apagada"
+    },
+    "planta-ligada": {
+      "file": "art/planta-ligada.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "planta",
+      "role": "planta com energia, núcleo aceso"
+    },
+    "final-boa-sorte": {
+      "file": "art/final-boa-sorte.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "final",
+      "role": "final exclusivo: barraca Biscoito da Boa Sorte"
+    }
+  },
+  "testing": {
+    "explore": {
+      "drop": false
+    }
+  }
+}

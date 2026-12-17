@@ -44,7 +44,8 @@ def amigafy(src, colors=32, dither='none', anchor='center'):
                 t = (BAYER4[y % 4][x % 4] - 7.5) * 1.6
                 r, g, b = px[x, y]
                 px[x, y] = tuple(max(0, min(255, int(c + t))) for c in (r, g, b))
-    q = img.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    # kmeans refina a paleta e preserva áreas pequenas e saturadas (um brilho, um neon).
+    q = img.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
     pal = q.getpalette()[: colors * 3]
     q.putpalette([snap12(v) for v in pal])
     return q.convert('RGB')

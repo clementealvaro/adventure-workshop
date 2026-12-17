@@ -16,7 +16,8 @@ Uma aventura é uma pasta em `adventures/<id>/` com um `adventure.json` e uma pa
 | `rules` | sim | lista ordenada de regras; a primeira que casar vence |
 | `endings` | sim | finais, por id |
 | `art` | sim | manifesto de imagens, por id |
-| `lexicon` | não | `{ verbs: { canonico: [formas...] } }` para verbos novos ou sinônimos extras |
+| `lexicon` | não | `verbs: { canonico: [formas...] }` para verbos novos ou sinônimos; `freeform: [verbos]` para verbos de texto livre (códigos, senhas); `ignore: [palavras]` que o parser descarta ("rosto" em "amarrar meia no rosto") |
+| `testing` | não | `{ explore: { drop: false } }` faz a busca exaustiva ignorar LARGAR (para aventuras com muitos itens); o build então exige que nenhum item cobrado por saída possa ser largado |
 | `messages` | não | sobrescreve mensagens padrão; `messages.fallback.<verbo>` muda a resposta neutra de um verbo |
 
 ## Locais
@@ -33,7 +34,7 @@ Uma aventura é uma pasta em `adventures/<id>/` com um `adventure.json` e uma pa
 }
 ```
 
-`description` e `art` aceitam variantes: lista de `{ "when": condição, "text"|"art": ... }`, a primeira que valer é usada (deixe a última sem `when`). Direções: norte, sul, leste, oeste, cima, baixo, dentro, fora. `aliases` e `nouns` do destino permitem "ir para a porta", "entrar na cozinha". Saída com `hidden: true` só aparece quando `when` vale.
+`description` e `art` aceitam variantes: lista de `{ "when": condição, "text"|"art": ... }`, a primeira que valer é usada (deixe a última sem `when`). Direções: norte, sul, leste, oeste, cima, baixo, dentro, fora. `aliases` e `nouns` do destino permitem "ir para a porta", "entrar na cozinha". Saída com `hidden: true` só aparece quando `when` vale. O `else` de uma saída também aceita variantes `{ when, text }`, para explicar o bloqueio certo. Na lista de saídas, várias direções para o mesmo destino aparecem como uma só.
 
 ## Itens
 
@@ -77,6 +78,8 @@ Um objeto com uma ou mais chaves (todas precisam valer) ou uma lista (todas prec
   "symmetric": true
 }
 ```
+
+`object` pode ser uma lista de itens. `text` e `else` aceitam variantes `{ when, text }`, como as descrições. Com verbo de texto livre, use `"literal": "9402"` no lugar de `object` (espaços são ignorados: "9 4 0 2" vale).
 
 Casa quando verbo, objeto e `with` batem (com `symmetric`, que é o padrão, "usar porta com pé de cabra" também casa). Se `when` falha: com `else`, responde e para sem mudar nada; sem `else`, tenta a próxima regra. Regras vêm antes dos verbos embutidos, então uma regra `pegar estatua` pode bloquear o pegar padrão.
 

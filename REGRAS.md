@@ -51,7 +51,7 @@ Nada de spoiler antes da primeira partida. Quando uma decisão criativa for nece
 
 - **Arte com cara de Amiga** (decisão do Álvaro, 17/12/2026, definitiva). Volta o padrão Amiga e cai o C64 de 03/11/2026. Referências: os adventures da LucasArts e da Sierra na fase Amiga, como Monkey Island, Indiana Jones and the Fate of Atlantis e Loom.
 - Base 320×200 (lowres), até 32 cores por imagem tiradas da paleta de 4096 do Amiga (RGB de 4 bits por canal), escala sempre inteira, pixel nítido sem suavização. Degradê com dithering é bem-vindo; cor "de monitor moderno", não.
-- A interface de texto continua com a cara C64 atual até alguém decidir outra coisa. É escolha separada da arte.
+- A interface de texto também tem cara de Amiga: área de trabalho azul do Workbench 1.3, janela com barra listrada, texto claro sobre preto.
 - Arte de cena reflete o estado quando o estado muda algo visível (porta aberta, objeto removido).
 - **Rejeição automática:** cenário esquemático de retângulos sem acabamento, objeto importante ilegível, imagem provisória numa aventura real, pixel borrado ou de tamanho irregular, recorte ou esticamento, final reaproveitando imagem de sala.
 - Imagem gerada por IA sempre passa por conversão antes de entrar no jogo: redução para 320×200, quantização para a paleta Amiga e inspeção dentro do jogo.

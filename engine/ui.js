@@ -74,11 +74,12 @@
     try { localStorage.setItem(KEY, AW.serialize(world, state)); } catch (e) { /* sem storage: segue o jogo */ }
   }
 
-  function begin(fresh) {
+  function begin(fresh, hotSave) {
     $log.innerHTML = '';
     session = AW.newSession();
     let saved = null;
     if (!fresh) { try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; } }
+    if (!fresh && hotSave) saved = hotSave;
     if (saved) {
       const r = AW.load(world, saved);
       if (r.ok) {
@@ -150,6 +151,10 @@
 
   document.addEventListener('click', () => { if (!window.getSelection().toString()) $input.focus(); });
 
-  begin(false);
-  $input.focus();
+  // Quando publicado como página do Claude, o estado também sobrevive a recargas
+  // por esse canal (localStorage pode não existir ali).
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ save: state ? AW.serialize(world, state) : null }));
+  const start = d => { begin(false, d && d.save); $input.focus(); };
+  if (hot && hot.ready) hot.ready(start); else start({});
 })();

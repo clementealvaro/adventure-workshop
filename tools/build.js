@@ -67,6 +67,7 @@ function build(dir, opts) {
   const payload = JSON.stringify({ adventure: def, art }).replace(/</g, '\\u003c');
   const html = read('engine/template.html')
     .replace('/*AW_VERSION*/', () => AW.ENGINE_VERSION)
+    .replace('<title>Adventure</title>', () => `<title>${def.meta.title.replace(/[<&]/g, '')}</title>`)
     .replace('/*AW_CSS*/', () => read('engine/style.css'))
     .replace('/*AW_DATA*/', () => payload)
     .replace('/*AW_ENGINE*/', () => read('engine/aw.js'))

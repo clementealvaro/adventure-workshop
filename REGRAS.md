@@ -54,7 +54,8 @@ Nada de spoiler antes da primeira partida. Quando uma decisão criativa for nece
 - A interface de texto também tem cara de Amiga: área de trabalho azul do Workbench 1.3, janela com barra listrada, texto claro sobre preto.
 - Arte de cena reflete o estado quando o estado muda algo visível (porta aberta, objeto removido).
 - **Rejeição automática:** cenário esquemático de retângulos sem acabamento, objeto importante ilegível, imagem provisória numa aventura real, pixel borrado ou de tamanho irregular, recorte ou esticamento, final reaproveitando imagem de sala.
-- Imagem gerada por IA sempre passa por conversão antes de entrar no jogo: redução para 320×200, quantização para a paleta Amiga e inspeção dentro do jogo.
+- A arte é gerada por Claude (gerador de imagem via Figma, arquivo "Adventure Workshop - arte (não abrir)") e o Álvaro não vê nenhuma imagem antes de jogar.
+- Toda imagem gerada passa por `tools/amigafy.py` antes de entrar no jogo: recorte 16:10, redução para 320×200, até 32 cores na grade de 4096 do Amiga. Depois, inspeção dentro do jogo. Amostra do resultado: `docs/amostra-amiga.png`.
 - Cada imagem tem entrada no manifesto (`art` no JSON) com id, arquivo, tamanho nativo, cena, função e status (`rascunho`, `candidato`, `final`; `teste` só em microaventuras técnicas).
 - A arte da microaventura `teste-m0` ainda é C64 e serve só como teste técnico.
 
@@ -81,6 +82,5 @@ Severidade de defeito: **S0** trava, corrompe, impede vencer ou cria softlock (b
 Fica de propósito sem decisão até a hora de precisar:
 
 1. Fluxo de criação de uma aventura (briefing, design, arte, revisão). A discutir com o Álvaro.
-2. Processo de geração e revisão de arte.
-3. Catálogo de famílias de puzzles.
-4. Calibração das escalas com dados reais.
+2. Catálogo de famílias de puzzles.
+3. Calibração das escalas com dados reais.

@@ -1,12 +1,12 @@
 # Adventure Workshop — Regras
 
-Versão 1.0, 17/12/2026. Este é o único documento normativo do projeto. Ele consolida o que estava aprovado nos documentos antigos (AW-CORE-001/002/003, AW-DIR-001, AW-ART-001, AW-QA-001), que viram histórico somente leitura. Onde houver conflito, vale este arquivo; onde este arquivo calar, vale o bom senso e não a burocracia antiga.
+Versão 1.1, 17/12/2026 (arte volta a ser Amiga). Este é o único documento normativo do projeto. Ele consolida o que estava aprovado nos documentos antigos (AW-CORE-001/002/003, AW-DIR-001, AW-ART-001, AW-QA-001), que viram histórico somente leitura. Onde houver conflito, vale este arquivo; onde este arquivo calar, vale o bom senso e não a burocracia antiga.
 
 Mudar uma regra é editar este arquivo num commit que diga por quê.
 
 ## 1. O que é
 
-Aventuras de texto pessoais, offline, num único arquivo HTML, com visual de Commodore 64, parser tolerante em português e ilustrações em pixel art. Cada aventura é feita para ser jogada uma vez, por uma pessoa, e por isso a primeira entrega já precisa ser a definitiva.
+Aventuras de texto pessoais, offline, num único arquivo HTML, com arte no estilo Amiga, parser tolerante em português e ilustrações em pixel art. Cada aventura é feita para ser jogada uma vez, por uma pessoa, e por isso a primeira entrega já precisa ser a definitiva.
 
 Não é plataforma, não é produto, não é fábrica. Menor e excelente vale mais que longo e irregular.
 
@@ -49,12 +49,14 @@ Nada de spoiler antes da primeira partida. Quando uma decisão criativa for nece
 
 ## 5. Visual
 
-- **Commodore 64** substitui Amiga como padrão (decisão de 03/11/2026). Referências: Maniac Mansion e Zak McKracken na versão C64.
-- Paleta de 16 cores do C64, base 320×200, escala sempre inteira, pixel nítido sem suavização.
+- **Arte com cara de Amiga** (decisão do Álvaro, 17/12/2026, definitiva). Volta o padrão Amiga e cai o C64 de 03/11/2026. Referências: os adventures da LucasArts e da Sierra na fase Amiga, como Monkey Island, Indiana Jones and the Fate of Atlantis e Loom.
+- Base 320×200 (lowres), até 32 cores por imagem tiradas da paleta de 4096 do Amiga (RGB de 4 bits por canal), escala sempre inteira, pixel nítido sem suavização. Degradê com dithering é bem-vindo; cor "de monitor moderno", não.
+- A interface de texto continua com a cara C64 atual até alguém decidir outra coisa. É escolha separada da arte.
 - Arte de cena reflete o estado quando o estado muda algo visível (porta aberta, objeto removido).
-- **Rejeição automática:** cenário esquemático de retângulos sem acabamento, objeto importante ilegível, imagem provisória numa aventura real, pixel borrado, recorte ou esticamento, final reaproveitando imagem de sala.
+- **Rejeição automática:** cenário esquemático de retângulos sem acabamento, objeto importante ilegível, imagem provisória numa aventura real, pixel borrado ou de tamanho irregular, recorte ou esticamento, final reaproveitando imagem de sala.
+- Imagem gerada por IA sempre passa por conversão antes de entrar no jogo: redução para 320×200, quantização para a paleta Amiga e inspeção dentro do jogo.
 - Cada imagem tem entrada no manifesto (`art` no JSON) com id, arquivo, tamanho nativo, cena, função e status (`rascunho`, `candidato`, `final`; `teste` só em microaventuras técnicas).
-- **Em aberto:** se a arte respeita as restrições físicas de cor por bloco do C64 ou só a estética. A arte de teste atual usa pixel largo (160×200 exibido em 320×200) e paleta fiel, sem restrição de bloco.
+- A arte da microaventura `teste-m0` ainda é C64 e serve só como teste técnico.
 
 ## 6. Pronto quer dizer pronto
 
@@ -79,7 +81,6 @@ Severidade de defeito: **S0** trava, corrompe, impede vencer ou cria softlock (b
 Fica de propósito sem decisão até a hora de precisar:
 
 1. Fluxo de criação de uma aventura (briefing, design, arte, revisão). A discutir com o Álvaro.
-2. Fidelidade C64 física ou estética (seção 5).
-3. Processo de geração e revisão de arte.
-4. Catálogo de famílias de puzzles.
-5. Calibração das escalas com dados reais.
+2. Processo de geração e revisão de arte.
+3. Catálogo de famílias de puzzles.
+4. Calibração das escalas com dados reais.

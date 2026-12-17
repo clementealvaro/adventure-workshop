@@ -1,6 +1,6 @@
 # Adventure Workshop
 
-Motor para aventuras de texto pessoais: um único arquivo HTML, offline, visual de Commodore 64, parser tolerante em português.
+Motor para aventuras de texto pessoais: um único arquivo HTML, offline, arte no estilo Amiga, interface retrô, parser tolerante em português.
 
 - [`REGRAS.md`](REGRAS.md): as regras do projeto. Único documento normativo.
 - [`docs/FORMATO.md`](docs/FORMATO.md): como se escreve uma aventura.
@@ -10,7 +10,7 @@ Motor para aventuras de texto pessoais: um único arquivo HTML, offline, visual 
 ```
 engine/aw.js           motor (validador, parser, execução, saves, busca exaustiva)
 engine/ui.js           interface do navegador (só apresentação)
-engine/style.css       visual C64
+engine/style.css       visual da interface (cara C64 por enquanto)
 engine/template.html   esqueleto do HTML final
 tools/build.js         empacota uma aventura num HTML único
 tools/make-test-art.py gera a arte de teste da microaventura

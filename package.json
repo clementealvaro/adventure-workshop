@@ -1,0 +1,11 @@
+{
+  "name": "adventure-workshop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motor HTML offline para text adventures pessoais, visual C64",
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.js"
+  },
+  "engines": { "node": ">=20" }
+}

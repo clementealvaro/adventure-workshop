@@ -1,0 +1,40 @@
+/* Visual C64: borda azul-clara, tela azul, texto azul-claro (paleta Pepto). */
+:root {
+  --border: #6C5EB5;
+  --screen: #352879;
+  --text: #887ECB;
+  --bright: #FFFFFF;
+  --accent: #B8C76F;
+  --font: "C64 Pro Mono", "C64 Pro", "Courier New", Courier, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--border); }
+body { display: flex; justify-content: center; align-items: stretch; padding: 3vmin; }
+#screen {
+  width: 100%; max-width: 1000px; height: 100%;
+  background: var(--screen); color: var(--text);
+  font-family: var(--font); font-size: 18px; line-height: 1.45;
+  display: flex; flex-direction: column; padding: 16px 20px;
+}
+#title { text-transform: uppercase; letter-spacing: 0.08em; text-align: center; color: var(--bright); margin-bottom: 10px; }
+#frame { display: flex; justify-content: center; flex: 0 0 auto; }
+#art {
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+  border: 4px solid #000; background: #000; visibility: hidden;
+}
+#log { flex: 1 1 auto; overflow-y: auto; margin-top: 14px; padding-right: 6px; }
+#log p { margin: 0 0 0.7em; white-space: pre-wrap; }
+#log .heading { color: var(--bright); text-transform: uppercase; margin-top: 0.6em; }
+#log .ending { color: var(--accent); text-transform: uppercase; font-size: 1.4em; text-align: center; margin: 0.8em 0; }
+#log .echo { color: var(--bright); }
+#log .system { opacity: 0.75; font-style: italic; }
+#cmd { display: flex; gap: 0.5em; align-items: center; border-top: 2px solid var(--text); padding-top: 8px; }
+#cmd label { color: var(--bright); }
+#input {
+  flex: 1; background: transparent; border: 0; outline: 0;
+  color: var(--bright); font: inherit; caret-color: var(--bright); text-transform: uppercase;
+}
+#log::-webkit-scrollbar { width: 8px; }
+#log::-webkit-scrollbar-thumb { background: var(--text); }
+@media (max-width: 600px) { #screen { font-size: 15px; padding: 10px; } body { padding: 0; } }

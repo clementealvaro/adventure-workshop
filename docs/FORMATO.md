@@ -1,0 +1,98 @@
+# Formato da aventura (`aw-adventure/1`)
+
+Uma aventura é uma pasta em `adventures/<id>/` com um `adventure.json` e uma pasta `art/` com PNGs. O validador (`AW.validate`) é a referência executável deste formato; o exemplo completo é `adventures/teste-m0/adventure.json`.
+
+## Topo
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `format` | sim | sempre `"aw-adventure/1"` |
+| `meta` | sim | `id` (a-z, 0-9, hífen), `title`, `version`, `kind` (`teste` ou `aventura`), `scale` (XS/P/M/G/XL), `language` |
+| `intro` | não | `{ text, art? }` mostrado no começo |
+| `start` | sim | `{ location }` |
+| `flags` | não | `{ nome: valorInicial }`; toda flag usada precisa estar aqui |
+| `locations` | sim | locais, por id |
+| `items` | não | objetos (portáteis ou cenário), por id |
+| `rules` | sim | lista ordenada de regras; a primeira que casar vence |
+| `endings` | sim | finais, por id |
+| `art` | sim | manifesto de imagens, por id |
+| `lexicon` | não | `{ verbs: { canonico: [formas...] } }` para verbos novos ou sinônimos extras |
+| `messages` | não | sobrescreve mensagens padrão; `messages.fallback.<verbo>` muda a resposta neutra de um verbo |
+
+## Locais
+
+```json
+"deposito": {
+  "name": "Depósito",
+  "nouns": ["deposito"],
+  "description": "texto" ,
+  "art": "deposito",
+  "exits": {
+    "norte": { "to": "patio", "when": { "flag": "porta-aberta" }, "else": "Emperrada.", "aliases": ["porta"], "hidden": false }
+  }
+}
+```
+
+`description` e `art` aceitam variantes: lista de `{ "when": condição, "text"|"art": ... }`, a primeira que valer é usada (deixe a última sem `when`). Direções: norte, sul, leste, oeste, cima, baixo, dentro, fora. `aliases` e `nouns` do destino permitem "ir para a porta", "entrar na cozinha". Saída com `hidden: true` só aparece quando `when` vale.
+
+## Itens
+
+```json
+"chave-pequena": {
+  "name": "uma chave pequena",
+  "nouns": ["chave"],
+  "adjectives": ["pequena", "brilhante"],
+  "at": "@nenhum",
+  "portable": true,
+  "listed": true,
+  "description": "texto ou variantes",
+  "visibleWhen": { "flag": "luz-acesa" },
+  "cantTake": "Está pregado no chão.",
+  "consumable": false
+}
+```
+
+`at` é um local, `@inventario` ou `@nenhum` (ainda não existe; uma regra traz depois). Item com `portable: false` é cenário e, por padrão, não aparece na lista "Você vê aqui". `consumable: false` faz o motor recusar qualquer regra que tente consumi-lo.
+
+## Condições
+
+Um objeto com uma ou mais chaves (todas precisam valer) ou uma lista (todas precisam valer):
+
+`{ "flag": "x" }` verdadeira · `{ "flag": "x", "is": 3 }` igual a · `{ "has": "item" }` no inventário · `{ "here": "item" }` visível aqui · `{ "at": "local" }` · `{ "item": "id", "in": "local" }` · `{ "visited": "local" }` · `{ "not": cond }` · `{ "all": [..] }` · `{ "any": [..] }`
+
+## Regras
+
+```json
+{
+  "id": "forcar-porta",
+  "verb": ["usar", "abrir"],
+  "object": "pe-de-cabra",
+  "with": "porta",
+  "at": "deposito",
+  "when": [ { "has": "pe-de-cabra" } ],
+  "else": "Você precisa estar segurando o pé de cabra.",
+  "text": "A porta cede.",
+  "do": [ { "set": { "porta-aberta": true } }, { "consume": "pe-de-cabra" } ],
+  "once": false,
+  "symmetric": true
+}
+```
+
+Casa quando verbo, objeto e `with` batem (com `symmetric`, que é o padrão, "usar porta com pé de cabra" também casa). Se `when` falha: com `else`, responde e para sem mudar nada; sem `else`, tenta a próxima regra. Regras vêm antes dos verbos embutidos, então uma regra `pegar estatua` pode bloquear o pegar padrão.
+
+Gatilho de entrada: `{ "id": "...", "on": "enter", "at": "local", "once": true, "text": "...", "do": [...] }`.
+
+Efeitos (um por objeto): `{ "set": { flag: valor } }` · `{ "move": { item: destino } }` (local, `@aqui`, `@inventario`, `@nenhum`) · `{ "consume": item }` · `{ "take": item }` · `{ "goto": local }` · `{ "say": "texto" }` · `{ "art": id }` (imagem só nesta resposta) · `{ "end": final }`.
+
+## Verbos embutidos
+
+olhar, examinar, pegar (inclui "pegar tudo"), largar, ir, inventário, esperar, ajuda, reiniciar. Os demais verbos padrão (usar, abrir, fechar, empurrar, puxar, mover, falar, dar, colocar, ligar, desligar, quebrar, comer, beber, cheirar, ouvir, tocar) só fazem algo quando uma regra os usa; senão dão resposta neutra. Lista completa de sinônimos em `DEFAULT_VERBS` no `engine/aw.js`. Imperativo e primeira pessoa (pega, pegue, pego) são gerados automaticamente.
+
+## Finais e arte
+
+```json
+"endings": { "liberdade": { "title": "LIBERDADE", "text": "...", "art": "final-liberdade" } },
+"art": { "final-liberdade": { "file": "art/final-liberdade.png", "width": 320, "height": 200, "status": "final", "scene": "final", "role": "final exclusivo" } }
+```
+
+Todo final exige arte própria, que não pode ser usada por nenhum local nem por outro final. O build confere se o PNG existe e tem o tamanho declarado.

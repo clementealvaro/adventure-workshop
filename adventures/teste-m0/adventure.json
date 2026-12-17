@@ -1,0 +1,204 @@
+{
+  "format": "aw-adventure/1",
+  "meta": {
+    "id": "teste-m0",
+    "title": "TESTE M0: O DEPÓSITO",
+    "version": "0.1.0",
+    "kind": "teste",
+    "scale": "XS",
+    "language": "pt-BR",
+    "note": "Microaventura técnica descartável. Existe só para exercitar o motor. Não é uma aventura de verdade e pode ser lida à vontade."
+  },
+  "intro": {
+    "text": "Você acorda no chão frio de um depósito. A cabeça dói. Precisa sair daqui."
+  },
+  "start": { "location": "deposito" },
+  "flags": {
+    "caixa-aberta": false,
+    "porta-aberta": false,
+    "tapete-revirado": false
+  },
+  "locations": {
+    "deposito": {
+      "name": "Depósito",
+      "nouns": ["deposito"],
+      "description": [
+        { "when": { "flag": "porta-aberta" }, "text": "Um depósito empoeirado. Prateleiras vazias, um tapete puído no chão e uma caixa de ferramentas num canto. A porta ao norte está escancarada, torta nas dobradiças." },
+        { "text": "Um depósito empoeirado. Prateleiras vazias, um tapete puído no chão e uma caixa de ferramentas num canto. Ao norte, uma porta de madeira grossa." }
+      ],
+      "art": [
+        { "when": { "flag": "porta-aberta" }, "art": "deposito-aberto" },
+        { "art": "deposito" }
+      ],
+      "exits": {
+        "norte": {
+          "to": "patio",
+          "when": { "flag": "porta-aberta" },
+          "else": "A porta está emperrada. Não cede nem um milímetro.",
+          "aliases": ["porta"]
+        }
+      }
+    },
+    "patio": {
+      "name": "Pátio",
+      "nouns": ["patio"],
+      "description": "Um pátio de cimento rachado sob um céu cinzento. Muros altos dos dois lados. A leste, um portão de ferro com um cadeado pequeno. A porta do depósito fica ao sul.",
+      "art": "patio",
+      "exits": {
+        "sul": { "to": "deposito", "aliases": ["porta", "deposito"] }
+      }
+    }
+  },
+  "items": {
+    "caixa": {
+      "name": "a caixa de ferramentas",
+      "nouns": ["caixa", "caixa de ferramentas", "ferramentas"],
+      "at": "deposito",
+      "portable": false,
+      "cantTake": "Pesada demais e presa no chão.",
+      "description": [
+        { "when": { "flag": "caixa-aberta" }, "text": "A caixa está aberta e vazia, a não ser por graxa velha." },
+        { "text": "Uma caixa de metal amassada, fechada com um trinco simples." }
+      ]
+    },
+    "pe-de-cabra": {
+      "name": "um pé de cabra",
+      "nouns": ["pe de cabra", "pe", "alavanca", "barra"],
+      "at": "@nenhum",
+      "description": "Uma barra de ferro curva, com a ponta achatada. Parece meio rachada."
+    },
+    "porta": {
+      "name": "a porta",
+      "nouns": ["porta"],
+      "at": "deposito",
+      "portable": false,
+      "description": [
+        { "when": { "flag": "porta-aberta" }, "text": "A porta pende torta. O caminho para o norte está livre." },
+        { "text": "Madeira grossa, inchada de umidade. Está emperrada no batente." }
+      ]
+    },
+    "tapete": {
+      "name": "o tapete",
+      "nouns": ["tapete"],
+      "at": "deposito",
+      "portable": false,
+      "cantTake": "Está pregado no chão.",
+      "description": "Um tapete puído, com uma das pontas levantada."
+    },
+    "chave-pequena": {
+      "name": "uma chave pequena",
+      "nouns": ["chave"],
+      "adjectives": ["pequena", "brilhante", "nova"],
+      "at": "@nenhum",
+      "description": "Uma chave pequena e brilhante, quase nova."
+    },
+    "chave-velha": {
+      "name": "uma chave enferrujada",
+      "nouns": ["chave"],
+      "adjectives": ["enferrujada", "velha", "grande", "ferrugem"],
+      "at": "patio",
+      "description": "Uma chave grande, comida pela ferrugem."
+    },
+    "portao": {
+      "name": "o portão",
+      "nouns": ["portao", "cadeado", "grade"],
+      "at": "patio",
+      "portable": false,
+      "description": "Um portão de ferro trancado com um cadeado pequeno."
+    }
+  },
+  "rules": [
+    {
+      "id": "abrir-caixa",
+      "verb": ["abrir", "usar"],
+      "object": "caixa",
+      "when": { "not": { "flag": "caixa-aberta" } },
+      "text": "Você solta o trinco e abre a caixa. Dentro, entre trapos de graxa, há um pé de cabra.",
+      "do": [ { "set": { "caixa-aberta": true } }, { "move": { "pe-de-cabra": "@aqui" } } ]
+    },
+    {
+      "id": "caixa-ja-aberta",
+      "verb": ["abrir"],
+      "object": "caixa",
+      "when": { "flag": "caixa-aberta" },
+      "text": "Já está aberta."
+    },
+    {
+      "id": "levantar-tapete",
+      "verb": ["mover", "puxar", "examinar", "tocar"],
+      "object": "tapete",
+      "when": { "not": { "flag": "tapete-revirado" } },
+      "text": "Você levanta a ponta do tapete. Embaixo dele, uma chave pequena e brilhante.",
+      "do": [ { "set": { "tapete-revirado": true } }, { "move": { "chave-pequena": "@aqui" } } ]
+    },
+    {
+      "id": "forcar-porta",
+      "verb": ["usar", "abrir", "quebrar", "empurrar"],
+      "object": "pe-de-cabra",
+      "with": "porta",
+      "when": [ { "has": "pe-de-cabra" }, { "not": { "flag": "porta-aberta" } } ],
+      "else": "Você precisa estar segurando o pé de cabra.",
+      "text": "Você enfia o pé de cabra no batente e força. A madeira geme, estala e a porta se abre com um tranco. O pé de cabra racha ao meio e você joga os pedaços fora.",
+      "do": [ { "set": { "porta-aberta": true } }, { "consume": "pe-de-cabra" } ]
+    },
+    {
+      "id": "pe-de-cabra-na-caixa",
+      "verb": ["usar", "abrir", "quebrar"],
+      "object": "pe-de-cabra",
+      "with": "caixa",
+      "text": "A caixa já está aberta; não há o que forçar ali."
+    },
+    {
+      "id": "porta-sem-ferramenta",
+      "verb": ["abrir", "empurrar", "puxar", "quebrar"],
+      "object": "porta",
+      "when": { "not": { "flag": "porta-aberta" } },
+      "else": "Já está aberta.",
+      "text": "Você força a porta com o ombro. Nada. Vai precisar de alguma alavanca."
+    },
+    {
+      "id": "chave-velha-no-portao",
+      "verb": ["usar", "abrir"],
+      "object": "chave-velha",
+      "with": "portao",
+      "when": { "has": "chave-velha" },
+      "else": "Você precisa estar com a chave na mão.",
+      "text": "A chave enferrujada nem entra no cadeado. Grande demais."
+    },
+    {
+      "id": "fugir",
+      "verb": ["usar", "abrir"],
+      "object": "chave-pequena",
+      "with": "portao",
+      "when": { "has": "chave-pequena" },
+      "else": "Você precisa estar com a chave na mão.",
+      "do": [ { "consume": "chave-pequena" }, { "end": "liberdade" } ]
+    },
+    {
+      "id": "portao-sem-chave",
+      "verb": ["abrir", "empurrar", "puxar", "quebrar"],
+      "object": "portao",
+      "text": "O cadeado segura firme. Precisa da chave certa."
+    },
+    {
+      "id": "primeira-vez-no-patio",
+      "on": "enter",
+      "at": "patio",
+      "once": true,
+      "text": "O ar de fora tem cheiro de chuva."
+    }
+  ],
+  "endings": {
+    "liberdade": {
+      "title": "LIBERDADE",
+      "text": "O cadeado cede com um clique seco. O portão range, e do outro lado a rua está vazia e molhada. Você sai sem olhar para trás. FIM.",
+      "art": "final-liberdade"
+    }
+  },
+  "art": {
+    "deposito": { "file": "art/deposito.png", "width": 320, "height": 200, "status": "teste", "scene": "deposito", "role": "cena inicial, porta fechada" },
+    "deposito-aberto": { "file": "art/deposito-aberto.png", "width": 320, "height": 200, "status": "teste", "scene": "deposito", "role": "variação: porta aberta" },
+    "patio": { "file": "art/patio.png", "width": 320, "height": 200, "status": "teste", "scene": "patio", "role": "segunda cena" },
+    "final-liberdade": { "file": "art/final-liberdade.png", "width": 320, "height": 200, "status": "teste", "scene": "final", "role": "final exclusivo" }
+  }
+}

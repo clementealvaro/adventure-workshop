@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+/*
+ * Empacota uma aventura num único HTML offline.
+ *   node tools/build.js adventures/<pasta> [--out dist] [--draft]
+ *
+ * Recusa o build se o validador achar erro, se faltar arte, se a arte não
+ * tiver o tamanho declarado no manifesto, ou se a busca exaustiva achar final
+ * inalcançável, softlock ou violação de invariante.
+ * --draft permite empacotar aventura real com arte ainda não final.
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const AW = require('../engine/aw.js');
+
+const ROOT = path.join(__dirname, '..');
+
+function pngSize(buf) {
+  const sig = '89504e470d0a1a0a';
+  if (buf.slice(0, 8).toString('hex') !== sig) return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function build(dir, opts) {
+  opts = opts || {};
+  const defPath = path.join(dir, 'adventure.json');
+  const def = JSON.parse(fs.readFileSync(defPath, 'utf8'));
+  const problems = [];
+  const warnings = [];
+
+  for (const i of AW.validate(def)) (i.level === 'erro' ? problems : warnings).push(`${i.path}: ${i.msg}`);
+
+  const art = {};
+  for (const [id, a] of Object.entries(def.art || {})) {
+    const f = path.join(dir, a.file || '');
+    if (!a.file || !fs.existsSync(f)) { problems.push(`art.${id}: arquivo não encontrado (${a.file})`); continue; }
+    const buf = fs.readFileSync(f);
+    const size = pngSize(buf);
+    if (!size) { problems.push(`art.${id}: não é PNG`); continue; }
+    if (size.width !== a.width || size.height !== a.height) {
+      problems.push(`art.${id}: PNG é ${size.width}x${size.height}, manifesto diz ${a.width}x${a.height}`);
+    }
+    if (def.meta && def.meta.kind === 'aventura' && a.status !== 'final' && !opts.draft) {
+      problems.push(`art.${id}: status "${a.status}" (aventura real exige "final"; use --draft para rascunho)`);
+    }
+    art[id] = 'data:image/png;base64,' + buf.toString('base64');
+  }
+
+  let report = null;
+  if (!problems.length) {
+    const world = AW.compile(def);
+    report = AW.explore(world, { limit: opts.limit || 200000 });
+    if (report.truncated) warnings.push(`exploração truncada em ${report.states} estados: cobertura parcial`);
+    for (const e of report.missingEndings) problems.push(`final inalcançável: ${e}`);
+    if (report.softlocks.length) problems.push(`${report.softlocks.length} estado(s) sem caminho para nenhum final (softlock)`);
+    for (const v of report.violations.slice(0, 10)) problems.push(`violação: ${v.error} em ${JSON.stringify(v.intent)}`);
+  }
+
+  if (problems.length) return { ok: false, problems, warnings, report };
+
+  const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+  const payload = JSON.stringify({ adventure: def, art }).replace(/</g, '\\u003c');
+  const html = read('engine/template.html')
+    .replace('/*AW_VERSION*/', () => AW.ENGINE_VERSION)
+    .replace('/*AW_CSS*/', () => read('engine/style.css'))
+    .replace('/*AW_DATA*/', () => payload)
+    .replace('/*AW_ENGINE*/', () => read('engine/aw.js'))
+    .replace('/*AW_UI*/', () => read('engine/ui.js'));
+
+  const outDir = opts.out || path.join(ROOT, 'dist');
+  fs.mkdirSync(outDir, { recursive: true });
+  const outFile = path.join(outDir, `${def.meta.id}-${def.meta.version}.html`);
+  fs.writeFileSync(outFile, html);
+  return { ok: true, file: outFile, warnings, report };
+}
+
+module.exports = { build };
+
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  const dir = args.find(a => !a.startsWith('--'));
+  if (!dir) { console.error('uso: node tools/build.js adventures/<pasta> [--out dist] [--draft]'); process.exit(2); }
+  const oi = args.indexOf('--out');
+  const r = build(path.resolve(dir), { out: oi >= 0 ? path.resolve(args[oi + 1]) : null, draft: args.includes('--draft') });
+  for (const w of r.warnings) console.log('aviso: ' + w);
+  if (!r.ok) {
+    for (const p of r.problems) console.error('ERRO: ' + p);
+    console.error('BUILD BLOQUEADO');
+    process.exit(1);
+  }
+  const rep = r.report;
+  console.log(`estados explorados: ${rep.states}; finais alcançados: ${rep.endings.join(', ')}; softlocks: 0`);
+  console.log('ok: ' + path.relative(process.cwd(), r.file));
+}

@@ -21,7 +21,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const ENGINE_VERSION = '0.2.0';
+  const ENGINE_VERSION = '0.3.0';
   const FORMAT = 'aw-adventure/1';
   const SAVE_FORMAT = 'aw-save/1';
   const SAVE_SCHEMA = 1;
@@ -1033,6 +1033,114 @@
     return { state: next, session: ses, result };
   }
 
+  // ------------------------------------------------------------ cliques
+  //
+  // Camada de botões para quem nunca jogou adventure: a UI monta o comando
+  // de texto a partir de cliques e o manda pelo mesmo parser. Aqui só se
+  // calcula o que dá para clicar e qual frase o parser entende como cada item.
+
+  // Verbos que podem virar botão. cmd = início do comando com objeto;
+  // bare = comando sem objeto; two = preposição do segundo objeto;
+  // only = botão que não pede objeto.
+  const PAD_VERBS = {
+    olhar: { label: 'Olhar', cmd: 'examinar', bare: 'olhar' },
+    pegar: { label: 'Pegar', cmd: 'pegar' },
+    usar: { label: 'Usar', cmd: 'usar', two: 'com' },
+    falar: { label: 'Falar', cmd: 'falar com' },
+    dar: { label: 'Dar', cmd: 'dar', two: 'para' },
+    abrir: { label: 'Abrir', cmd: 'abrir' },
+    empurrar: { label: 'Empurrar', cmd: 'empurrar' },
+    puxar: { label: 'Puxar', cmd: 'puxar' },
+    ouvir: { label: 'Ouvir', cmd: 'ouvir', bare: 'ouvir' },
+    tocar: { label: 'Tocar', cmd: 'tocar' },
+    cheirar: { label: 'Cheirar', cmd: 'cheirar', bare: 'cheirar' },
+    comer: { label: 'Comer', cmd: 'comer' },
+    beber: { label: 'Beber', cmd: 'beber' },
+    esperar: { label: 'Esperar', bare: 'esperar', only: true },
+    ajuda: { label: 'Ajuda', bare: 'ajuda', only: true }
+  };
+  const PAD_DEFAULT = ['olhar', 'pegar', 'usar', 'falar'];
+  const GO_WORD = { dentro: 'entrar', fora: 'sair', cima: 'subir', baixo: 'descer' };
+
+  /** Verbos de botão desta aventura ([] = sem camada de botões). */
+  function padVerbs(world) {
+    const b = world.ui && world.ui.buttons;
+    if (!b) return [];
+    return (Array.isArray(b) ? b : PAD_DEFAULT).filter(v => PAD_VERBS[v]);
+  }
+
+  /** Todo comando que dá para montar só clicando, no estado `s`. */
+  function padCommands(world, s) {
+    const verbs = padVerbs(world);
+    const c = clickables(world, s);
+    const things = c.here.concat(c.held);
+    const out = c.exits.map(x => x.cmd);
+    for (const id of verbs) {
+      const v = PAD_VERBS[id];
+      if (v.bare) out.push(v.bare);
+      if (v.only) continue;
+      for (const a of things) {
+        out.push(v.cmd + ' ' + a.phrase);
+        if (v.two) for (const b of things) if (b.id !== a.id) out.push(`${v.cmd} ${a.phrase} ${v.two} ${b.phrase}`);
+      }
+    }
+    // Sem verbo selecionado, clicar num objeto examina.
+    if (!verbs.includes('olhar')) for (const a of things) out.push('examinar ' + a.phrase);
+    return [...new Set(out)];
+  }
+
+  const ARTICLE = /^(o|a|os|as|um|uma|uns|umas)\s+/i;
+
+  /** Menor frase ("chave", "chave pequena") que o parser resolve só para `id` agora. */
+  function nounPhrase(world, s, id) {
+    const it = world.items[id];
+    const adjs = (it.adjectives || []).map(normalize).filter(Boolean);
+    const tries = [];
+    for (const nw of it._nouns) {
+      const n = nw.join(' ');
+      tries.push(n);
+      for (const a of adjs) tries.push(n + ' ' + a);
+      if (adjs.length > 1) tries.push(n + ' ' + adjs.join(' '));
+    }
+    for (const t of tries) {
+      const r = resolve(world, s, words(t), null, null);
+      if (r.kind === 'item' && r.id === id) return t;
+    }
+    return null;
+  }
+
+  function itemLabel(it) {
+    if (it.label) return it.label;
+    return String(it.name).replace(ARTICLE, '');
+  }
+
+  /**
+   * O que a camada de botões mostra agora:
+   * { here: [{id,label,phrase}], held: [...], exits: [{dir,to,label}] }.
+   * Item com `clickable: false` fica de fora (cenário puro).
+   */
+  function clickables(world, s) {
+    const out = { here: [], held: [], exits: [] };
+    if (s.ending) return out;
+    for (const id of visibleItems(world, s)) {
+      const it = world.items[id];
+      if (it.clickable === false) continue;
+      const phrase = nounPhrase(world, s, id);
+      if (!phrase) continue;
+      (s.items[id] === INV ? out.held : out.here).push({ id, label: itemLabel(it), phrase });
+    }
+    const loc = world.locations[s.location];
+    const dests = new Set();
+    for (const dir of openExits(world, s)) {
+      const to = exitOf(loc, dir).to;
+      if (dests.has(to)) continue;
+      dests.add(to);
+      const known = s.visited[to] && world.locations[to];
+      out.exits.push({ dir, to, label: known ? known.name : dir, cmd: GO_WORD[dir] || 'ir ' + dir });
+    }
+    return out;
+  }
+
   // ------------------------------------------------------------ saves
 
   function serialize(world, state) {
@@ -1160,6 +1268,54 @@
   }
 
   /**
+   * Busca exaustiva só com cliques: cada aresta é um comando que a camada de
+   * botões consegue montar, executado pelo parser como se fosse digitado.
+   * Garante que quem nunca digita chega a todos os finais e nunca fica preso.
+   */
+  function exploreClicks(world, opts) {
+    const limit = (opts && opts.limit) || 100000;
+    const key = st => stable(Object.assign({}, st, { turn: 0 }));
+    const start = newGame(world);
+    const seen = new Map([[key(start), start]]);
+    const edges = new Map();
+    const queue = [start];
+    const endings = new Set();
+    let truncated = false;
+    while (queue.length) {
+      const s = queue.shift();
+      const k = key(s);
+      const outs = [];
+      edges.set(k, outs);
+      if (s.ending) { endings.add(s.ending); continue; }
+      for (const cmd of padCommands(world, s)) {
+        const r = step(world, s, newSession(), cmd);
+        if (!r.result.ok || r.state === s) continue;
+        const nk = key(r.state);
+        if (nk === k) continue;
+        outs.push(nk);
+        if (!seen.has(nk)) {
+          if (seen.size >= limit) { truncated = true; continue; }
+          seen.set(nk, r.state);
+          queue.push(r.state);
+        }
+      }
+    }
+    const rev = new Map();
+    for (const [a, outs] of edges) for (const b of outs) { if (!rev.has(b)) rev.set(b, []); rev.get(b).push(a); }
+    const good = new Set();
+    const stack = [];
+    for (const [k, st] of seen) if (st.ending) { good.add(k); stack.push(k); }
+    while (stack.length) {
+      const k = stack.pop();
+      for (const p of rev.get(k) || []) if (!good.has(p)) { good.add(p); stack.push(p); }
+    }
+    const softlocks = [];
+    for (const [k, st] of seen) if (!good.has(k)) softlocks.push(st);
+    const missingEndings = Object.keys(world.endings).filter(e => !endings.has(e));
+    return { states: seen.size, endings: [...endings], missingEndings, softlocks, truncated };
+  }
+
+  /**
    * Com a busca sem "largar" (opts.drop = false), largar só cria softlock se
    * voltar a algum lugar depender de carregar um item. Estes são os itens que
    * aparecem em condição "has" de saída e que o jogador consegue largar.
@@ -1185,6 +1341,7 @@
     ENGINE_VERSION, FORMAT, INV, NOWHERE, CONSUMED,
     normalize, validate, compile, newGame, parse, execute, step, newSession,
     serialize, load, checkInvariants, describeLocation, currentArt, visibleItems,
-    explore, candidateIntents, test, stable
+    explore, candidateIntents, test, stable, clickables, nounPhrase,
+    PAD_VERBS, padVerbs, padCommands, exploreClicks
   };
 });

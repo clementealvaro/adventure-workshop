@@ -50,4 +50,22 @@ body { display: flex; justify-content: center; align-items: stretch; padding: 3v
 #cmd.more label { animation: aw-blink 1s steps(1) infinite; cursor: pointer; }
 #cmd.more #input { caret-color: transparent; }
 @keyframes aw-blink { 50% { opacity: 0; } }
-@media (max-width: 600px) { #screen { font-size: 15px; } body { padding: 0; } #frame, #log { padding-left: 10px; padding-right: 10px; } }
+/* Camada de botões (opcional por aventura): gadgets do Workbench. */
+#pad { border-top: 2px solid var(--desk); padding: 8px 20px 0; display: flex; flex-direction: column; gap: 6px; }
+#pad[hidden] { display: none; }
+#pad.wait { opacity: 0.35; }
+#verbs, #things { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+#pad button {
+  font: inherit; font-size: 0.9em; cursor: pointer; padding: 1px 10px;
+  background: #AAAAAA; color: #000; border: 2px solid; border-color: #FFF #000 #000 #FFF;
+}
+#pad button:active, #pad button.on { background: var(--desk); color: var(--bright); border-color: #000 #FFF #FFF #000; }
+#things button { background: transparent; color: var(--echo); border-color: transparent; padding: 1px 4px; }
+#things button.held { color: var(--accent); }
+#things button.exit { color: var(--bright); }
+#things button.held::before { content: "\2022 "; }
+#things button.exit::before { content: "\2192 "; }
+#things button.on { background: var(--echo); color: #000; }
+#things .sep { width: 100%; height: 0; }
+#cmd input::placeholder { color: var(--echo); opacity: 0.8; }
+@media (max-width: 600px) { #screen { font-size: 15px; } body { padding: 0; } #frame, #log, #pad { padding-left: 10px; padding-right: 10px; } }

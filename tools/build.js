@@ -59,6 +59,14 @@ function build(dir, opts) {
     for (const e of report.missingEndings) problems.push(`final inalcançável: ${e}`);
     if (report.softlocks.length) problems.push(`${report.softlocks.length} estado(s) sem caminho para nenhum final (softlock)`);
     for (const v of report.violations.slice(0, 10)) problems.push(`violação: ${v.error} em ${JSON.stringify(v.intent)}`);
+    // Com camada de botões, a aventura tem que ser vencível só clicando.
+    if (AW.padVerbs(world).length) {
+      const cr = AW.exploreClicks(world, { limit: opts.limit || 100000 });
+      report.clicks = cr;
+      if (cr.truncated) warnings.push(`busca por cliques truncada em ${cr.states} estados`);
+      for (const e of cr.missingEndings) problems.push(`final inalcançável só clicando: ${e}`);
+      if (cr.softlocks.length) problems.push(`${cr.softlocks.length} estado(s) em que quem só clica fica preso`);
+    }
   }
 
   if (problems.length) return { ok: false, problems, warnings, report };
@@ -96,5 +104,6 @@ if (require.main === module) {
   }
   const rep = r.report;
   console.log(`estados explorados: ${rep.states}; finais alcançados: ${rep.endings.join(', ')}; softlocks: 0`);
+  if (rep.clicks) console.log(`só clicando: ${rep.clicks.states} estados; finais: ${rep.clicks.endings.join(', ')}; preso: 0`);
   console.log('ok: ' + path.relative(process.cwd(), r.file));
 }

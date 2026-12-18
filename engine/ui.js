@@ -15,6 +15,7 @@
   const $form = document.getElementById('cmd');
   const $input = document.getElementById('input');
   const $title = document.getElementById('title');
+  const $prompt = $form.querySelector('label');
 
   document.title = world.meta.title;
   $title.textContent = world.meta.title;
@@ -45,7 +46,6 @@
     $art.style.width = meta.width * scale + 'px';
     $art.style.height = meta.height * scale + 'px';
   }
-  window.addEventListener('resize', fitArt);
 
   // ---------------------------------------------------------------- texto
 
@@ -59,8 +59,91 @@
   function printResult(r) {
     if (r.title) print(r.title.toUpperCase(), r.ending ? 'ending' : 'heading');
     for (const t of r.text || []) print(t);
-    $log.scrollTop = $log.scrollHeight;
   }
+
+  // ---------------------------------------------------------------- tela
+  //
+  // Como nos adventures de Amiga: nada de barra de rolagem. O texto sobe e o
+  // antigo some pelo topo; se a resposta de um turno não cabe na tela, ela
+  // para em [MAIS] e espera uma tecla (ou um toque) para mostrar o resto.
+  // Linhas cortadas pela borda ficam escondidas: só aparece linha inteira.
+
+  let turnStart = 0;   // índice do primeiro parágrafo do turno no log
+  let paging = false;
+
+  function markTurn() { turnStart = $log.children.length; }
+
+  // Topo e base de cada linha visual do log, em coordenadas do conteúdo.
+  function lineBoxes() {
+    const base = $log.getBoundingClientRect().top - $log.scrollTop;
+    const boxes = [];
+    for (let i = 0; i < $log.children.length; i++) {
+      const p = $log.children[i];
+      const range = document.createRange();
+      range.selectNodeContents(p);
+      for (const r of range.getClientRects()) {
+        if (r.height <= 0) continue;
+        const top = r.top - base, bottom = r.bottom - base;
+        const last = boxes[boxes.length - 1];
+        if (last && Math.abs(last.top - top) < 2) { last.bottom = Math.max(last.bottom, bottom); continue; }
+        boxes.push({ top, bottom, para: i });
+      }
+    }
+    return boxes;
+  }
+
+  // Mostra a janela que começa em `top` e esconde linhas pela metade.
+  function showWindow(top, boxes) {
+    const h = $log.clientHeight;
+    $log.scrollTop = top;
+    top = $log.scrollTop;
+    const vis = boxes.filter(b => b.bottom > top + 0.5 && b.top < top + h - 0.5);
+    let clipTop = 0, clipBottom = 0;
+    if (vis.length) {
+      const first = vis.find(b => b.top >= top - 0.5);
+      const lastFull = [...vis].reverse().find(b => b.bottom <= top + h + 0.5);
+      if (first) clipTop = Math.max(0, first.top - top);
+      if (lastFull) clipBottom = Math.max(0, top + h - lastFull.bottom);
+    }
+    $log.style.clipPath = (clipTop || clipBottom) ? `inset(${clipTop}px 0 ${clipBottom}px 0)` : '';
+    return top;
+  }
+
+  // Chamado depois de cada turno impresso (e da arte já posta no lugar).
+  function present() {
+    const boxes = lineBoxes();
+    const h = $log.clientHeight;
+    const startBox = boxes.find(b => b.para >= turnStart);
+    const start = startBox ? startBox.top : $log.scrollHeight;
+    const end = boxes.length ? boxes[boxes.length - 1].bottom : $log.scrollHeight;
+    if (end - start <= h) { setPaging(false); showWindow($log.scrollHeight, boxes); return; }
+    showWindow(start, boxes);
+    setPaging(true);
+  }
+
+  function more() {
+    const boxes = lineBoxes();
+    const top = $log.scrollTop, h = $log.clientHeight;
+    // Próxima página começa na primeira linha que não coube inteira.
+    const next = boxes.find(b => b.bottom > top + h + 0.5);
+    const end = boxes.length ? boxes[boxes.length - 1].bottom : $log.scrollHeight;
+    if (!next || end - next.top <= h) { setPaging(false); showWindow($log.scrollHeight, boxes); return; }
+    showWindow(next.top, boxes);
+  }
+
+  function setPaging(on) {
+    paging = on;
+    $input.readOnly = on;
+    $prompt.textContent = on ? '[MAIS]' : '>';
+    $form.classList.toggle('more', on);
+  }
+
+  function refit() {
+    if (paging) { const b = lineBoxes(); const t = $log.scrollTop; showWindow(t, b); }
+    else showWindow($log.scrollHeight, lineBoxes());
+  }
+  window.addEventListener('resize', () => { fitArt(); refit(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
   function describe() {
     const d = AW.describeLocation(world, state);
@@ -76,6 +159,8 @@
 
   function begin(fresh, hotSave) {
     $log.innerHTML = '';
+    setPaging(false);
+    markTurn();
     session = AW.newSession();
     let saved = null;
     if (!fresh) { try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; } }
@@ -89,9 +174,11 @@
           const en = world.endings[state.ending];
           printResult({ title: en.title, text: [en.text], ending: state.ending });
           showArt(AW.currentArt(world, state));
+          present();
           return;
         }
         describe();
+        present();
         return;
       }
       print(`(Não foi possível retomar o jogo salvo: ${r.error}. Começando do zero.)`, 'system');
@@ -102,13 +189,20 @@
       print(world.intro.text);
     }
     describe();
+    present();
     autosave();
   }
 
   // ---------------------------------------------------------------- entrada
 
   function submit(text) {
+    markTurn();
     print('> ' + text, 'echo');
+    turn(text);
+    present();
+  }
+
+  function turn(text) {
     const n = AW.normalize(text);
 
     if (confirmRestart) {
@@ -136,6 +230,7 @@
 
   $form.addEventListener('submit', ev => {
     ev.preventDefault();
+    if (paging) { more(); return; }
     const text = $input.value.trim();
     $input.value = '';
     if (!text) return;
@@ -145,11 +240,20 @@
   });
 
   $input.addEventListener('keydown', ev => {
+    if (paging) {
+      if (!['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(ev.key)) { ev.preventDefault(); more(); }
+      return;
+    }
     if (ev.key === 'ArrowUp' && hpos > 0) { hpos--; $input.value = history[hpos]; ev.preventDefault(); }
     if (ev.key === 'ArrowDown') { hpos = Math.min(history.length, hpos + 1); $input.value = history[hpos] || ''; ev.preventDefault(); }
   });
 
-  document.addEventListener('click', () => { if (!window.getSelection().toString()) $input.focus(); });
+  document.addEventListener('click', () => {
+    if (paging) { more(); $input.focus(); return; }
+    if (!window.getSelection().toString()) $input.focus();
+  });
+  // Teclado virtual de celular nem sempre manda keydown com campo só-leitura.
+  $input.addEventListener('beforeinput', ev => { if (paging) { ev.preventDefault(); more(); } });
 
   // Quando publicado como página do Claude, o estado também sobrevive a recargas
   // por esse canal (localStorage pode não existir ali).

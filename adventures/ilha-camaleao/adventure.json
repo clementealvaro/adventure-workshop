@@ -1,0 +1,3408 @@
+{
+ "format": "aw-adventure/1",
+ "meta": {
+  "id": "ilha-camaleao",
+  "title": "ILHA CAMALEÃO · DESTINATÁRIO DESCONHECIDO",
+  "version": "1.0.0",
+  "kind": "aventura",
+  "scale": "P",
+  "language": "pt-BR",
+  "search": "Aventura gráfica de texto com cara de Amiga: 1942, um sargento do Correio Aéreo Nacional é derrubado numa ilha da foz do Pará e encontra nazistas, um farol apagado e um templo antigo. Verbos clicáveis estilo SCUMM ou parser em português.",
+  "note": "CONTÉM SPOILERS. Aventura real do Álvaro: ele não deve ler este arquivo. Argumento original de Gustavo."
+ },
+ "intro": {
+  "art": "queda",
+  "text": "Setembro de 1942, foz do Rio Pará. Faz três semanas que o Brasil declarou guerra à Alemanha, e eu, sargento Juvenal Ferraz, alistado de peito aberto para ir matar nazista na Europa, fui promovido a carteiro.\n\nCorreio Aéreo Nacional. Um Waco amarelo de lona e arame, meia tonelada de saudade alheia no bagageiro e a rota que ninguém quer: levar charque, carta e encomenda para o faroleiro da Ilha Camaleão, um pontinho de mato no meio da baía onde nem o Diabo tem endereço.\n\nHoje, a dez minutos da ilha, apareceu na minha cauda um avião com cruz preta nas asas. Na foz do Pará. Em 1942. Dei uma boa risada.\n\nDepois ele atirou.\n\n(Clique num verbo e depois numa palavra, ou escreva o que quer fazer, em português. AJUDA mostra exemplos. O jogo salva sozinho.)"
+ },
+ "start": {
+  "location": "praia"
+ },
+ "flags": {
+  "malote-livre": false,
+  "malote-aberto": false,
+  "farol-aberto": false,
+  "almofada-molhada": false,
+  "cao-alimentado": false,
+  "fardado": false,
+  "portao-aberto": false,
+  "telegrama-cortado": false,
+  "face": 0,
+  "porta-aberta": false,
+  "altar-ativo": false,
+  "vogt-no-sino": false,
+  "conversa-bene": 0,
+  "conversa-krause": 0,
+  "falou-faroleiro": false,
+  "__nunca": false
+ },
+ "locations": {
+  "praia": {
+   "name": "Praia dos destroços",
+   "nouns": [
+    "praia",
+    "areia"
+   ],
+   "art": "praia",
+   "description": [
+    {
+     "when": {
+      "flag": "malote-livre"
+     },
+     "text": "Uma faixa de areia escura entre o mangue e a baía. O meu Waco está aqui, se é que dá para chamar assim: de bico enterrado na areia, a asa quebrada escorada torta do jeito que eu deixei, a hélice em pedaços. O caixote de provisões arrebentou e tem feijão para todo lado; os caranguejos estão fazendo a festa. Ao norte, uma trilha entra na mata."
+    },
+    {
+     "text": "Uma faixa de areia escura entre o mangue e a baía. O meu Waco está aqui, se é que dá para chamar assim: de bico enterrado na areia, uma asa quebrada caída por cima da carga, a hélice em pedaços espalhados. O caixote de provisões arrebentou e tem feijão para todo lado; os caranguejos estão fazendo a festa. Debaixo da asa caída aparece a ponta de lona do malote do correio. Ao norte, uma trilha entra na mata."
+    }
+   ],
+   "exits": {
+    "norte": {
+     "to": "mata",
+     "aliases": [
+      "trilha",
+      "mata"
+     ]
+    }
+   }
+  },
+  "mata": {
+   "name": "Trilha na mata",
+   "nouns": [
+    "mata",
+    "trilha"
+   ],
+   "art": "mata",
+   "description": "Uma trilha estreita no meio da mata, debaixo de açaizeiros e de uma nuvem de mosquitos que me recebe como se eu fosse o almoço da semana. Alguém passou por aqui faz pouco tempo, de bota de sola grossa: tem pegada funda na lama e ponta de cigarro estrangeiro. Ao sul fica a praia. A leste, por cima das árvores, aparece a ponta branca de um farol. Ao norte, a trilha desce na direção de um cheiro de óleo diesel.",
+   "exits": {
+    "sul": {
+     "to": "praia",
+     "aliases": [
+      "praia"
+     ]
+    },
+    "leste": {
+     "to": "farol",
+     "aliases": [
+      "farol"
+     ]
+    },
+    "norte": {
+     "to": "enseada",
+     "aliases": [
+      "enseada",
+      "diesel"
+     ]
+    }
+   }
+  },
+  "farol": {
+   "name": "Farol da Ilha Camaleão",
+   "nouns": [
+    "farol",
+    "torre branca"
+   ],
+   "art": "farol",
+   "description": [
+    {
+     "when": {
+      "flag": "farol-aberto"
+     },
+     "text": "O térreo do farol, que é cozinha, quarto e sala do Seu Bené: um fogão de lenha, uma rede, um rádio de válvula sem válvula e um santinho de São Cristóvão em cada parede. A escada em caracol sobe para a lanterna, apagada por ordem dos alemães. Seu Bené fica sentado na rede, com uma espingarda velha no colo. A saída é para oeste."
+    },
+    {
+     "text": "O farol da Ilha Camaleão: uma torre branca descascada, com o vidro lá de cima apagado. A porta de ferro está trancada e tem um papel pregado nela. Lá dentro alguma coisa se mexe: a cortina da janelinha baixa balança e volta para o lugar. A trilha volta para oeste."
+    }
+   ],
+   "exits": {
+    "oeste": {
+     "to": "mata",
+     "aliases": [
+      "mata",
+      "trilha"
+     ]
+    },
+    "fora": {
+     "to": "mata"
+    }
+   }
+  },
+  "enseada": {
+   "name": "Enseada dos alemães",
+   "nouns": [
+    "enseada",
+    "barranco"
+   ],
+   "art": "enseada",
+   "description": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "Do alto do barranco vejo a enseada inteira: água parada, um cais de madeira nova e, encostado nele, um submarino comprido e cinzento. O portão da cerca de arame farpado está aberto, e o guarda me bate continência cada vez que eu passo. Perto da lavanderia, o varal e o cachorro, dormindo de barriga cheia. A trilha volta para o sul; a base fica ao norte."
+    },
+    {
+     "when": {
+      "item": "uniforme",
+      "in": "enseada"
+     },
+     "text": "Do alto de um barranco coberto de mato vejo a enseada inteira: água parada, um cais de madeira nova e, encostado nele, um submarino comprido e cinzento, com um número pintado na torre. Uma cerca de arame farpado fecha o caminho até a base, com um portão e um guarda de capacete. Deste lado da cerca, escondido do portão por um barracão de lavanderia, tem um varal com um uniforme de oficial secando, e amarrado perto dele, um cachorro. A trilha volta para o sul; o portão fica ao norte."
+    },
+    {
+     "text": "Do alto de um barranco coberto de mato vejo a enseada inteira: água parada, um cais de madeira nova e, encostado nele, um submarino comprido e cinzento, com um número pintado na torre. Uma cerca de arame farpado fecha o caminho até a base, com um portão e um guarda de capacete. Deste lado da cerca, atrás da lavanderia, sobrou no varal só cueca alemã, e o cachorro dorme de barriga cheia. A trilha volta para o sul; o portão fica ao norte."
+    }
+   ],
+   "exits": {
+    "sul": {
+     "to": "mata",
+     "aliases": [
+      "mata",
+      "trilha"
+     ]
+    },
+    "norte": {
+     "to": "base",
+     "aliases": [
+      "portao",
+      "base",
+      "cerca"
+     ],
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "else": [
+      {
+       "when": {
+        "flag": "fardado"
+       },
+       "text": "Ando até o portão de peito estufado, como oficial que se preze. O guarda bate continência, mas não abre: — Papiere, Herr Leutnant! E estende a mão. Faço cara de quem esqueceu os papéis na outra farda e volto devagar para o mato."
+      },
+      {
+       "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita e fico lá, abraçado com uma formiga, até ele desistir. Com farda do Correio e cara de brasileiro, por esse portão eu não passo."
+      }
+     ]
+    }
+   }
+  },
+  "base": {
+   "name": "Base do submarino",
+   "nouns": [
+    "base",
+    "cais"
+   ],
+   "art": "base",
+   "description": "Dentro da cerca, a base alemã: um cais de tábua nova, o submarino encostado, ressonando óleo, e, amarrado numa boia, um hidroavião com cruz preta nas asas. Foi esse desgraçado que me derrubou. Está tudo estranhamente vazio: só um marinheiro dormindo numa rede entre dois coqueiros, e uma fileira de cabos elétricos que sai de um gerador e some na mata, a leste, por uma picada aberta a facão. A oeste, um barracão de madeira com uma antena no teto. O portão fica ao sul.",
+   "exits": {
+    "sul": {
+     "to": "enseada",
+     "aliases": [
+      "portao",
+      "enseada"
+     ]
+    },
+    "oeste": {
+     "to": "barracao",
+     "aliases": [
+      "barracao",
+      "comando"
+     ]
+    },
+    "dentro": {
+     "to": "barracao"
+    },
+    "leste": {
+     "to": "templo",
+     "aliases": [
+      "picada",
+      "cabos",
+      "templo"
+     ]
+    }
+   }
+  },
+  "barracao": {
+   "name": "Barracão do comando",
+   "nouns": [
+    "barracao",
+    "comando"
+   ],
+   "art": "barracao",
+   "description": "O barracão do comando alemão. Uma mesa de campanha coberta de papel, um mapa da ilha preso na parede, um rádio enorme cheio de luzinhas e, debruçado em cima dele, o operador, dormindo com um fone num ouvido só e a boca aberta. Um ventilador de teto gira devagar, ameaçando a papelada. A saída é para leste.",
+   "exits": {
+    "leste": {
+     "to": "base",
+     "aliases": [
+      "base",
+      "cais"
+     ]
+    },
+    "fora": {
+     "to": "base"
+    }
+   }
+  },
+  "templo": {
+   "name": "O templo",
+   "nouns": [
+    "templo",
+    "clareira",
+    "ruinas"
+   ],
+   "art": "templo",
+   "description": "No meio da ilha, a mata se abre numa clareira de pedra. O templo sai do chão como um dente velho: degraus, colunas comidas de raiz e, na fachada, um mural enorme entalhado. A boca do templo é um poço escuro por onde os cabos dos alemães descem, presos em estacas, com lâmpadas penduradas iluminando uma rampa em espiral que vai para baixo. A picada volta para oeste.",
+   "exits": {
+    "oeste": {
+     "to": "base",
+     "aliases": [
+      "base",
+      "picada"
+     ]
+    },
+    "baixo": {
+     "to": "torre",
+     "aliases": [
+      "rampa",
+      "poco",
+      "torre",
+      "espiral"
+     ]
+    },
+    "dentro": {
+     "to": "torre"
+    }
+   }
+  },
+  "torre": {
+   "name": "Fundo da torre",
+   "nouns": [
+    "torre",
+    "antecamara",
+    "sala redonda"
+   ],
+   "art": "torre",
+   "description": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "O fundo da torre. O sino dos alemães uiva como cachorro em noite de lua, cheio de luz azul pelas frestas, com o doutor Vogt trancado lá dentro. Os cabos correm pelo chão, zumbindo, e entram pela porta redonda até a câmara do fundo. O Krause, encostado na parede, finge estudar um entalhe. A rampa sobe para o templo."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "O fundo da torre, uma sala redonda cheia de cabo, gerador e alemão. No meio, o sino de metal zumbe, com os cabos ligados até a câmara do fundo, e o doutor Vogt anda em volta dele consultando o relógio e espiando a rampa, à espera de Berlim. O Kapitänleutnant Krause fuma encostado na parede. A rampa sobe para o templo."
+    },
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "O fundo da torre, uma sala redonda cheia de cabo, gerador e alemão. No meio, o sino de metal zumbe. A porta redonda de pedra afundou no chão e deixou aberta a passagem para a câmara do fundo, de onde sai um vento frio. O Kapitänleutnant Krause fuma encostado na parede. A rampa sobe para o templo."
+    },
+    {
+     "text": "Desço a rampa em espiral por um tempão, rodando em volta de um poço sem fundo, enquanto passam nas paredes entalhes de cidades vermelhas, gente de olho grande trabalhando em minas, guerras, estrelas. A torre do templo sobe pouco e desce muito, como o meu soldo. Lá embaixo, a rampa termina numa sala redonda cheia de alemão: um gerador, um emaranhado de cabos e, no meio, uma geringonça de metal em forma de sino, do tamanho de um carro, zumbindo. Do lado dela, dois homens discutem: um magro de jaleco branco por cima da farda preta da SS e um oficial de marinha barbudo, de braços cruzados. Na parede do fundo, uma porta redonda de pedra, lacrada, com um disco de pedra preta no centro. A rampa sobe para o templo."
+    }
+   ],
+   "exits": {
+    "cima": {
+     "to": "templo",
+     "aliases": [
+      "rampa",
+      "templo",
+      "espiral"
+     ]
+    },
+    "dentro": {
+     "to": "camara",
+     "aliases": [
+      "camara",
+      "porta redonda",
+      "passagem"
+     ],
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "else": "A porta redonda de pedra está lacrada. Os alemães tentaram de tudo, pelo jeito: tem marca de broca, de pé de cabra e até de dinamite em volta. Nada."
+    }
+   }
+  },
+  "camara": {
+   "name": "A câmara da âncora",
+   "nouns": [
+    "camara"
+   ],
+   "art": "camara",
+   "description": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "A câmara redonda, alta como uma igreja, com estrelas entalhadas acesas nas paredes. Sobre o altar flutua a esfera de cristal escuro, agora cheia de raios azuis que correm pelos cabos dos alemães e sobem até o sino. A faísca lá dentro pisca rápido, aflita. A saída é pela porta redonda."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "A câmara redonda, alta como uma igreja, com as estrelas das paredes acesas. Sobre o altar flutua a esfera de cristal escuro, livre da concha de pedra, que se abriu como uma flor. Os alemães prenderam garras de cobre na base do altar, ligadas por cabos ao sino lá de fora. Dentro da esfera, uma faísca azul pisca devagar, como um coração. A saída é pela porta redonda."
+    },
+    {
+     "text": "Uma câmara redonda, alta como uma igreja, com as paredes cobertas de estrelas entalhadas. No meio, sobre um altar de pedra, uma esfera de cristal escuro do tamanho de uma melancia flutua presa dentro de uma concha de pedra fechada, e lá dentro uma faísca azul pisca devagar, como um coração. Na frente do altar tem um encaixe redondo do tamanho de um punho. O doutor da SS rodeia a concha apalpando, medindo com régua e xingando em alemão. A saída é pela porta redonda."
+    }
+   ],
+   "exits": {
+    "fora": {
+     "to": "torre",
+     "aliases": [
+      "porta redonda",
+      "torre",
+      "sala"
+     ]
+    }
+   }
+  }
+ },
+ "items": {
+  "waco": {
+   "name": "o Waco",
+   "nouns": [
+    "waco",
+    "aviao",
+    "biplano",
+    "destrocos",
+    "motor"
+   ],
+   "at": "praia",
+   "portable": false,
+   "description": "Meu Waco CPF-5, amarelo-canário, orgulho do Correio Aéreo Nacional e, desde hoje, recife artificial. O motor é sucata, o rádio é sucata e eu, por milagre, só tenho um galo na testa. Na lona da fuselagem dá para contar os furos de bala. Dezessete. O alemão atirava bem.",
+   "label": "Waco"
+  },
+  "asa": {
+   "name": "a asa caída",
+   "nouns": [
+    "asa",
+    "longarina"
+   ],
+   "at": "praia",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "malote-livre"
+     },
+     "text": "A asa de baixo, quebrada, escorada torta na areia. Fica assim. Eu também ficaria."
+    },
+    {
+     "text": "A asa de baixo quebrou na queda e desabou em cima do bagageiro. Madeira, lona e uns cem quilos de azar. Debaixo dela aparece a ponta do malote do correio. Com as mãos não levanto isso nem com reza; precisava de uma coisa comprida e dura para fazer de alavanca."
+    }
+   ],
+   "label": "asa"
+  },
+  "malote-preso": {
+   "name": "o malote preso",
+   "nouns": [
+    "malote",
+    "lona",
+    "ponta",
+    "correspondencia"
+   ],
+   "at": "praia",
+   "portable": false,
+   "description": "A ponta de lona do malote do correio, presa debaixo da asa caída. Toda a correspondência da ilha está lá dentro, esperando a boa vontade de cem quilos de madeira.",
+   "visibleWhen": {
+    "not": {
+     "flag": "malote-livre"
+    }
+   },
+   "label": "malote"
+  },
+  "helice": {
+   "name": "um pedaço de hélice",
+   "nouns": [
+    "helice",
+    "pa",
+    "pedaco",
+    "remo"
+   ],
+   "at": "praia",
+   "portable": true,
+   "description": "Um pedaço de pá da hélice, de madeira laminada, comprido feito um remo, com a ponta forrada de latão. Inteiro, servia para voar. Assim, serve para pouca coisa. Para alguma coisa, talvez.",
+   "adjectives": [
+    "quebrada",
+    "madeira"
+   ]
+  },
+  "caixote": {
+   "name": "o caixote de provisões",
+   "nouns": [
+    "caixote",
+    "provisoes",
+    "carga",
+    "feijao",
+    "caranguejos"
+   ],
+   "at": "praia",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "item": "charque",
+      "in": "praia"
+     },
+     "text": "As provisões do faroleiro, arrebentadas na areia. O feijão virou banquete de caranguejo; a lata de querosene amassou, furou e vazou toda. Sobrou inteiro um pacote de charque."
+    },
+    {
+     "text": "As provisões do faroleiro, arrebentadas na areia. O feijão virou banquete de caranguejo e a lata de querosene vazou toda. Os caranguejos me olham como quem pergunta se tem sobremesa."
+    }
+   ],
+   "label": "caixote"
+  },
+  "charque": {
+   "name": "um pacote de charque",
+   "nouns": [
+    "charque",
+    "carne",
+    "pacote",
+    "carne seca"
+   ],
+   "at": "praia",
+   "portable": true,
+   "description": "Um pacote de charque de Pelotas, embrulhado em folha do Correio do Povo. Salgado como a minha sorte e duro como a minha cabeça. Cheira forte. Qualquer bicho num raio de um quilômetro sabe que isso existe."
+  },
+  "malote": {
+   "name": "o malote",
+   "nouns": [
+    "malote",
+    "bolsa",
+    "saco",
+    "lona"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "O malote do Correio Aéreo Nacional: lona grossa, alça de couro e, por dentro, forro de borracha para aguentar chuva amazônica. Não passa água, não passa poeira, não passa nada. Foi feito para isso.",
+   "consumable": false
+  },
+  "carta": {
+   "name": "uma carta",
+   "nouns": [
+    "carta",
+    "envelope"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "Envelope azul, letra redonda de moça: 'Sr. Benedito Pinheiro, faroleiro, Ilha Camaleão'. Remetente: Rosinha, Belém do Pará. É a única carta que sobreviveu inteira; as outras viraram sopa de água salgada."
+  },
+  "encomenda": {
+   "name": "uma encomenda",
+   "nouns": [
+    "encomenda",
+    "embrulho",
+    "pacote pardo"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "Um embrulho de papel pardo amarrado com barbante, para o 'Sr. Benedito Pinheiro'. Pelo peso e pelo barulho, é garrafa. Abrir encomenda dos outros é crime federal. Por outro lado, estou numa ilha cheia de nazista."
+  },
+  "carimbo": {
+   "name": "o carimbo",
+   "nouns": [
+    "carimbo"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "O carimbo da agência, cabo de madeira e borracha gasta: 'DESTINATÁRIO DESCONHECIDO', com as asinhas do Correio Aéreo em volta. É o carimbo que a gente bate na carta que não acha dono. Às vezes acho que bateram um desses em mim."
+  },
+  "almofada": {
+   "name": "a almofada de carimbo",
+   "nouns": [
+    "almofada",
+    "tinta"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": [
+    {
+     "when": {
+      "flag": "almofada-molhada"
+     },
+     "text": "A almofada de carimbo, roxa e molhadinha, com cheiro de alambique. Pronta para trabalhar."
+    },
+    {
+     "text": "A almofada de carimbo da agência, seca como o sertão em outubro. A tinta roxa virou uma crosta rachada. Precisava de um pouco de líquido, e não qualquer líquido: água só faz lama."
+    }
+   ],
+   "adjectives": [
+    "carimbo"
+   ]
+  },
+  "cachaca": {
+   "name": "uma garrafa de cachaça",
+   "nouns": [
+    "cachaca",
+    "garrafa",
+    "pinga",
+    "aguardente"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "Cachaça de Abaetetuba, das boas, com rótulo de um galo cantando. Cinquenta graus de álcool e duzentos de saudade. Serve para beber, para desinfetar ferida e, dizem, para tirar mancha de quase tudo."
+  },
+  "pegadas": {
+   "name": "as pegadas",
+   "nouns": [
+    "pegadas",
+    "pegada",
+    "lama",
+    "bota",
+    "botas"
+   ],
+   "at": "mata",
+   "portable": false,
+   "description": "Pegada de bota militar, sola com cravo. Vai e volta da enseada para o norte, muitas vezes. Ninguém anda tanto assim numa ilha sem motivo.",
+   "clickable": false
+  },
+  "cigarros": {
+   "name": "as pontas de cigarro",
+   "nouns": [
+    "cigarro",
+    "cigarros",
+    "ponta",
+    "pontas",
+    "bituca"
+   ],
+   "at": "mata",
+   "portable": false,
+   "description": "Juno, cigarro alemão. Esse povo está fumando no meu país sem pagar imposto.",
+   "clickable": false
+  },
+  "mosquitos": {
+   "name": "os mosquitos",
+   "nouns": [
+    "mosquitos",
+    "mosquito",
+    "carapana",
+    "nuvem"
+   ],
+   "at": "mata",
+   "portable": false,
+   "description": "Carapanã do Pará, do tamanho de um teco-teco. Se os alemães tivessem uma força aérea assim, já tinham ganhado a guerra.",
+   "clickable": false
+  },
+  "porta-farol": {
+   "name": "a porta do farol",
+   "nouns": [
+    "porta",
+    "janela",
+    "cortina",
+    "janelinha"
+   ],
+   "at": "farol",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "farol-aberto"
+     },
+     "text": "A porta de ferro do farol, agora aberta. Do lado de dentro, uma tranca de madeira do tamanho de uma perna."
+    },
+    {
+     "text": "Uma porta de ferro grossa, pintada de branco há muito tempo, trancada por dentro. Do lado, uma janelinha com cortina. Embaixo da porta, uma fresta de dois dedos, por onde sai cheiro de café requentado."
+    }
+   ],
+   "label": "porta"
+  },
+  "aviso": {
+   "name": "um aviso alemão",
+   "nouns": [
+    "aviso",
+    "papel",
+    "edital",
+    "bekanntmachung"
+   ],
+   "at": "farol",
+   "portable": true,
+   "description": "Um papel datilografado em alemão: 'BEKANNTMACHUNG. Das Leuchtfeuer bleibt AUS. Zuwiderhandlung wird bestraft.' Embaixo, uma assinatura grande e mandona: Krause, Kapitänleutnant. Não falo alemão, mas reconheço ordem de oficial quando vejo uma. O que não tem é carimbo; o canto do papel está em branco, com um quadradinho desenhado esperando por ele.",
+   "adjectives": [
+    "alemao"
+   ]
+  },
+  "faroleiro": {
+   "name": "o faroleiro",
+   "nouns": [
+    "faroleiro",
+    "bene",
+    "benedito",
+    "velho",
+    "voz",
+    "alguem"
+   ],
+   "at": "farol",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "farol-aberto"
+     },
+     "text": "Seu Benedito Pinheiro, faroleiro da Ilha Camaleão há trinta anos: magro, de camiseta regata, bigode de vassoura e uma espingarda de caça que não deve atirar desde a Revolução de 30. Tem cara de quem fala pouco com gente e muito com santo."
+    },
+    {
+     "text": "Não vejo ninguém, mas atrás da cortina da janelinha alguém respira alto e fica muito quieto. Quieto do jeito que só fica quem está com uma arma na mão."
+    }
+   ],
+   "label": "faroleiro"
+  },
+  "lanterna": {
+   "name": "a lanterna do farol",
+   "nouns": [
+    "lanterna",
+    "escada",
+    "lente",
+    "luz"
+   ],
+   "at": "farol",
+   "portable": false,
+   "description": "Lá em cima, a lente do farol, apagada por ordem dos alemães. Os navios passam no escuro e o Seu Bené reza para não ter naufrágio na conta dele.",
+   "visibleWhen": {
+    "flag": "farol-aberto"
+   },
+   "clickable": false
+  },
+  "guarda": {
+   "name": "o guarda",
+   "nouns": [
+    "guarda",
+    "sentinela",
+    "soldado",
+    "alemao"
+   ],
+   "at": "enseada",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "O guarda do portão, que agora me bate continência com um respeito que nem o meu sargento tem por mim."
+    },
+    {
+     "text": "Um soldado alemão de capacete, fuzil no ombro e cara de quem nunca na vida passou num portão sem papel carimbado. Daqui do mato ele não me vê."
+    }
+   ],
+   "label": "guarda"
+  },
+  "cachorro": {
+   "name": "o cachorro",
+   "nouns": [
+    "cachorro",
+    "cao",
+    "pastor",
+    "bicho",
+    "corrente"
+   ],
+   "at": "enseada",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "cao-alimentado"
+     },
+     "text": "O pastor-alemão, de barriga cheia de charque gaúcho, dorme de pata para cima. Agora ele é patriota."
+    },
+    {
+     "text": "Um pastor-alemão magro de dar dó, com as costelas aparecendo, amarrado numa corrente perto do varal. Pela cara, faz três semanas que só come resto de chucrute de lata. Me fareja de longe e rosna baixinho."
+    }
+   ],
+   "label": "cachorro"
+  },
+  "varal": {
+   "name": "o varal",
+   "nouns": [
+    "varal",
+    "lavanderia",
+    "roupa",
+    "cueca"
+   ],
+   "at": "enseada",
+   "portable": false,
+   "description": "Um varal atrás da lavanderia, escondido do portão. Roupa de marinheiro alemão secando ao sol brasileiro, que é o único que eles vão conquistar.",
+   "clickable": false
+  },
+  "uniforme": {
+   "name": "um uniforme de oficial",
+   "nouns": [
+    "uniforme",
+    "farda",
+    "dolma",
+    "quepe",
+    "roupa de oficial"
+   ],
+   "at": "enseada",
+   "portable": true,
+   "description": "Um uniforme de oficial da Kriegsmarine, azul-escuro, com galão dourado e quepe pendurado no mesmo pregador. Do tamanho de um homem baixo e gordo. Eu sou um homem baixo e magro. Dá.",
+   "adjectives": [
+    "oficial",
+    "alemao"
+   ]
+  },
+  "submarino-longe": {
+   "name": "o submarino",
+   "nouns": [
+    "submarino",
+    "uboot",
+    "u-boot"
+   ],
+   "at": "enseada",
+   "portable": false,
+   "description": "Um U-boot cinzento, comprido como uma rua de Belém. Dentro do meu país. Sem pedir licença.",
+   "clickable": false
+  },
+  "passe": {
+   "name": "o aviso carimbado",
+   "nouns": [
+    "passe",
+    "aviso",
+    "papel",
+    "salvo-conduto",
+    "documento"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "O aviso do Krause, agora com um carimbo roxo no canto: 'DESTINATÁRIO DESCONHECIDO', asinhas e tudo. Com a assinatura do lado, parece documento do Reich. Parece até documento do Vaticano.",
+   "adjectives": [
+    "carimbado"
+   ]
+  },
+  "lamina": {
+   "name": "uma lâmina de barbear",
+   "nouns": [
+    "lamina",
+    "gillette",
+    "navalha"
+   ],
+   "at": "@nenhum",
+   "portable": true,
+   "description": "Uma lâmina Gillette, embrulhada em papel, que veio no bolso do dólmã. Afiada o bastante para cortar papel com a precisão de um cirurgião.",
+   "adjectives": [
+    "barbear"
+   ]
+  },
+  "submarino": {
+   "name": "o submarino",
+   "nouns": [
+    "submarino",
+    "uboot",
+    "u-boot",
+    "torre"
+   ],
+   "at": "base",
+   "portable": false,
+   "description": "De perto, o U-boot é ainda maior e mais feio. Entrar? Nem a pau. Já basta ter caído de avião, não vou afundar de submarino no mesmo dia.",
+   "label": "submarino"
+  },
+  "hidroaviao": {
+   "name": "o hidroavião",
+   "nouns": [
+    "hidroaviao",
+    "arado",
+    "cruz"
+   ],
+   "at": "base",
+   "portable": false,
+   "description": "Um Arado com flutuadores e cruz preta nas asas. Foi ele. Pensei em furar o tanque dele. Pensei melhor: a guerra é minha, mas a explosão também ia ser.",
+   "label": "hidroavião"
+  },
+  "marinheiro": {
+   "name": "o marinheiro",
+   "nouns": [
+    "marinheiro",
+    "rede"
+   ],
+   "at": "base",
+   "portable": false,
+   "description": "Um marinheiro alemão dormindo numa rede entre dois coqueiros, chapéu na cara. Em três semanas já aprendeu o melhor do Brasil.",
+   "clickable": false
+  },
+  "cabos": {
+   "name": "os cabos",
+   "nouns": [
+    "cabos",
+    "cabo",
+    "gerador",
+    "fios"
+   ],
+   "at": "base",
+   "portable": false,
+   "description": "Uma fileira grossa de cabos que sai do gerador e some a leste, pela picada. Seja lá o que os alemães foram fazer no meio da mata, precisa de muita eletricidade.",
+   "clickable": false
+  },
+  "operador": {
+   "name": "o operador de rádio",
+   "nouns": [
+    "operador",
+    "funker",
+    "radiotelegrafista",
+    "soldado"
+   ],
+   "at": "barracao",
+   "portable": false,
+   "description": "Um rapaz loiro de fone no ouvido, babando no braço. Acordar o único alemão que dorme em serviço seria crime contra duas pátrias.",
+   "label": "operador"
+  },
+  "radio": {
+   "name": "o rádio",
+   "nouns": [
+    "radio",
+    "teleimpressora",
+    "aparelho"
+   ],
+   "at": "barracao",
+   "portable": false,
+   "description": "Um rádio militar com teleimpressora acoplada, cheio de luzinhas. Do lado dele, na fita de papel que sai da máquina, tem uma mensagem recém-chegada.",
+   "label": "rádio"
+  },
+  "telegrama": {
+   "name": "um telegrama",
+   "nouns": [
+    "telegrama",
+    "fita",
+    "mensagem",
+    "papel"
+   ],
+   "at": "barracao",
+   "portable": true,
+   "description": [
+    {
+     "when": {
+      "flag": "telegrama-cortado"
+     },
+     "text": "A fita do telegrama, agora com uma emenda caprichada no meio: 'AN DR VOGT STOP SPRUNG GENEHMIGT STOP BERLIN'. Não sei o que é Sprung, mas genehmigt tem cara de coisa boa."
+    },
+    {
+     "text": "Uma tira de papel da teleimpressora, recém-saída da máquina: 'AN DR VOGT STOP SPRUNG NICHT GENEHMIGT STOP WARTEN SIE STOP BERLIN'. Alemão eu não falo, mas NICHT eu conheço do cinema: é o que o vilão grita antes de levar um soco. Quer dizer 'não'. Tem um tal doutor Vogt esperando uma resposta de Berlim, e a resposta é não."
+    }
+   ],
+   "adjectives": [
+    "berlim"
+   ]
+  },
+  "mapa": {
+   "name": "o mapa",
+   "nouns": [
+    "mapa",
+    "parede"
+   ],
+   "at": "barracao",
+   "portable": false,
+   "description": "Um mapa da ilha feito à mão. A enseada, o farol e, a leste da base, um círculo vermelho: TEMPEL. Num canto, desenhado a lápis, um corte do templo: uma torre que sobe pouco e desce muito, terminando numa câmara marcada com um X. Ao lado do X, alguém escreveu ANKER e sublinhou duas vezes.",
+   "label": "mapa"
+  },
+  "mesa": {
+   "name": "a mesa",
+   "nouns": [
+    "mesa",
+    "papelada",
+    "papeis"
+   ],
+   "at": "barracao",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "item": "pedra",
+      "in": "barracao"
+     },
+     "text": "Uma mesa de campanha coberta de relatório, recibo e papel carbono. Segurando a pilha contra o vento do ventilador, um peso de papel de pedra. Do lado, um caderno de capa preta."
+    },
+    {
+     "text": "Uma mesa de campanha coberta de relatório, recibo e papel carbono, agora voando para todo lado com o ventilador. Do lado, um caderno de capa preta."
+    }
+   ],
+   "label": "mesa"
+  },
+  "caderno": {
+   "name": "o caderno de Vogt",
+   "nouns": [
+    "caderno",
+    "diario",
+    "notas",
+    "vogt"
+   ],
+   "at": "barracao",
+   "portable": false,
+   "description": "Um caderno de capa preta: 'Dr. H. Vogt, Ahnenerbe'. Está todo em alemão, mas o doutor desenha melhor do que escreve. Numa página, ele desenhou a porta redonda de um templo, com um disco de pedra no centro, e do lado o desenho deste peso de papel. Entre os dois, um sinal de igual e três pontos de interrogação.\n\nNa página seguinte, o disco de novo, com quatro desenhos em volta: sol, lua, olho, cruz. O sol está riscado, a lua riscada, o olho riscado. Na cruz, ele escreveu: 'Unsinn! Kritzelei der Missionare.' Unsinn eu não sei o que é, mas, pelo jeito que está sublinhado três vezes, é xingamento. E Missionare até eu entendo.",
+   "label": "caderno",
+   "adjectives": [
+    "preto"
+   ]
+  },
+  "pedra": {
+   "name": "um peso de papel de pedra",
+   "nouns": [
+    "pedra",
+    "peso",
+    "peso de papel"
+   ],
+   "at": "barracao",
+   "portable": true,
+   "description": [
+    {
+     "when": {
+      "flag": "face",
+      "is": 0
+     },
+     "text": "Um disco grosso de pedra preta polida, do tamanho de um punho, com quatro desenhos em volta, um em cada quarto: um sol, uma lua, um olho e uma cruz. Agora o de cima é o sol. Tem uma coisa esquisita nele: está sempre morno, e de vez em quando vibra um pouquinho, como se alguém, muito longe, tivesse encostado nele."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 1
+     },
+     "text": "Um disco grosso de pedra preta polida, do tamanho de um punho, com quatro desenhos em volta, um em cada quarto: um sol, uma lua, um olho e uma cruz. Agora o de cima é a lua. Tem uma coisa esquisita nele: está sempre morno, e de vez em quando vibra um pouquinho, como se alguém, muito longe, tivesse encostado nele."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 2
+     },
+     "text": "Um disco grosso de pedra preta polida, do tamanho de um punho, com quatro desenhos em volta, um em cada quarto: um sol, uma lua, um olho e uma cruz. Agora o de cima é o olho. Tem uma coisa esquisita nele: está sempre morno, e de vez em quando vibra um pouquinho, como se alguém, muito longe, tivesse encostado nele."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 3
+     },
+     "text": "Um disco grosso de pedra preta polida, do tamanho de um punho, com quatro desenhos em volta, um em cada quarto: um sol, uma lua, um olho e uma cruz. Agora o de cima é a cruz. Tem uma coisa esquisita nele: está sempre morno, e de vez em quando vibra um pouquinho, como se alguém, muito longe, tivesse encostado nele."
+    }
+   ],
+   "adjectives": [
+    "preta",
+    "papel"
+   ]
+  },
+  "mural": {
+   "name": "o mural",
+   "nouns": [
+    "mural",
+    "fachada",
+    "entalhe",
+    "figuras",
+    "desenhos"
+   ],
+   "at": "templo",
+   "portable": false,
+   "description": "O mural conta uma história em figuras. No alto, uma estrela vermelha. Dela descem homenzinhos de cabeça grande e olho enorme, com uma cruz no peito, e os índios se ajoelham.\n\nMais embaixo, os homenzinhos entregam duas pedras redondas iguais, ligadas por uma linha de luz: uma fica na mão de um índio, a outra é posta numa porta. Embaixo de tudo, uma fila de índios carrega uma bola brilhante para dentro da terra.\n\nDuas pedras iguais e uma linha entre elas. Isso é religião ou é eletricidade. Ou as duas coisas, que no Pará não é raro.",
+   "label": "mural"
+  },
+  "disco": {
+   "name": "a porta redonda",
+   "nouns": [
+    "disco",
+    "porta",
+    "porta redonda",
+    "roda",
+    "lacre"
+   ],
+   "at": "torre",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "A porta redonda afundou inteira no chão. Ficou só o buraco, alto como dois homens, dando para a câmara do fundo."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 0
+     },
+     "text": "Uma roda de pedra da altura de dois homens, lacrando a passagem. No centro, um disco de pedra preta polida com quatro desenhos em volta: sol, lua, olho e cruz. Agora o de cima é o sol. É idêntico ao peso de papel do barracão, só que cravado na porta. Em volta, marca de broca, de pé de cabra e de dinamite. Nada fez efeito."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 1
+     },
+     "text": "Uma roda de pedra da altura de dois homens, lacrando a passagem. No centro, um disco de pedra preta polida com quatro desenhos em volta: sol, lua, olho e cruz. Agora o de cima é a lua. É idêntico ao peso de papel do barracão, só que cravado na porta. Em volta, marca de broca, de pé de cabra e de dinamite. Nada fez efeito."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 2
+     },
+     "text": "Uma roda de pedra da altura de dois homens, lacrando a passagem. No centro, um disco de pedra preta polida com quatro desenhos em volta: sol, lua, olho e cruz. Agora o de cima é o olho. É idêntico ao peso de papel do barracão, só que cravado na porta. Em volta, marca de broca, de pé de cabra e de dinamite. Nada fez efeito."
+    },
+    {
+     "when": {
+      "flag": "face",
+      "is": 3
+     },
+     "text": "Uma roda de pedra da altura de dois homens, lacrando a passagem. No centro, um disco de pedra preta polida com quatro desenhos em volta: sol, lua, olho e cruz. Agora o de cima é a cruz. É idêntico ao peso de papel do barracão, só que cravado na porta. Em volta, marca de broca, de pé de cabra e de dinamite. Nada fez efeito."
+    }
+   ],
+   "label": "porta redonda"
+  },
+  "sino": {
+   "name": "o sino",
+   "nouns": [
+    "sino",
+    "glocke",
+    "maquina",
+    "geringonca",
+    "portinhola"
+   ],
+   "at": "torre",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "O sino uiva e treme, com luz azul saindo pelas frestas da portinhola trancada. O doutor está lá dentro, rumo ao futuro, ou pelo menos é o que ele acha."
+    },
+    {
+     "text": "Um sino de metal da altura de um carro, cheio de bobina, com uma portinhola na lateral. Numa plaquinha: DIE GLOCKE. Zumbe e cheira a tempestade. Os cabos dele correm pelo chão até a porta redonda. Entrar numa máquina nazista que ninguém sabe para onde vai? Não, obrigado. Já bastou o Waco."
+    }
+   ],
+   "label": "sino"
+  },
+  "vogt": {
+   "name": "o doutor Vogt",
+   "nouns": [
+    "vogt",
+    "doutor",
+    "cientista",
+    "jaleco",
+    "ss",
+    "magro"
+   ],
+   "at": "torre",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Trancado dentro do sino. Pela frestinha da portinhola dá para ver o monóculo dele brilhando de felicidade."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "O doutor Vogt anda em volta do sino como noivo em porta de igreja, consultando o relógio e olhando para a rampa, à espera de Berlim."
+    },
+    {
+     "text": "Um homem magro de óculos redondos, jaleco branco por cima da farda preta da SS e um bigodinho que ele deve achar elegante. Fala alto, gesticula muito e ainda não olhou direito para mim. Para ele, um tenente é um móvel."
+    }
+   ],
+   "label": "Vogt"
+  },
+  "krause": {
+   "name": "o Krause",
+   "nouns": [
+    "krause",
+    "barbudo",
+    "comandante",
+    "capitao",
+    "oficial de marinha",
+    "kapitanleutnant"
+   ],
+   "at": "torre",
+   "portable": false,
+   "description": "Kapitänleutnant Krause, comandante do submarino: barba ruiva, olho cansado, farda de marinha manchada de óleo. Tem cara de quem queria estar em casa, em Kiel, e não numa caverna com um maluco da SS.",
+   "label": "Krause"
+  },
+  "esfera": {
+   "name": "a esfera",
+   "nouns": [
+    "esfera",
+    "ancora",
+    "cristal",
+    "bola",
+    "faisca",
+    "concha",
+    "anker"
+   ],
+   "at": "camara",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "A esfera de cristal está carregada como para-raios em dia de temporal: raios azuis correm dela pelos cabos até o sino. Encostar a mão nisso agora, assim, sem nada, é virar torresmo."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "A esfera de cristal escuro flutua solta sobre o altar, livre da concha. A faísca azul lá dentro pisca devagar. Os cabos dos alemães estão presos em volta dela com garras de cobre."
+    },
+    {
+     "text": "Uma esfera de cristal escuro do tamanho de uma melancia, presa dentro de uma concha de pedra fechada como uma ostra. A faísca azul lá dentro pisca devagar, como um coração. A concha não tem fresta nem para unha."
+    }
+   ],
+   "label": "esfera"
+  },
+  "altar": {
+   "name": "o altar",
+   "nouns": [
+    "altar",
+    "encaixe",
+    "buraco"
+   ],
+   "at": "camara",
+   "portable": false,
+   "description": [
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "O altar de pedra, com o peso de papel encaixado na frente. As estrelas das paredes continuam acesas."
+    },
+    {
+     "text": "Um altar de pedra lisa. Na frente, um encaixe redondo e raso, do tamanho de um punho, com um risco em cima, como quem marca a posição certa."
+    }
+   ],
+   "label": "altar"
+  },
+  "estrelas": {
+   "name": "as estrelas",
+   "nouns": [
+    "estrelas",
+    "paredes",
+    "teto"
+   ],
+   "at": "camara",
+   "portable": false,
+   "description": "As paredes estão cobertas de estrelas entalhadas, ligadas por linhas. Um mapa do céu. Ou de um caminho.",
+   "clickable": false
+  }
+ },
+ "rules": [
+  {
+   "id": "soltar-malote",
+   "verb": [
+    "usar",
+    "mover",
+    "empurrar"
+   ],
+   "object": "helice",
+   "with": "asa",
+   "when": {
+    "not": {
+     "flag": "malote-livre"
+    }
+   },
+   "text": "Enfio a pá da hélice debaixo da asa, apoio num pedaço de longarina e jogo o corpo todo. A asa range, sobe um palmo, e eu puxo o malote com o pé antes que ela desabe de novo. Patrimônio da União resgatado. A hélice ficou entalada lá embaixo. Descanse em paz.",
+   "do": [
+    {
+     "set": {
+      "malote-livre": true
+     }
+    },
+    {
+     "consume": "helice"
+    },
+    {
+     "take": "malote"
+    }
+   ],
+   "else": "O malote já está comigo. A asa pode descansar."
+  },
+  {
+   "id": "soltar-malote-2",
+   "verb": [
+    "usar",
+    "mover",
+    "empurrar"
+   ],
+   "object": "helice",
+   "with": "malote-preso",
+   "when": {
+    "not": {
+     "flag": "malote-livre"
+    }
+   },
+   "text": "Enfio a pá da hélice debaixo da asa, apoio num pedaço de longarina e jogo o corpo todo. A asa range, sobe um palmo, e eu puxo o malote com o pé antes que ela desabe de novo. Patrimônio da União resgatado. A hélice ficou entalada lá embaixo. Descanse em paz.",
+   "do": [
+    {
+     "set": {
+      "malote-livre": true
+     }
+    },
+    {
+     "consume": "helice"
+    },
+    {
+     "take": "malote"
+    }
+   ]
+  },
+  {
+   "id": "malote-preso",
+   "verb": [
+    "pegar",
+    "puxar",
+    "mover",
+    "empurrar",
+    "abrir"
+   ],
+   "object": [
+    "malote-preso",
+    "asa"
+   ],
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Puxo, empurro, faço força com as costas e quase faço outra coisa também. A asa não se mexe; o malote estica e fica. Cem quilos de madeira e azar. Com a mão não vai; precisava de alguma coisa comprida e dura para fazer de alavanca.",
+   "text": "Puxo, empurro, faço força com as costas e quase faço outra coisa também. A asa não se mexe; o malote estica e fica. Cem quilos de madeira e azar. Com a mão não vai; precisava de alguma coisa comprida e dura para fazer de alavanca."
+  },
+  {
+   "id": "abrir-malote",
+   "verb": [
+    "abrir",
+    "examinar",
+    "usar"
+   ],
+   "object": "malote",
+   "when": {
+    "not": {
+     "flag": "malote-aberto"
+    }
+   },
+   "text": "Abro o malote em cima de uma pedra. A água entrou pelo rasgo da alça e a maior parte da correspondência virou papa. Sobrou uma carta inteira, uma encomenda embrulhada em papel pardo, o carimbo da agência e a almofada de tinta. Guardo tudo.\n\nO malote em si é bom: lona grossa por fora e forro de borracha por dentro, para aguentar chuva amazônica. Também guardo. O Correio desconta do soldo o malote perdido.",
+   "do": [
+    {
+     "set": {
+      "malote-aberto": true
+     }
+    },
+    {
+     "take": "carta"
+    },
+    {
+     "take": "encomenda"
+    },
+    {
+     "take": "carimbo"
+    },
+    {
+     "take": "almofada"
+    }
+   ]
+  },
+  {
+   "id": "comer-charque",
+   "verb": [
+    "comer"
+   ],
+   "object": "charque",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Agora não. Sem farinha e sem água, isso me mata de sede antes dos alemães.",
+   "text": "Agora não. Sem farinha e sem água, isso me mata de sede antes dos alemães."
+  },
+  {
+   "id": "carta-porta-0",
+   "verb": [
+    "usar",
+    "dar",
+    "colocar"
+   ],
+   "object": "carta",
+   "with": "porta-farol",
+   "at": "farol",
+   "when": {
+    "not": {
+     "flag": "farol-aberto"
+    }
+   },
+   "text": "Passo a carta por baixo da porta, pela fresta. Silêncio. Do outro lado, um fósforo acende. Depois, um soluço que o velho disfarça muito mal de tosse.\n\n— É a letra da Rosinha...\n\nA tranca corre, a porta abre, e aparece um velho magro de camiseta regata, bigode de vassoura e uma espingarda de caça que não deve atirar desde a Revolução de 30.\n\n— Entra, menino. Entra antes que eles vejam. Benedito Pinheiro, seu criado. Desculpa a recepção; faz três semanas que a ilha é dos alemães.",
+   "do": [
+    {
+     "set": {
+      "farol-aberto": true
+     }
+    },
+    {
+     "consume": "carta"
+    }
+   ]
+  },
+  {
+   "id": "carta-porta-1",
+   "verb": [
+    "usar",
+    "dar",
+    "colocar"
+   ],
+   "object": "carta",
+   "with": "faroleiro",
+   "at": "farol",
+   "when": {
+    "not": {
+     "flag": "farol-aberto"
+    }
+   },
+   "text": "Passo a carta por baixo da porta, pela fresta. Silêncio. Do outro lado, um fósforo acende. Depois, um soluço que o velho disfarça muito mal de tosse.\n\n— É a letra da Rosinha...\n\nA tranca corre, a porta abre, e aparece um velho magro de camiseta regata, bigode de vassoura e uma espingarda de caça que não deve atirar desde a Revolução de 30.\n\n— Entra, menino. Entra antes que eles vejam. Benedito Pinheiro, seu criado. Desculpa a recepção; faz três semanas que a ilha é dos alemães.",
+   "do": [
+    {
+     "set": {
+      "farol-aberto": true
+     }
+    },
+    {
+     "consume": "carta"
+    }
+   ]
+  },
+  {
+   "id": "falar-faroleiro-fechado",
+   "verb": [
+    "falar",
+    "quebrar",
+    "abrir",
+    "empurrar",
+    "puxar"
+   ],
+   "object": [
+    "faroleiro",
+    "porta-farol"
+   ],
+   "at": "farol",
+   "when": {
+    "not": {
+     "flag": "farol-aberto"
+    }
+   },
+   "text": [
+    {
+     "when": {
+      "flag": "falou-faroleiro"
+     },
+     "text": "— Seu Benedito, eu sou do correio, juro por Deus!\n\n— Então cadê a minha carta? — responde a voz, sem abrir."
+    },
+    {
+     "text": "— Ô de casa! Correio! — grito.\n\nLá de dentro, uma voz de velho, rouca de cigarro de palha: — Correio o diabo! Faz três semanas que ninguém do correio põe o pé aqui, e agora que a ilha está cheia de alemão aparece um correio? Vai embora, boche. Eu tenho espingarda e pouca paciência.\n\n— Eu sou brasileiro, homem! Sargento Juvenal Ferraz, Correio Aéreo Nacional!\n\n— Qualquer alemão decora um nome. Se é do correio, cadê a minha carta?"
+    }
+   ],
+   "do": [
+    {
+     "set": {
+      "falou-faroleiro": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "bene-0",
+   "verb": [
+    "falar"
+   ],
+   "object": "faroleiro",
+   "at": "farol",
+   "when": [
+    {
+     "flag": "farol-aberto"
+    },
+    {
+     "flag": "conversa-bene",
+     "is": 0
+    }
+   ],
+   "text": "— Os alemães chegaram faz três semanas — conta Seu Bené, servindo um café que é mais borra que café. — Um submarino, menino. Entrou na enseada do norte de noite, e no outro dia já tinha cerca, cachorro e soldado. Vieram aqui, pregaram aquele papel na minha porta e mandaram apagar o farol. Desde então os navios passam no escuro e eu fico rezando para não ter naufrágio na minha conta.",
+   "do": [
+    {
+     "set": {
+      "conversa-bene": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bene-1",
+   "verb": [
+    "falar"
+   ],
+   "object": "faroleiro",
+   "at": "farol",
+   "when": [
+    {
+     "flag": "farol-aberto"
+    },
+    {
+     "flag": "conversa-bene",
+     "is": 1
+    }
+   ],
+   "text": "— Eles não vieram por causa da guerra, não — diz o velho, baixando a voz. — Toda noite vão da base para o leste, pela mata, com caixote e cabo elétrico. Vão para as ruínas. Tem um templo velho no meio da ilha, dos índios de antes dos índios. Ninguém da Capitania sabe; eu sei porque o meu avô sabia.\n\n— E o que tem lá?\n\n— Meu avô dizia que lá desceu gente do céu, muito antes de Cabral. Gente de olho grande, que ensinou os índios a rezar. Rezar com cruz, menino. Mil anos antes do primeiro padre. Eu nunca acreditei. Agora tem um submarino alemão acreditando por mim.",
+   "do": [
+    {
+     "set": {
+      "conversa-bene": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bene-2",
+   "verb": [
+    "falar"
+   ],
+   "object": "faroleiro",
+   "at": "farol",
+   "when": [
+    {
+     "flag": "farol-aberto"
+    },
+    {
+     "flag": "conversa-bene",
+     "is": 2
+    }
+   ],
+   "text": "— Para passar daquela cerca você vai precisar de mais que coragem — resmunga Seu Bené. — Tem um guarda no portão e um cachorro amarrado lá perto do varal. Coitado do bicho: os alemães comem chucrute de lata e dão a lata para ele. E o guarda pede papel para tudo, até para ir no mato. Alemão é bicho que vive de papel carimbado.",
+   "do": [
+    {
+     "set": {
+      "conversa-bene": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "bene-fim",
+   "verb": [
+    "falar"
+   ],
+   "object": "faroleiro",
+   "at": "farol",
+   "when": {
+    "flag": "farol-aberto"
+   },
+   "text": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "— Você passou da cerca? Vestido de alemão? — O velho ri pela primeira vez. — Vai, menino. Faz o que o seu avô faria. E traz a minha ilha de volta."
+    },
+    {
+     "text": "— Eu já disse o que sei, menino: cerca, guarda, cachorro com fome, e um povo que vive de papel carimbado. O resto é com você e com São Cristóvão. — E aponta para um dos onze santinhos na parede."
+    }
+   ]
+  },
+  {
+   "id": "encomenda-bene",
+   "verb": [
+    "dar",
+    "usar"
+   ],
+   "object": "encomenda",
+   "with": "faroleiro",
+   "at": "farol",
+   "when": {
+    "flag": "farol-aberto"
+   },
+   "text": "Entrego a encomenda. Seu Bené rasga o papel pardo com uma pressa de menino: uma garrafa de cachaça de Abaetetuba e um bilhete: 'Pai, pro senhor não sentir frio. Rosinha.' Faz trinta e dois graus na sombra. A Rosinha conhece o pai.\n\nEle toma um gole no gargalo, fecha o olho, e me estende a garrafa. — Leva o resto, menino. Você vai precisar mais do que eu.",
+   "do": [
+    {
+     "consume": "encomenda"
+    },
+    {
+     "take": "cachaca"
+    }
+   ]
+  },
+  {
+   "id": "abrir-encomenda",
+   "verb": [
+    "abrir",
+    "usar",
+    "quebrar"
+   ],
+   "object": "encomenda",
+   "text": "Que me perdoe o Regulamento Postal. Rasgo o papel pardo: uma garrafa de cachaça de Abaetetuba, com um bilhete: 'Pai, pro senhor não sentir frio. Rosinha.' Faz trinta e dois graus na sombra. A Rosinha conhece o pai.",
+   "do": [
+    {
+     "consume": "encomenda"
+    },
+    {
+     "take": "cachaca"
+    }
+   ]
+  },
+  {
+   "id": "encomenda-fechado-0",
+   "verb": [
+    "dar",
+    "usar",
+    "colocar"
+   ],
+   "object": "encomenda",
+   "with": "faroleiro",
+   "at": "farol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Pela fresta da porta só passa coisa fina, e garrafa não é coisa fina. Além disso, o velho lá dentro não quer coisa, quer prova.",
+   "text": "Pela fresta da porta só passa coisa fina, e garrafa não é coisa fina. Além disso, o velho lá dentro não quer coisa, quer prova."
+  },
+  {
+   "id": "encomenda-fechado-1",
+   "verb": [
+    "dar",
+    "usar",
+    "colocar"
+   ],
+   "object": "encomenda",
+   "with": "porta-farol",
+   "at": "farol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Pela fresta da porta só passa coisa fina, e garrafa não é coisa fina. Além disso, o velho lá dentro não quer coisa, quer prova.",
+   "text": "Pela fresta da porta só passa coisa fina, e garrafa não é coisa fina. Além disso, o velho lá dentro não quer coisa, quer prova."
+  },
+  {
+   "id": "bene-coisas-0",
+   "verb": [
+    "dar",
+    "usar",
+    "colocar"
+   ],
+   "object": [
+    "charque",
+    "cachaca",
+    "aviso",
+    "passe",
+    "carimbo",
+    "almofada",
+    "malote",
+    "telegrama",
+    "pedra",
+    "uniforme",
+    "lamina",
+    "caderno"
+   ],
+   "with": "faroleiro",
+   "at": "farol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "not": {
+       "flag": "farol-aberto"
+      }
+     },
+     "text": "Pela fresta da porta só passa coisa fina. E o velho lá dentro não quer coisa, quer prova."
+    },
+    {
+     "text": "Seu Bené olha, coça o bigode e devolve. — Guarda isso, menino. Eu já tenho tudo de que preciso: café, espingarda e onze santos."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "not": {
+       "flag": "farol-aberto"
+      }
+     },
+     "text": "Pela fresta da porta só passa coisa fina. E o velho lá dentro não quer coisa, quer prova."
+    },
+    {
+     "text": "Seu Bené olha, coça o bigode e devolve. — Guarda isso, menino. Eu já tenho tudo de que preciso: café, espingarda e onze santos."
+    }
+   ]
+  },
+  {
+   "id": "bene-coisas-1",
+   "verb": [
+    "dar",
+    "usar",
+    "colocar"
+   ],
+   "object": [
+    "charque",
+    "cachaca",
+    "aviso",
+    "passe",
+    "carimbo",
+    "almofada",
+    "malote",
+    "telegrama",
+    "pedra",
+    "uniforme",
+    "lamina",
+    "caderno"
+   ],
+   "with": "porta-farol",
+   "at": "farol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "not": {
+       "flag": "farol-aberto"
+      }
+     },
+     "text": "Pela fresta da porta só passa coisa fina. E o velho lá dentro não quer coisa, quer prova."
+    },
+    {
+     "text": "Seu Bené olha, coça o bigode e devolve. — Guarda isso, menino. Eu já tenho tudo de que preciso: café, espingarda e onze santos."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "not": {
+       "flag": "farol-aberto"
+      }
+     },
+     "text": "Pela fresta da porta só passa coisa fina. E o velho lá dentro não quer coisa, quer prova."
+    },
+    {
+     "text": "Seu Bené olha, coça o bigode e devolve. — Guarda isso, menino. Eu já tenho tudo de que preciso: café, espingarda e onze santos."
+    }
+   ]
+  },
+  {
+   "id": "pegar-espingarda",
+   "verb": [
+    "pegar"
+   ],
+   "object": "faroleiro",
+   "at": "farol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Pegar o faroleiro? Ele tem uma espingarda e eu tenho amor à vida.",
+   "text": "Pegar o faroleiro? Ele tem uma espingarda e eu tenho amor à vida."
+  },
+  {
+   "id": "molhar-almofada",
+   "verb": [
+    "usar",
+    "colocar"
+   ],
+   "object": "cachaca",
+   "with": "almofada",
+   "when": {
+    "not": {
+     "flag": "almofada-molhada"
+    }
+   },
+   "text": "Pingo um tanto de cachaça na almofada e esfrego com o dedo. O álcool dissolve a crosta, e a tinta roxa volta à vida, cheirando a alambique. Do resto da garrafa, tomo um gole pela coragem e ofereço o último ao mangue, que também é filho de Deus.",
+   "do": [
+    {
+     "set": {
+      "almofada-molhada": true
+     }
+    },
+    {
+     "consume": "cachaca"
+    }
+   ],
+   "else": "A almofada já está molhadinha. Mais que isso, vira poça."
+  },
+  {
+   "id": "beber-cachaca",
+   "verb": [
+    "beber"
+   ],
+   "object": "cachaca",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Um gole só, pela coragem. Desce queimando e sobe agradecendo. Mais que isso e eu tento invadir a base cantando.",
+   "text": "Um gole só, pela coragem. Desce queimando e sobe agradecendo. Mais que isso e eu tento invadir a base cantando."
+  },
+  {
+   "id": "carimbo-almofada",
+   "verb": [
+    "usar",
+    "colocar"
+   ],
+   "object": "carimbo",
+   "with": "almofada",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "almofada-molhada"
+     },
+     "text": "Molho o carimbo na almofada. Fica roxinho, pronto para trabalhar. Agora falta um papel que mereça."
+    },
+    {
+     "text": "Esfrego o carimbo na almofada e ele sai tão seco quanto entrou. A tinta ali é crosta. Precisava de um líquido que dissolvesse isso; água só faz lama."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "almofada-molhada"
+     },
+     "text": "Molho o carimbo na almofada. Fica roxinho, pronto para trabalhar. Agora falta um papel que mereça."
+    },
+    {
+     "text": "Esfrego o carimbo na almofada e ele sai tão seco quanto entrou. A tinta ali é crosta. Precisava de um líquido que dissolvesse isso; água só faz lama."
+    }
+   ]
+  },
+  {
+   "id": "carimbar-aviso",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "aviso",
+   "when": [
+    {
+     "has": "almofada"
+    },
+    {
+     "flag": "almofada-molhada"
+    }
+   ],
+   "text": "Encosto o carimbo na almofada e desço no quadradinho vazio do aviso com a força de quem carimba envelope há seis anos. PAM. 'DESTINATÁRIO DESCONHECIDO', em roxo, com asinhas e tudo. Do lado da assinatura do Krause, parece documento do Reich. Parece até documento do Vaticano.",
+   "do": [
+    {
+     "consume": "aviso"
+    },
+    {
+     "take": "passe"
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "not": {
+       "has": "almofada"
+      }
+     },
+     "text": "Carimbo sem almofada é só um pedaço de pau com borracha."
+    },
+    {
+     "text": "Bato o carimbo no papel. Nada: a almofada está mais seca que o meu soldo. Fica só uma marquinha funda, que não convence nem a mim."
+    }
+   ]
+  },
+  {
+   "id": "carimbar-aviso-2",
+   "verb": [
+    "carimbar"
+   ],
+   "object": "aviso",
+   "when": [
+    {
+     "has": "carimbo"
+    },
+    {
+     "has": "almofada"
+    },
+    {
+     "flag": "almofada-molhada"
+    }
+   ],
+   "text": "Encosto o carimbo na almofada e desço no quadradinho vazio do aviso com a força de quem carimba envelope há seis anos. PAM. 'DESTINATÁRIO DESCONHECIDO', em roxo, com asinhas e tudo. Do lado da assinatura do Krause, parece documento do Reich. Parece até documento do Vaticano.",
+   "do": [
+    {
+     "consume": "aviso"
+    },
+    {
+     "take": "passe"
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "not": {
+       "has": "carimbo"
+      }
+     },
+     "text": "Carimbar com o quê? Com o dedão?"
+    },
+    {
+     "when": {
+      "not": {
+       "has": "almofada"
+      }
+     },
+     "text": "Carimbo sem almofada é só um pedaço de pau com borracha."
+    },
+    {
+     "text": "Bato o carimbo no papel. Nada: a almofada está mais seca que o meu soldo. Fica só uma marquinha funda, que não convence nem a mim."
+    }
+   ]
+  },
+  {
+   "id": "carimbar-telegrama",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "telegrama",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Carimbar o telegrama? Não. Esse papel não precisa de mais nada; se precisar de alguma coisa, é de menos.",
+   "text": "Carimbar o telegrama? Não. Esse papel não precisa de mais nada; se precisar de alguma coisa, é de menos."
+  },
+  {
+   "id": "carimbar-passe",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "passe",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Já está carimbado. Dois carimbos é coisa de repartição desesperada.",
+   "text": "Já está carimbado. Dois carimbos é coisa de repartição desesperada."
+  },
+  {
+   "id": "carimbar-outros-0",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "carta",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial.",
+   "text": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial."
+  },
+  {
+   "id": "carimbar-outros-1",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "encomenda",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial.",
+   "text": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial."
+  },
+  {
+   "id": "carimbar-outros-2",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "caderno",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial.",
+   "text": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial."
+  },
+  {
+   "id": "carimbar-outros-3",
+   "verb": [
+    "usar",
+    "carimbar"
+   ],
+   "object": "carimbo",
+   "with": "mapa",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial.",
+   "text": "Carimbar isso não ajuda ninguém. Carimbo é coisa séria: só em papel oficial."
+  },
+  {
+   "id": "pegar-uniforme-cao",
+   "verb": [
+    "pegar"
+   ],
+   "object": "uniforme",
+   "when": {
+    "flag": "cao-alimentado"
+   },
+   "text": "Enquanto o cachorro se ocupa do charque, puxo o uniforme do varal, quepe junto. Ninguém vê: a lavanderia esconde o varal do portão.",
+   "do": [
+    {
+     "take": "uniforme"
+    }
+   ],
+   "else": "Dou dois passos em direção ao varal e o cachorro levanta: avança até o fim da corrente e para a um palmo da minha canela, mostrando dentes que não veem comida de verdade faz tempo. Recuo. A canela é minha e eu tenho apego a ela."
+  },
+  {
+   "id": "alimentar-cao",
+   "verb": [
+    "dar",
+    "usar",
+    "jogar"
+   ],
+   "object": "charque",
+   "with": "cachorro",
+   "when": {
+    "not": {
+     "flag": "cao-alimentado"
+    }
+   },
+   "text": "Jogo o pacote de charque. O cachorro cheira, me olha com uma desconfiança muito alemã, e depois cai de boca como quem descobre o Brasil. Pronto: agora ele é patriota.",
+   "do": [
+    {
+     "consume": "charque"
+    },
+    {
+     "set": {
+      "cao-alimentado": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "falar-cao",
+   "verb": [
+    "falar",
+    "tocar",
+    "pegar"
+   ],
+   "object": "cachorro",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "cao-alimentado"
+     },
+     "text": "Faço um carinho na barriga dele. Ele rosna dormindo, mas é rosnado de quem está sonhando com Pelotas."
+    },
+    {
+     "text": "— Bom garoto... — tento. Ele não acha. Me mostra os dentes até eu desistir. Parece com fome, mais do que bravo."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "cao-alimentado"
+     },
+     "text": "Faço um carinho na barriga dele. Ele rosna dormindo, mas é rosnado de quem está sonhando com Pelotas."
+    },
+    {
+     "text": "— Bom garoto... — tento. Ele não acha. Me mostra os dentes até eu desistir. Parece com fome, mais do que bravo."
+    }
+   ]
+  },
+  {
+   "id": "vestir",
+   "verb": [
+    "vestir",
+    "usar"
+   ],
+   "object": "uniforme",
+   "text": "Atrás de uma moita, visto a farda. A calça sobra, o dólmã sobra, aperto o cinto no último furo e enfio o quepe até as orelhas. No bolso do dólmã tem uma lâmina de barbear Gillette, embrulhada em papel; guardo.\n\nAgora sou o Leutnant Ferraz, da Kriegsmarine. Que Deus me perdoe, e o Getúlio também.",
+   "do": [
+    {
+     "consume": "uniforme"
+    },
+    {
+     "set": {
+      "fardado": true
+     }
+    },
+    {
+     "take": "lamina"
+    }
+   ]
+  },
+  {
+   "id": "passe-guarda-0",
+   "verb": [
+    "dar",
+    "usar"
+   ],
+   "object": "passe",
+   "with": "guarda",
+   "at": "enseada",
+   "when": {
+    "flag": "fardado"
+   },
+   "text": "Entrego o aviso carimbado. O guarda lê a assinatura do Krause, depois vê o carimbo roxo, as asinhas, as letras que não entende, e se enche de respeito.\n\n— DES-TI-NA-TÁ-RIO... DES-CO-NHE-CI-DO — soletra, impressionado.\n\n— Jawohl, Herr Leutnant! Abre o portão e bate continência. Eu também bato. Uma continência perfeita, do Exército Brasileiro.",
+   "do": [
+    {
+     "consume": "passe"
+    },
+    {
+     "set": {
+      "portao-aberto": true
+     }
+    }
+   ],
+   "else": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+  },
+  {
+   "id": "aviso-guarda",
+   "verb": [
+    "dar",
+    "usar"
+   ],
+   "object": "aviso",
+   "with": "guarda",
+   "at": "enseada",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "not": {
+       "flag": "fardado"
+      }
+     },
+     "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+    },
+    {
+     "text": "Entrego o aviso do farol. O guarda lê, reconhece a assinatura do Krause, endireita as costas... e bate o dedo no quadradinho vazio do canto.\n\n— Kein Stempel, Herr Leutnant.\n\nMe devolve o papel com cara de pena. Stempel eu não sei o que é, mas pelo dedo dele no quadradinho, deve ser carimbo. Alemão: o único povo do mundo que pede carimbo até para invadir país dos outros."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "not": {
+       "flag": "fardado"
+      }
+     },
+     "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+    },
+    {
+     "text": "Entrego o aviso do farol. O guarda lê, reconhece a assinatura do Krause, endireita as costas... e bate o dedo no quadradinho vazio do canto.\n\n— Kein Stempel, Herr Leutnant.\n\nMe devolve o papel com cara de pena. Stempel eu não sei o que é, mas pelo dedo dele no quadradinho, deve ser carimbo. Alemão: o único povo do mundo que pede carimbo até para invadir país dos outros."
+    }
+   ]
+  },
+  {
+   "id": "falar-guarda",
+   "verb": [
+    "falar"
+   ],
+   "object": "guarda",
+   "at": "enseada",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "— Alles gut? — arrisco. — Jawohl, Herr Leutnant! — E bate continência. Esse homem me ama."
+    },
+    {
+     "when": {
+      "flag": "fardado"
+     },
+     "text": "Chego no portão de peito estufado. — Guten Tag — digo, e esgoto o meu alemão. O guarda bate continência, responde uma frase comprida que termina em 'Papiere?' e estende a mão."
+    },
+    {
+     "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "— Alles gut? — arrisco. — Jawohl, Herr Leutnant! — E bate continência. Esse homem me ama."
+    },
+    {
+     "when": {
+      "flag": "fardado"
+     },
+     "text": "Chego no portão de peito estufado. — Guten Tag — digo, e esgoto o meu alemão. O guarda bate continência, responde uma frase comprida que termina em 'Papiere?' e estende a mão."
+    },
+    {
+     "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+    }
+   ]
+  },
+  {
+   "id": "guarda-coisas",
+   "verb": [
+    "dar"
+   ],
+   "object": [
+    "charque",
+    "cachaca",
+    "carimbo",
+    "almofada",
+    "carta",
+    "encomenda",
+    "malote",
+    "lamina"
+   ],
+   "with": "guarda",
+   "at": "enseada",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "fardado"
+     },
+     "text": "O guarda olha a oferta, olha para mim, e repete, paciente como um padre: — Papiere, Herr Leutnant."
+    },
+    {
+     "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "fardado"
+     },
+     "text": "O guarda olha a oferta, olha para mim, e repete, paciente como um padre: — Papiere, Herr Leutnant."
+    },
+    {
+     "text": "Mal ponho a cara fora do mato e o guarda levanta o fuzil: — HALT! Mergulho de volta na moita. Com farda do Correio e cara de brasileiro, desse guarda eu não chego perto."
+    }
+   ]
+  },
+  {
+   "id": "charque-guarda",
+   "verb": [
+    "dar",
+    "usar",
+    "jogar"
+   ],
+   "object": "charque",
+   "with": "guarda",
+   "at": "enseada",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Dar a minha única carne para o inimigo? O cachorro dele merece mais.",
+   "text": "Dar a minha única carne para o inimigo? O cachorro dele merece mais."
+  },
+  {
+   "id": "entrar-submarino",
+   "verb": [
+    "abrir",
+    "usar",
+    "empurrar",
+    "puxar",
+    "pegar"
+   ],
+   "object": [
+    "submarino",
+    "hidroaviao"
+   ],
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Não. Avião eu já perdi um hoje, e submarino eu não sei nem por onde se entra. Prefiro a guerra a pé.",
+   "text": "Não. Avião eu já perdi um hoje, e submarino eu não sei nem por onde se entra. Prefiro a guerra a pé."
+  },
+  {
+   "id": "acordar-marinheiro",
+   "verb": [
+    "falar",
+    "acordar",
+    "empurrar",
+    "tocar"
+   ],
+   "object": [
+    "marinheiro",
+    "operador"
+   ],
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Acordar o único alemão que dorme em serviço? Seria crime contra duas pátrias. Deixo dormir.",
+   "text": "Acordar o único alemão que dorme em serviço? Seria crime contra duas pátrias. Deixo dormir."
+  },
+  {
+   "id": "radio-usar",
+   "verb": [
+    "usar",
+    "ligar",
+    "empurrar",
+    "abrir"
+   ],
+   "object": "radio",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Mexer num rádio militar alemão ao lado do operador? Se ele acorda, eu viro a mensagem. Fico só com o que já saiu da máquina.",
+   "text": "Mexer num rádio militar alemão ao lado do operador? Se ele acorda, eu viro a mensagem. Fico só com o que já saiu da máquina."
+  },
+  {
+   "id": "cortar-telegrama",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "telegrama",
+   "when": {
+    "not": {
+     "flag": "telegrama-cortado"
+    }
+   },
+   "text": "Com a Gillette do dólmã, recorto fora a palavra NICHT, com a precisão de quem passou seis anos abrindo envelope sem rasgar selo. Emendo as duas pontas com um pingo de cuspe e aliso daqui, aliso dali. Agora o papel diz: SPRUNG GENEHMIGT. Não sei o que é Sprung, mas sem o 'não' na frente, qualquer coisa melhora.",
+   "do": [
+    {
+     "set": {
+      "telegrama-cortado": true
+     }
+    }
+   ],
+   "else": "Já cortei o que tinha de cortar. Mais um pouco e o telegrama vira confete."
+  },
+  {
+   "id": "cortar-telegrama-2",
+   "verb": [
+    "cortar"
+   ],
+   "object": "telegrama",
+   "when": [
+    {
+     "has": "lamina"
+    },
+    {
+     "not": {
+      "flag": "telegrama-cortado"
+     }
+    }
+   ],
+   "text": "Com a Gillette do dólmã, recorto fora a palavra NICHT, com a precisão de quem passou seis anos abrindo envelope sem rasgar selo. Emendo as duas pontas com um pingo de cuspe e aliso daqui, aliso dali. Agora o papel diz: SPRUNG GENEHMIGT. Não sei o que é Sprung, mas sem o 'não' na frente, qualquer coisa melhora.",
+   "do": [
+    {
+     "set": {
+      "telegrama-cortado": true
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "telegrama-cortado"
+     },
+     "text": "Já cortei o que tinha de cortar."
+    },
+    {
+     "text": "Cortar com o quê? Com o dente eu rasgo, não recorto."
+    }
+   ]
+  },
+  {
+   "id": "rasgar-telegrama",
+   "verb": [
+    "quebrar"
+   ],
+   "object": "telegrama",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Rasgar tudo? Não. Esse papel ainda pode ser útil, se perder uma palavra só.",
+   "text": "Rasgar tudo? Não. Esse papel ainda pode ser útil, se perder uma palavra só."
+  },
+  {
+   "id": "lamina-outros-0",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "aviso",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "lamina-outros-1",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "passe",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "lamina-outros-2",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "carta",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "lamina-outros-3",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "caderno",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "lamina-outros-4",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "mapa",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "lamina-outros-5",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "uniforme",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "lamina-outros-6",
+   "verb": [
+    "usar",
+    "cortar"
+   ],
+   "object": "lamina",
+   "with": "malote",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Cortar isso? Não ajuda. A Gillette merece um papel melhor.",
+   "text": "Cortar isso? Não ajuda. A Gillette merece um papel melhor."
+  },
+  {
+   "id": "pedra-camara",
+   "verb": [
+    "usar"
+   ],
+   "object": "pedra",
+   "at": "camara",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Girar a pedra aqui? O encaixe na frente do altar está me olhando com uma cara...",
+   "text": "Girar a pedra aqui? O encaixe na frente do altar está me olhando com uma cara..."
+  },
+  {
+   "id": "girar-0-torre",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "at": "torre",
+   "when": [
+    {
+     "flag": "face",
+     "is": 0
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel no bolso, um quarto de volta. Na porta, o disco de pedra estala e gira junto, sozinho, igualzinho, até mostrar a lua em cima. O doutor da SS dá um pulo para trás. O barbudo arregala o olho e depois olha para mim, devagar. A porta continua fechada.",
+   "do": [
+    {
+     "set": {
+      "face": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-0",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "when": [
+    {
+     "flag": "face",
+     "is": 0
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel um quarto de volta. Agora o desenho de cima é a lua. A pedra fica morna na minha mão por um instante, como se alguém, muito longe, tivesse sentido.",
+   "do": [
+    {
+     "set": {
+      "face": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-1-torre",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "at": "torre",
+   "when": [
+    {
+     "flag": "face",
+     "is": 1
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel no bolso, um quarto de volta. Na porta, o disco de pedra estala e gira junto, sozinho, igualzinho, até mostrar o olho em cima. O doutor da SS dá um pulo para trás. O barbudo arregala o olho e depois olha para mim, devagar. A porta continua fechada.",
+   "do": [
+    {
+     "set": {
+      "face": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-1",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "when": [
+    {
+     "flag": "face",
+     "is": 1
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel um quarto de volta. Agora o desenho de cima é o olho. A pedra fica morna na minha mão por um instante, como se alguém, muito longe, tivesse sentido.",
+   "do": [
+    {
+     "set": {
+      "face": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-2-torre",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "at": "torre",
+   "when": [
+    {
+     "flag": "face",
+     "is": 2
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel no bolso, um quarto de volta. Na porta, o disco de pedra estala e gira junto, sozinho, igualzinho, até mostrar a cruz em cima.\n\nUm estalo fundo sacode a torre inteira. A porta redonda afunda no chão com um ronco de pedra contra pedra, e da câmara do fundo sai um vento frio que cheira a igreja velha.\n\nO doutor da SS solta um grito de alegria e sai correndo lá para dentro: — Endlich! ENDLICH! O barbudo fica. Me olha. Acende um cigarro.\n\n— Bom trabalho, Leutnant — diz, num português de porto de Santos. — Seja lá quem o senhor for.",
+   "do": [
+    {
+     "set": {
+      "face": 3,
+      "porta-aberta": true
+     }
+    },
+    {
+     "move": {
+      "vogt": "camara"
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-2",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "when": [
+    {
+     "flag": "face",
+     "is": 2
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel um quarto de volta. Agora o desenho de cima é a cruz. A pedra esquenta na minha mão, de repente, quase queimando, e um tremor fundo passa debaixo dos meus pés, vindo do meio da ilha. Depois, nada. Só um passarinho reclamando.",
+   "do": [
+    {
+     "set": {
+      "face": 3,
+      "porta-aberta": true
+     }
+    },
+    {
+     "move": {
+      "vogt": "camara"
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-3-torre",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "at": "torre",
+   "when": [
+    {
+     "flag": "face",
+     "is": 3
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel no bolso, um quarto de volta. Na porta, o disco de pedra estala e gira junto, sozinho, igualzinho, até mostrar o sol em cima. O doutor da SS dá um pulo para trás. O barbudo arregala o olho e depois olha para mim, devagar. A porta continua fechada.",
+   "do": [
+    {
+     "set": {
+      "face": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "girar-3",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "when": [
+    {
+     "flag": "face",
+     "is": 3
+    },
+    {
+     "not": {
+      "flag": "porta-aberta"
+     }
+    }
+   ],
+   "text": "Giro o peso de papel um quarto de volta. Agora o desenho de cima é o sol. A pedra fica morna na minha mão por um instante, como se alguém, muito longe, tivesse sentido.",
+   "do": [
+    {
+     "set": {
+      "face": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "pedra-ja-aberta",
+   "verb": [
+    "girar",
+    "usar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar"
+   ],
+   "object": "pedra",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Giro a pedra. Ela gira solta e morna. Lá embaixo, a porta redonda já afundou e não sobe mais.",
+   "text": "Giro a pedra. Ela gira solta e morna. Lá embaixo, a porta redonda já afundou e não sobe mais."
+  },
+  {
+   "id": "disco-mao",
+   "verb": [
+    "girar",
+    "empurrar",
+    "puxar",
+    "mover",
+    "tocar",
+    "abrir",
+    "usar",
+    "quebrar"
+   ],
+   "object": "disco",
+   "at": "torre",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "A porta já afundou no chão. Não tem mais o que girar."
+    },
+    {
+     "text": "Empurro o disco com as duas mãos. Não mexe um milímetro: parece preso a alguma coisa muito longe daqui. O doutor nem olha: — Zwecklos, Leutnant. O barbudo traduz, entediado: — Inútil. Já tentaram com macaco hidráulico."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "A porta já afundou no chão. Não tem mais o que girar."
+    },
+    {
+     "text": "Empurro o disco com as duas mãos. Não mexe um milímetro: parece preso a alguma coisa muito longe daqui. O doutor nem olha: — Zwecklos, Leutnant. O barbudo traduz, entediado: — Inútil. Já tentaram com macaco hidráulico."
+    }
+   ]
+  },
+  {
+   "id": "pedra-disco",
+   "verb": [
+    "usar",
+    "colocar"
+   ],
+   "object": "pedra",
+   "with": "disco",
+   "at": "torre",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "A porta já afundou. A pedra agora não tem porta para conversar."
+    },
+    {
+     "text": "Encosto o peso de papel no disco da porta. São idênticos, até no risquinho. Não tem encaixe para um no outro, mas a pedra vibra na minha mão, como bicho que reconhece o dono. Parece que uma não precisa tocar na outra."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "A porta já afundou. A pedra agora não tem porta para conversar."
+    },
+    {
+     "text": "Encosto o peso de papel no disco da porta. São idênticos, até no risquinho. Não tem encaixe para um no outro, mas a pedra vibra na minha mão, como bicho que reconhece o dono. Parece que uma não precisa tocar na outra."
+    }
+   ]
+  },
+  {
+   "id": "falar-vogt",
+   "verb": [
+    "falar"
+   ],
+   "object": "vogt",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Bato na portinhola do sino. Lá de dentro, Vogt responde com uma risada abafada e um 'Auf Wiedersehen!'."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "— Leutnant! — Vogt me pega pelo braço. — Wo bleibt Berlin? Ohne Genehmigung springe ich nicht! O Krause, lá do canto: — O doutor não pula sem a bênção por escrito de Berlim. Ele tem medo de tudo, menos de papel."
+    },
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "Vogt nem me ouve. Rodeia a concha de pedra lá na câmara, apalpando e xingando: — Verschlossen! Alles verschlossen!"
+    },
+    {
+     "text": "— Leutnant! — grita o doutor, sem nem olhar direito para mim. — Wo ist der Funker mit der Antwort aus Berlin? Und diese verdammte Tür! O barbudo traduz, com prazer: — O doutor Vogt quer saber do telegrama de Berlim. E xinga a porta. Ele xinga muito a porta."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Bato na portinhola do sino. Lá de dentro, Vogt responde com uma risada abafada e um 'Auf Wiedersehen!'."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "— Leutnant! — Vogt me pega pelo braço. — Wo bleibt Berlin? Ohne Genehmigung springe ich nicht! O Krause, lá do canto: — O doutor não pula sem a bênção por escrito de Berlim. Ele tem medo de tudo, menos de papel."
+    },
+    {
+     "when": {
+      "flag": "porta-aberta"
+     },
+     "text": "Vogt nem me ouve. Rodeia a concha de pedra lá na câmara, apalpando e xingando: — Verschlossen! Alles verschlossen!"
+    },
+    {
+     "text": "— Leutnant! — grita o doutor, sem nem olhar direito para mim. — Wo ist der Funker mit der Antwort aus Berlin? Und diese verdammte Tür! O barbudo traduz, com prazer: — O doutor Vogt quer saber do telegrama de Berlim. E xinga a porta. Ele xinga muito a porta."
+    }
+   ]
+  },
+  {
+   "id": "krause-0",
+   "verb": [
+    "falar"
+   ],
+   "object": "krause",
+   "when": {
+    "flag": "conversa-krause",
+    "is": 0
+   },
+   "text": "— Kapitänleutnant Krause — diz o barbudo, sem estender a mão. — Passei dois anos num cargueiro em Santos antes da guerra; daí o português. O senhor não é da minha tripulação, Leutnant. Eu conheço os meus trinta e oito homens, inclusive pelo ronco. Mas o senhor também não é da SS, e isso, hoje, já é uma recomendação.",
+   "do": [
+    {
+     "set": {
+      "conversa-krause": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "krause-1",
+   "verb": [
+    "falar"
+   ],
+   "object": "krause",
+   "when": {
+    "flag": "conversa-krause",
+    "is": 1
+   },
+   "text": "— O doutor acredita que atrás daquela porta tem uma âncora — Krause diz âncora como quem diz unicórnio. — Uma coisa deixada por viajantes do tempo, que deixaria o sino dele saltar para o futuro e voltar de lá com armas que ainda não existem. Berlim mandou um submarino inteiro atrás disso. O meu. Para uma ilha onde nem o Diabo tem endereço.\n\n— E por que ele não salta logo?\n\n— Porque o doutor não faz nada sem autorização por escrito de Berlim. Pediu ontem pelo rádio. Desde então, olha para aquela rampa como noiva olha para a porta da igreja.",
+   "do": [
+    {
+     "set": {
+      "conversa-krause": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "krause-2",
+   "verb": [
+    "falar"
+   ],
+   "object": "krause",
+   "when": {
+    "flag": "conversa-krause",
+    "is": 2
+   },
+   "text": "Krause baixa a voz. — Se esse sino funcionar, Leutnant, a guerra acaba do jeito errado. Se não funcionar, eu levo o meu submarino para casa. Eu prefiro levar o meu submarino para casa. Faça o que tiver de fazer. Eu sou da marinha: não vi nada, não ouvi nada e não sei ler português.",
+   "do": [
+    {
+     "set": {
+      "conversa-krause": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "krause-fim",
+   "verb": [
+    "falar"
+   ],
+   "object": "krause",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Krause nem se vira. — Estou muito ocupado olhando esta parede, Leutnant. É uma parede interessantíssima."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "— Agora só falta Berlim — diz Krause, e sopra a fumaça para o teto. — E Berlim, graças a Deus, é lenta."
+    },
+    {
+     "text": "— Eu já disse demais, Leutnant. Na marinha, a gente aprende a calar a boca e a deixar os outros fazerem besteira em paz."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Krause nem se vira. — Estou muito ocupado olhando esta parede, Leutnant. É uma parede interessantíssima."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "— Agora só falta Berlim — diz Krause, e sopra a fumaça para o teto. — E Berlim, graças a Deus, é lenta."
+    },
+    {
+     "text": "— Eu já disse demais, Leutnant. Na marinha, a gente aprende a calar a boca e a deixar os outros fazerem besteira em paz."
+    }
+   ]
+  },
+  {
+   "id": "telegrama-vogt",
+   "verb": [
+    "dar",
+    "usar"
+   ],
+   "object": "telegrama",
+   "with": "vogt",
+   "when": [
+    {
+     "flag": "telegrama-cortado"
+    },
+    {
+     "flag": "altar-ativo"
+    },
+    {
+     "not": {
+      "flag": "vogt-no-sino"
+     }
+    }
+   ],
+   "text": "Entrego o telegrama a Vogt e bato continência. Ele lê, lê de novo, e nem repara na emenda no meio: só vê SPRUNG e GENEHMIGT. Fica vermelho de felicidade.\n\n— Genehmigt! GENEHMIGT!\n\nAbraça o Krause, que aguenta como quem aguenta temporal, e se enfia pela portinhola do sino. A porta bate. O zumbido sobe, vira um uivo, o chão treme, e os cabos que correm para a câmara do fundo ficam azuis.\n\nO Krause olha para mim, olha para a câmara, e depois, com muita calma, vira de costas e vai estudar uma parede.",
+   "do": [
+    {
+     "consume": "telegrama"
+    },
+    {
+     "set": {
+      "vogt-no-sino": true
+     }
+    },
+    {
+     "move": {
+      "vogt": "torre"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "O doutor já está dentro do sino, de malas prontas."
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "telegrama-cortado"
+      }
+     },
+     "text": "Vogt arranca o telegrama da minha mão, lê e fica roxo. — NICHT GENEHMIGT?! — Amassa, desamassa, lê de novo e me devolve como se a culpa fosse minha. — Warten! WARTEN! O Krause traduz: — Berlim mandou esperar. O doutor detesta esperar. Ainda bem."
+    },
+    {
+     "text": "— Später, Leutnant! — Vogt nem pega o papel. — Erst die Kammer! O Krause traduz: — Primeiro ele quer abrir aquela coisa lá dentro. Depois, Berlim."
+    }
+   ]
+  },
+  {
+   "id": "telegrama-krause",
+   "verb": [
+    "dar",
+    "usar"
+   ],
+   "object": "telegrama",
+   "with": "krause",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Krause lê e devolve. — Isso é para o doutor, Leutnant. Eu só sou o motorista.",
+   "text": "Krause lê e devolve. — Isso é para o doutor, Leutnant. Eu só sou o motorista."
+  },
+  {
+   "id": "coisas-vogt-0",
+   "verb": [
+    "dar"
+   ],
+   "object": [
+    "passe",
+    "aviso",
+    "caderno",
+    "carimbo",
+    "almofada",
+    "malote",
+    "lamina",
+    "pedra",
+    "carta",
+    "charque",
+    "cachaca",
+    "encomenda"
+   ],
+   "with": "vogt",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Ninguém aqui quer isso. O doutor só quer saber de Berlim, e o Krause só quer saber de casa.",
+   "text": "Ninguém aqui quer isso. O doutor só quer saber de Berlim, e o Krause só quer saber de casa."
+  },
+  {
+   "id": "coisas-vogt-1",
+   "verb": [
+    "dar"
+   ],
+   "object": [
+    "passe",
+    "aviso",
+    "caderno",
+    "carimbo",
+    "almofada",
+    "malote",
+    "lamina",
+    "pedra",
+    "carta",
+    "charque",
+    "cachaca",
+    "encomenda"
+   ],
+   "with": "krause",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Ninguém aqui quer isso. O doutor só quer saber de Berlim, e o Krause só quer saber de casa.",
+   "text": "Ninguém aqui quer isso. O doutor só quer saber de Berlim, e o Krause só quer saber de casa."
+  },
+  {
+   "id": "sino-entrar",
+   "verb": [
+    "abrir",
+    "usar",
+    "empurrar",
+    "puxar",
+    "quebrar"
+   ],
+   "object": "sino",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "A portinhola está trancada por dentro e o sino uiva. Melhor não chegar perto."
+    },
+    {
+     "text": "Entrar numa máquina nazista que ninguém sabe para onde vai? Não, obrigado. Já bastou o Waco."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "A portinhola está trancada por dentro e o sino uiva. Melhor não chegar perto."
+    },
+    {
+     "text": "Entrar numa máquina nazista que ninguém sabe para onde vai? Não, obrigado. Já bastou o Waco."
+    }
+   ]
+  },
+  {
+   "id": "altar",
+   "verb": [
+    "usar",
+    "colocar"
+   ],
+   "object": "pedra",
+   "with": "altar",
+   "at": "camara",
+   "text": "Encaixo o peso de papel no altar. Serve como se tivesse sido feito para isso, e foi. A pedra afunda, as estrelas das paredes acendem uma a uma, e no ar, na frente do altar, aparece uma figura de luz.\n\nÉ um homenzinho cinzento, da minha altura até o peito, de cabeça grande e olhos pretos enormes. Igualzinho aos que o povo do interior jura que vê no meio do pasto. Só que este está de batina preta, com um crucifixo no peito. Ele fala, e a voz sai em português, com a música da missa:\n\n— Paz e bem, irmão de qualquer tempo. Sou o irmão Tomé, da Companhia de Jesus, Província de Marte. Se você me vê, é porque trouxe a pedra irmã, e só quem entende a cruz traz a pedra irmã. Escute, que o tempo é curto, e disso eu entendo.\n\n— Nós não somos de outro mundo. Somos seus netos. Os homens foram morar em Marte e, para aguentar aquele céu, mudaram os próprios filhos até eles ficarem assim, pequenos e de olho grande. Depois vieram as guerras na Terra, e os de Marte foram esquecidos e tratados como gente de segunda. Só a Igreja insistiu que tínhamos alma. Os padres foram até nós, e nós ficamos com eles.\n\n— Quando a Terra se acabou em guerra e miséria, foi Marte que aprendeu a voltar no tempo. Só para trás, e às cegas. Para voltar para a frente é preciso uma âncora: uma partícula cuja irmã gêmea ficou no futuro. Uma chama a outra, como esta pedra chama a da porta. Fomos deixando âncoras pelo caminho, de século em século, tentando consertar o que vai dar errado. Por caridade. Só por isso.\n\n— Esta âncora é um caminho de volta para casa. Nas mãos erradas, é um caminho para levar a guerra até o fim do mundo. Proteja-a. E lembre: sem âncora, quem salta no tempo só cai para trás, no escuro, e ninguém sabe onde.\n\nA figura faz o sinal da cruz, sorri com uma boca pequena demais e apaga. A concha de pedra em volta da esfera se abre como uma flor.\n\nO doutor Vogt, que assistiu a tudo de boca aberta, não entendeu uma palavra de português. Entendeu a concha abrindo. — Wunderbar! — Sai gritando, prende os cabos do sino na base do altar com garras de cobre e volta correndo lá para fora, para o sino. — Jetzt fehlt nur Berlin! Da porta, o Krause traduz, sem ânimo: — Agora só falta Berlim.",
+   "do": [
+    {
+     "consume": "pedra"
+    },
+    {
+     "set": {
+      "altar-ativo": true
+     }
+    },
+    {
+     "move": {
+      "vogt": "torre"
+     }
+    }
+   ]
+  },
+  {
+   "id": "esfera-sem-malote",
+   "verb": [
+    "pegar",
+    "puxar",
+    "tocar",
+    "mover",
+    "empurrar",
+    "usar",
+    "abrir"
+   ],
+   "object": "esfera",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Encosto a mão na esfera e um choque azul me joga sentado no chão, com o cabelo em pé e gosto de moeda na boca. O cristal está carregado como para-raios. Com a mão nua, não; precisava de alguma coisa que não deixasse a eletricidade passar."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "Estico a mão para a esfera e o Vogt berra lá de fora: — FINGER WEG, Leutnant! Recolho a mão. Se eu tirar isso agora, o doutor só arranja outro jeito, ou me fuzila, nessa ordem. Melhor esperar ele estar ocupado."
+    },
+    {
+     "text": "A esfera está dentro de uma concha de pedra fechada. Não tem fresta nem para unha. O doutor, aliás, já tentou com unha, régua e palavrão."
+    }
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "vogt-no-sino"
+     },
+     "text": "Encosto a mão na esfera e um choque azul me joga sentado no chão, com o cabelo em pé e gosto de moeda na boca. O cristal está carregado como para-raios. Com a mão nua, não; precisava de alguma coisa que não deixasse a eletricidade passar."
+    },
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "Estico a mão para a esfera e o Vogt berra lá de fora: — FINGER WEG, Leutnant! Recolho a mão. Se eu tirar isso agora, o doutor só arranja outro jeito, ou me fuzila, nessa ordem. Melhor esperar ele estar ocupado."
+    },
+    {
+     "text": "A esfera está dentro de uma concha de pedra fechada. Não tem fresta nem para unha. O doutor, aliás, já tentou com unha, régua e palavrão."
+    }
+   ]
+  },
+  {
+   "id": "malote-esfera",
+   "verb": [
+    "usar",
+    "colocar",
+    "pegar"
+   ],
+   "object": "malote",
+   "with": "esfera",
+   "at": "camara",
+   "when": {
+    "flag": "vogt-no-sino"
+   },
+   "text": "Agora ou nunca.",
+   "do": [
+    {
+     "end": "destinatario-desconhecido"
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "altar-ativo"
+     },
+     "text": "Abro o malote perto da esfera e o Vogt berra lá de fora: — FINGER WEG, Leutnant! Fecho o malote e faço cara de quem estava só arejando a lona."
+    },
+    {
+     "text": "A esfera está presa numa concha de pedra fechada. Não entra nem em malote nem em reza."
+    }
+   ]
+  },
+  {
+   "id": "cabos-camara",
+   "verb": [
+    "puxar",
+    "pegar",
+    "desligar",
+    "usar",
+    "tocar",
+    "quebrar"
+   ],
+   "object": "cabos",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Os cabos estão firmes e são grossos como cobra. Arrancar à unha não dá.",
+   "text": "Os cabos estão firmes e são grossos como cobra. Arrancar à unha não dá."
+  }
+ ],
+ "endings": {
+  "destinatario-desconhecido": {
+   "title": "DESTINATÁRIO DESCONHECIDO",
+   "art": "final",
+   "text": "Enfio o braço no malote até o ombro, como se fosse uma luva, e agarro a esfera pela lona. O choque bate na borracha e não passa. Puxo. As garras de cobre se soltam com um estalo, os cabos chicoteiam no chão, e lá fora o uivo do sino muda de nota, como disco de vitrola na rotação errada.\n\nDepois vem um PLOC enorme. E um silêncio maior ainda.\n\nSubo correndo para a sala de fora. No lugar do sino tem um círculo de chão limpo e liso, ainda quente. Nem sino, nem doutor. Sem âncora, quem salta no tempo cai para trás, no escuro. Onde o doutor Vogt foi parar, ninguém sabe. Eu torço por um pântano cheio de bicho de dente grande.\n\nO Kapitänleutnant Krause apaga o cigarro, olha para o círculo vazio e suspira: — Eu não vi nada, Leutnant. E agora vou levar o meu submarino para casa, antes que Berlim pergunte.\n\nTrês dias depois, um caça-minas da Marinha do Brasil entra na baía, chamado pelo farol da Ilha Camaleão, aceso de novo pela primeira vez em um mês. Os alemães já tinham ido embora. Seu Bené jura que viu o submarino passar de madrugada, todo apagado, com um barbudo acenando lá da torre.\n\nNo relatório, escrevi que fui abatido, que sobrevivi e que entreguei a correspondência. É tudo verdade.\n\nA esfera, essa eu guardei. Está no malote, lacrado, com um carimbo roxo por cima: DESTINATÁRIO DESCONHECIDO. Ela pisca devagar, como um coração. Ontem à noite, pela primeira vez, piscou mais rápido. Como se alguém, muito longe, em algum outro tempo, estivesse chamando.\n\nAcho que vou ter de entregar.\n\n(Baseado numa história de Gustavo.)"
+  }
+ },
+ "art": {
+  "queda": {
+   "file": "art/queda.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "intro",
+   "role": "abertura: o Waco abatido"
+  },
+  "praia": {
+   "file": "art/praia.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "praia",
+   "role": "cena"
+  },
+  "mata": {
+   "file": "art/mata.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "mata",
+   "role": "cena"
+  },
+  "farol": {
+   "file": "art/farol.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "farol",
+   "role": "cena"
+  },
+  "enseada": {
+   "file": "art/enseada.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "enseada",
+   "role": "cena"
+  },
+  "base": {
+   "file": "art/base.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "base",
+   "role": "cena"
+  },
+  "barracao": {
+   "file": "art/barracao.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "barracao",
+   "role": "cena"
+  },
+  "templo": {
+   "file": "art/templo.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "templo",
+   "role": "cena"
+  },
+  "torre": {
+   "file": "art/torre.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "torre",
+   "role": "cena"
+  },
+  "camara": {
+   "file": "art/camara.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "camara",
+   "role": "cena"
+  },
+  "final": {
+   "file": "art/final.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "final",
+   "role": "final exclusivo"
+  }
+ },
+ "testing": {
+  "explore": {
+   "drop": false
+  }
+ },
+ "ui": {
+  "clearEachTurn": true,
+  "buttons": [
+   "olhar",
+   "pegar",
+   "usar",
+   "falar",
+   "dar",
+   "abrir",
+   "empurrar",
+   "puxar"
+  ]
+ },
+ "lexicon": {
+  "verbs": {
+   "vestir": [
+    "trajar",
+    "disfarcar",
+    "fantasiar"
+   ],
+   "girar": [
+    "rodar",
+    "virar",
+    "rotacionar"
+   ],
+   "cortar": [
+    "recortar",
+    "aparar"
+   ],
+   "carimbar": [
+    "chancelar"
+   ],
+   "jogar": [
+    "atirar",
+    "arremessar",
+    "lancar"
+   ],
+   "acordar": [
+    "despertar",
+    "cutucar"
+   ]
+  },
+  "ignore": [
+   "bolso",
+   "favor"
+  ]
+ },
+ "messages": {
+  "unknownVerb": "Hein? Caí de avião hoje, o meu juízo ainda está voando. Tenta de outro jeito. (AJUDA mostra exemplos.)",
+  "unknownNoun": "Não vejo nada disso por aqui. E olha que eu procuro: é a minha profissão achar endereço.",
+  "needObject": "O que eu devo {verb}?",
+  "taken": "Pego {item}.",
+  "alreadyHave": "Já está comigo.",
+  "cantTake": "Não sai do lugar. E eu não tenho plano de saúde para hérnia.",
+  "dropped": "Largo {item}.",
+  "notCarrying": "Não estou com isso.",
+  "noExit": "Por ali não tem nada. Nem trilha, nem endereço.",
+  "exitBlocked": "Por ali não dá.",
+  "where": "Ir para onde? Norte, sul, leste, oeste, entrar, sair, subir, descer...",
+  "inventoryEmpty": "Não carrego nada. Nem o soldo, que só sai dia 10.",
+  "inventory": "Estou carregando: {list}.",
+  "noSpecial": "Nada de especial. Nem tudo nesta ilha é conspiração.",
+  "nothingHappens": "Nada acontece. Coerente com a minha carreira militar.",
+  "cantUse": "Não sei como usar isso aqui. O Correio não dá curso para isso.",
+  "wait": "Espero. O Brasil esperou três anos para entrar na guerra, eu aguento uns minutos.",
+  "youSee": "Por aqui: {list}.",
+  "ended": "Acabou. Digite REINICIAR se quiser cair de avião de novo.",
+  "takenAllNone": "Não tem nada aqui que valha a pena levar.",
+  "help": "Clique num verbo (OLHAR, PEGAR, USAR, FALAR, DAR, ABRIR, EMPURRAR, PUXAR) e depois numa palavra; USAR e DAR pedem um segundo objeto. Ou escreva em português simples: EXAMINAR ASA, PEGAR CHARQUE, USAR X COM Y, DAR X PARA Y, FALAR COM ALGUÉM, VESTIR, GIRAR, CORTAR, IR NORTE (ou só N), ENTRAR, SUBIR, INVENTÁRIO (ou I). Acento e artigo são opcionais. O jogo salva sozinho.",
+  "fallback": {
+   "falar": "Falo sozinho. Numa ilha dessas, isso nem é sinal de loucura, é falta de opção.",
+   "comer": "Agora não. A fome pode esperar a guerra acabar.",
+   "quebrar": "Quebrar isso não resolve. Já quebrei um avião hoje, chega.",
+   "vestir": "Vestir isso? Não.",
+   "girar": "Girar isso não faz nada.",
+   "cortar": "Cortar isso não ajuda em nada.",
+   "carimbar": "Carimbar o quê? Carimbo é coisa séria, só em papel oficial.",
+   "jogar": "Jogar coisa por aí não vai ajudar.",
+   "acordar": "Ninguém aqui precisa ser acordado. Muito menos por mim."
+  }
+ }
+}

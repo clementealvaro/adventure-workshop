@@ -324,3 +324,71 @@ test('build gera HTML único e offline', () => {
   assert.match(html, /data:image\/png;base64/);
   assert.ok(!html.includes('/*AW_'), 'todos os marcadores substituídos');
 });
+
+// ------------------------------------------------------------- botões
+
+function padWorld(buttons) {
+  const d = cloneDef();
+  d.ui = { buttons };
+  return AW.compile(d);
+}
+
+test('sem "ui.buttons" não há camada de botões', () => {
+  assert.deepEqual(AW.padVerbs(world), []);
+});
+
+test('clickables: itens visíveis com frase que o parser resolve sem ambiguidade', () => {
+  const w = padWorld(true);
+  let s = AW.newGame(w);
+  const c = AW.clickables(w, s);
+  assert.ok(c.here.length > 0);
+  for (const x of c.here.concat(c.held)) {
+    const p = AW.parse(w, s, 'examinar ' + x.phrase, AW.newSession());
+    assert.equal(p.kind, 'intent', x.phrase);
+    assert.equal(p.object, x.id, x.phrase);
+    assert.ok(!/^(o|a|um|uma) /.test(x.label), 'rótulo sem artigo: ' + x.label);
+  }
+});
+
+test('duas chaves visíveis ganham frases diferentes', () => {
+  const w = padWorld(true);
+  let s = AW.newGame(w);
+  s = Object.assign({}, s, { items: Object.assign({}, s.items, { 'chave-pequena': AW.INV, 'chave-velha': AW.INV }) });
+  const c = AW.clickables(w, s);
+  const phrases = c.held.filter(x => x.id.startsWith('chave')).map(x => x.phrase);
+  assert.equal(phrases.length, 2);
+  assert.notEqual(phrases[0], phrases[1]);
+  for (const x of c.held) assert.equal(AW.parse(w, s, 'pegar ' + x.phrase, AW.newSession()).object, x.id);
+});
+
+test('clickable: false esconde cenário dos botões', () => {
+  const d = cloneDef();
+  d.ui = { buttons: true };
+  d.items.tapete.clickable = false;
+  const w = AW.compile(d);
+  const ids = AW.clickables(w, AW.newGame(w)).here.map(x => x.id);
+  assert.ok(!ids.includes('tapete'));
+});
+
+test('saídas viram botões com comando de movimento', () => {
+  const w = padWorld(true);
+  const s = AW.newGame(w);
+  const ex = AW.clickables(w, s).exits;
+  assert.ok(ex.length > 0);
+  for (const x of ex) {
+    const p = AW.parse(w, s, x.cmd, AW.newSession());
+    assert.equal(p.verb, 'ir', x.cmd);
+  }
+});
+
+test('microaventura é vencível só clicando, sem ficar preso', () => {
+  const w = padWorld(['olhar', 'pegar', 'usar', 'abrir', 'empurrar', 'mover', 'falar']);
+  const r = AW.exploreClicks(w);
+  assert.deepEqual(r.missingEndings, []);
+  assert.equal(r.softlocks.length, 0);
+  assert.equal(r.truncated, false);
+});
+
+test('verbos de botão desconhecidos são ignorados', () => {
+  assert.deepEqual(padWorld(['olhar', 'voar']).ui && AW.padVerbs(padWorld(['olhar', 'voar'])), ['olhar']);
+});

@@ -1,6 +1,6 @@
 {
   "name": "adventure-workshop",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Motor HTML offline para text adventures pessoais, visual C64",
   "scripts": {

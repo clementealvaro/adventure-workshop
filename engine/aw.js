@@ -21,7 +21,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const ENGINE_VERSION = '0.2.0';
+  const ENGINE_VERSION = '0.3.0';
   const FORMAT = 'aw-adventure/1';
   const SAVE_FORMAT = 'aw-save/1';
   const SAVE_SCHEMA = 1;
@@ -65,11 +65,12 @@
     tocar: ['tocar', 'sentir', 'apalpar', 'mexer'],
     esperar: ['esperar', 'aguardar', 'z'],
     ajuda: ['ajuda', 'ajudar', 'socorro', 'help', 'comandos'],
+    dica: ['dica', 'pista', 'hint', 'dicas'],
     reiniciar: ['reiniciar', 'recomecar', 'restart']
   };
 
   // Verbos que não passam pelo mundo (não contam turno, não mudam estado).
-  const META_VERBS = new Set(['inventario', 'ajuda', 'reiniciar', 'olhar']);
+  const META_VERBS = new Set(['inventario', 'ajuda', 'reiniciar', 'olhar', 'dica']);
 
   const DEFAULT_DIRECTIONS = {
     norte: ['norte', 'n'],
@@ -124,10 +125,14 @@
     nothingHappens: 'Nada acontece.',
     cantUse: 'Não vejo como usar isso aqui.',
     wait: 'O tempo passa.',
+    noHint: 'Nenhuma dica agora. Explore, examine tudo, fale com quem encontrar.',
     ended: 'Esta história terminou. Digite REINICIAR para começar de novo.',
     youSee: 'Você vê aqui: {list}.',
     exits: 'Saídas: {list}.',
     noExits: 'Nenhuma saída óbvia.',
+    and: 'e',
+    or: 'ou',
+    dirNames: {},
     help: 'Escreva o que quer fazer, em português simples. Exemplos: OLHAR, EXAMINAR MESA, PEGAR CHAVE, USAR CHAVE NA PORTA, ABRIR PORTA COM CHAVE, IR NORTE (ou só N), INVENTÁRIO (ou I). Acentos e artigos são opcionais.'
   };
 
@@ -138,7 +143,7 @@
       .toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[-_]/g, ' ')
-      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/[^a-z0-9\u0400-\u04ff\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -448,6 +453,15 @@
       else if (usedFlags.has(f) && !settableFlags.has(f)) warn('flags.' + f, 'lida mas nunca alterada');
     }
 
+    const hints = def.hints || [];
+    if (!Array.isArray(hints)) err('hints', 'deve ser uma lista');
+    else hints.forEach((h, i) => {
+      const p = `hints[${i}]`;
+      if (!h || !h.id) err(p, 'precisa de "id"');
+      if (!Array.isArray(h.text) || !h.text.length || h.text.some(t => typeof t !== 'string')) err(p, '"text" deve ser lista de 1 a 3 textos (vago, claro, resposta)');
+      checkCond(h.when, p + '.when');
+    });
+
     return issues;
   }
 
@@ -488,13 +502,18 @@
 
     const dirMap = {};
     for (const [canon, forms] of Object.entries(DEFAULT_DIRECTIONS)) for (const f of forms) dirMap[normalize(f)] = canon;
+    // Direções em outra língua: lexicon.dirs = { norte: ['північ', ...] }.
+    for (const [canon, forms] of Object.entries((def.lexicon && def.lexicon.dirs) || {})) for (const f of forms) dirMap[normalize(f)] = canon;
 
     world._lex = {
       verbs: verbMap,
       dirs: dirMap,
       freeform: new Set((def.lexicon && def.lexicon.freeform) || []),
       // Palavras que o parser descarta nesta aventura ("amarrar meia no ROSTO").
-      ignore: new Set(((def.lexicon && def.lexicon.ignore) || []).map(normalize))
+      ignore: new Set(((def.lexicon && def.lexicon.ignore) || []).map(normalize)),
+      preps: new Set(((def.lexicon && def.lexicon.preps) || []).map(normalize)),
+      stop: new Set(((def.lexicon && def.lexicon.stop) || []).map(normalize)),
+      all: new Set(((def.lexicon && def.lexicon.all) || []).map(normalize))
     };
 
     // Itens: defaults e vocabulário normalizado.
@@ -577,16 +596,16 @@
     return pickArt(world, s, world.locations[s.location].art);
   }
 
-  function listJoin(arr) {
+  function listJoin(arr, conj) {
     if (arr.length <= 1) return arr.join('');
-    return arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1];
+    return arr.slice(0, -1).join(', ') + ' ' + (conj || 'e') + ' ' + arr[arr.length - 1];
   }
 
   function describeLocation(world, s) {
     const loc = world.locations[s.location];
     const out = [pickText(world, s, loc.description)];
     const loose = visibleItems(world, s).filter(id => s.items[id] === s.location && world.items[id].listed);
-    if (loose.length) out.push(fill(world.messages.youSee, { list: listJoin(loose.map(id => world.items[id].name)) }));
+    if (loose.length) out.push(fill(world.messages.youSee, { list: listJoin(loose.map(id => world.items[id].name), world.messages.and) }));
     if (loc.showExits !== false) {
       // Uma direção por destino: "fora" e "leste" para o mesmo lugar viram só a primeira.
       const dests = new Set();
@@ -596,7 +615,7 @@
         dests.add(to);
         return true;
       });
-      out.push(ex.length ? fill(world.messages.exits, { list: listJoin(ex) }) : world.messages.noExits);
+      out.push(ex.length ? fill(world.messages.exits, { list: listJoin(ex.map(d => world.messages.dirNames[d] || d), world.messages.and) }) : world.messages.noExits);
     }
     return { title: loc.name, text: out.filter(Boolean) };
   }
@@ -641,7 +660,7 @@
   // Resolve uma frase nominal para itens visíveis.
   function resolve(world, s, toks, session, verb) {
     if (!toks.length) return { kind: 'none' };
-    if (toks.some(t => ALL_WORDS.has(t))) return { kind: 'all' };
+    if (toks.some(t => ALL_WORDS.has(t) || (world._lex.all && world._lex.all.has(t)))) return { kind: 'all' };
     const vis = visibleItems(world, s);
     let best = -1;
     let found = [];
@@ -665,13 +684,16 @@
     return { kind: 'missing' };
   }
 
-  function splitPhrases(toks, ignore) {
+  const isStop = (lx, t) => STOP.has(t) || !!(lx && lx.stop && lx.stop.has(t));
+  const isPrep = (lx, t) => PREPS.has(t) || !!(lx && lx.preps && lx.preps.has(t));
+
+  function splitPhrases(toks, lx) {
     const direct = [];
     const indirect = [];
     let cur = direct;
     for (const t of toks) {
-      if (STOP.has(t) || (ignore && ignore.has(t))) continue;
-      if (PREPS.has(t)) { if (cur === direct && direct.length) cur = indirect; continue; }
+      if (isStop(lx, t) || (lx && lx.ignore && lx.ignore.has(t))) continue;
+      if (isPrep(lx, t)) { if (cur === direct && direct.length) cur = indirect; continue; }
       cur.push(t);
     }
     return { direct, indirect };
@@ -689,9 +711,11 @@
     const toks = words(text);
     if (!toks.length) return { kind: 'error', msg: M.empty };
 
-    // Direção sozinha: "n", "norte", "subir".
+    // Direção sozinha: "n", "norte", "subir" (também "para o norte", "на північ").
     const joined = toks.join(' ');
     if (lx.dirs[joined]) return { kind: 'intent', verb: 'ir', dir: lx.dirs[joined] };
+    const bare = toks.filter(t => !isPrep(lx, t) && !isStop(lx, t)).join(' ');
+    if (bare && lx.dirs[bare]) return { kind: 'intent', verb: 'ir', dir: lx.dirs[bare] };
 
     let verb = null;
     let rest = null;
@@ -705,17 +729,31 @@
     // Verbos de texto livre ("digitar 9402", "dizer abracadabra"): a frase vai
     // crua para as regras, sem resolver objeto.
     if (lx.freeform.has(verb)) {
-      const lit = rest.filter(t => !STOP.has(t) && !PREPS.has(t)).join('');
+      const lit = rest.filter(t => !isStop(lx, t) && !isPrep(lx, t)).join('');
       return { kind: 'intent', verb, object: null, with: null, literal: lit };
     }
 
     // "olhar X" = examinar X; "olhar" sozinho = descrever o lugar.
-    const { direct, indirect } = splitPhrases(rest, lx.ignore);
+    const sp = splitPhrases(rest, lx);
+    const direct = sp.direct;
+    let indirect = sp.indirect;
     if (verb === 'olhar' && direct.some(t => !AROUND.has(t))) verb = 'examinar';
     if (META_VERBS.has(verb) && verb !== 'olhar') return { kind: 'intent', verb };
     if (verb === 'olhar') return { kind: 'intent', verb };
 
     const intent = { kind: 'intent', verb, object: null, with: null };
+    // Sem preposição ("dar pena kuts", "дати перо куцю"): tenta cortar a frase
+    // em dois objetos diferentes, cada um sem ambiguidade.
+    if (!indirect.length && direct.length > 1) {
+      for (let k = 1; k < direct.length; k++) {
+        const a = resolve(world, s, direct.slice(0, k), session, verb);
+        const b = resolve(world, s, direct.slice(k), session, verb);
+        if (a.kind === 'item' && b.kind === 'item' && a.id !== b.id) {
+          intent.object = a.id; intent.with = b.id;
+          return intent;
+        }
+      }
+    }
     const r1 = resolve(world, s, direct, session, verb);
     if (r1.kind === 'all') intent.all = true;
     else if (r1.kind === 'item') intent.object = r1.id;
@@ -733,7 +771,7 @@
   function parseGo(world, s, rest) {
     const lx = world._lex;
     const M = world.messages;
-    const toks = rest.filter(t => !STOP.has(t) && !PREPS.has(t) || lx.dirs[t]);
+    const toks = rest.filter(t => !isStop(lx, t) && !isPrep(lx, t) || lx.dirs[t]);
     // Primeiro: saída por apelido ou nome do destino ("entrar na porta",
     // "ir para a cozinha").
     const content = toks.filter(t => !lx.dirs[t]);
@@ -789,7 +827,7 @@
       case 'reiniciar': return { state: newGame(world), result: { ok: true, restart: true, text: [], meta: true } };
       case 'inventario': {
         const inv = Object.keys(world.items).filter(id => state.items[id] === INV);
-        return fail(inv.length ? fill(M.inventory, { list: listJoin(inv.map(id => world.items[id].name)) }) : M.inventoryEmpty, { meta: true });
+        return fail(inv.length ? fill(M.inventory, { list: listJoin(inv.map(id => world.items[id].name), M.and) }) : M.inventoryEmpty, { meta: true });
       }
       case 'olhar': {
         const d = describeLocation(world, state);
@@ -972,6 +1010,24 @@
   function newSession() { return { pending: null, lastObject: null }; }
 
   /**
+   * Dicas em níveis: a primeira dica da lista cujo `when` vale é a do momento.
+   * Pedir de novo a mesma sobe um nível (vago, claro, resposta). O nível vive
+   * na sessão, não no estado: dica não muda o jogo nem o save.
+   */
+  function hint(world, state, session) {
+    const M = world.messages;
+    const h = state.ending ? null : (world.hints || []).find(x => test(world, state, x.when));
+    if (!h) return { state, session, result: { ok: false, meta: true, text: [M.noHint] } };
+    const prev = session.hint && session.hint.id === h.id ? session.hint.level : -1;
+    const level = Math.min(prev + 1, h.text.length - 1);
+    return {
+      state,
+      session: Object.assign({}, session, { hint: { id: h.id, level } }),
+      result: { ok: false, meta: true, hint: level, text: [h.text[level]] }
+    };
+  }
+
+  /**
    * Um comando de texto completo: parse + esclarecimento + execução.
    * Comandos separados por "." ou ";" são executados em sequência; o primeiro
    * que falhar interrompe os seguintes.
@@ -1004,7 +1060,7 @@
     if (session.pending) {
       const pend = session.pending;
       session = Object.assign({}, session, { pending: null });
-      const toks = splitPhrases(words(text)).direct;
+      const toks = splitPhrases(words(text), world._lex).direct;
       const opts = pend.ids.filter(id => isPresent(world, state, id));
       const scored = opts.map(id => ({ id, sc: scoreItem(world.items[id], toks), adj: toks.filter(t => world.items[id]._adjs.has(t)).length }));
       const byAdj = scored.filter(x => x.adj > 0);
@@ -1022,15 +1078,141 @@
       return {
         state,
         session: Object.assign({}, session, { pending: { slot: parsed.slot, ids: parsed.ids, intent: parsed.intent } }),
-        result: { ok: false, clarify: true, text: [fill(world.messages.ambiguous, { list: listJoin(names).replace(/ e ([^,]*)$/, ' ou $1') })] }
+        result: { ok: false, clarify: true, text: [fill(world.messages.ambiguous, { list: listJoin(names, world.messages.or) })] }
       };
     }
     const intent = parsed;
+    if (intent.verb === 'dica') return hint(world, state, session);
     const { state: next, result } = execute(world, state, intent);
     const ses = Object.assign({}, session);
     if (intent.object) ses.lastObject = intent.object;
     if (result.restart) return { state: next, session: newSession(), result };
     return { state: next, session: ses, result };
+  }
+
+  // ------------------------------------------------------------ cliques
+  //
+  // Camada de botões para quem nunca jogou adventure: a UI monta o comando
+  // de texto a partir de cliques e o manda pelo mesmo parser. Aqui só se
+  // calcula o que dá para clicar e qual frase o parser entende como cada item.
+
+  // Verbos que podem virar botão. cmd = início do comando com objeto;
+  // bare = comando sem objeto; two = preposição do segundo objeto;
+  // only = botão que não pede objeto.
+  const PAD_VERBS = {
+    olhar: { label: 'Olhar', cmd: 'examinar', bare: 'olhar', verb: 'examinar' },
+    pegar: { label: 'Pegar', cmd: 'pegar' },
+    usar: { label: 'Usar', cmd: 'usar', two: 'com' },
+    falar: { label: 'Falar', cmd: 'falar com' },
+    dar: { label: 'Dar', cmd: 'dar', two: 'para' },
+    abrir: { label: 'Abrir', cmd: 'abrir' },
+    empurrar: { label: 'Empurrar', cmd: 'empurrar' },
+    puxar: { label: 'Puxar', cmd: 'puxar' },
+    ouvir: { label: 'Ouvir', cmd: 'ouvir', bare: 'ouvir' },
+    tocar: { label: 'Tocar', cmd: 'tocar' },
+    cheirar: { label: 'Cheirar', cmd: 'cheirar', bare: 'cheirar' },
+    comer: { label: 'Comer', cmd: 'comer' },
+    beber: { label: 'Beber', cmd: 'beber' },
+    esperar: { label: 'Esperar', bare: 'esperar', only: true },
+    dica: { label: 'Dica', bare: 'dica', only: true },
+    ajuda: { label: 'Ajuda', bare: 'ajuda', only: true }
+  };
+  const PAD_DEFAULT = ['olhar', 'pegar', 'usar', 'falar'];
+  const GO_WORD = { dentro: 'entrar', fora: 'sair', cima: 'subir', baixo: 'descer' };
+
+  /** Verbos de botão desta aventura ([] = sem camada de botões). */
+  function padVerbs(world) {
+    const b = world.ui && world.ui.buttons;
+    if (!b) return [];
+    return (Array.isArray(b) ? b : PAD_DEFAULT).filter(v => PAD_VERBS[v]);
+  }
+
+  /**
+   * Toda ação que dá para montar só clicando, no estado `s`, como intenção
+   * pronta (sem passar pelo texto: funciona em qualquer língua).
+   */
+  function padIntents(world, s) {
+    const verbs = padVerbs(world);
+    const c = clickables(world, s);
+    const things = c.here.concat(c.held);
+    const out = c.exits.map(x => x.intent);
+    const I = (verb, object, w) => ({ kind: 'intent', verb, object: object || null, with: w || null });
+    for (const id of verbs) {
+      const v = PAD_VERBS[id];
+      const canon = v.verb || id;
+      if (v.bare) out.push({ kind: 'intent', verb: v.bareVerb || id });
+      if (v.only) continue;
+      for (const a of things) {
+        out.push(I(canon, a.id));
+        if (v.two) for (const b of things) if (b.id !== a.id) out.push(I(canon, a.id, b.id));
+      }
+    }
+    if (!verbs.includes('olhar')) for (const a of things) out.push(I('examinar', a.id));
+    return out;
+  }
+
+  /** Executa uma intenção já resolvida (clique), como o texto faria. */
+  function stepIntent(world, state, session, intent) {
+    session = Object.assign({}, session || newSession(), { pending: null });
+    if (intent.verb === 'dica') return hint(world, state, session);
+    const { state: next, result } = execute(world, state, intent);
+    const ses = Object.assign({}, session);
+    if (intent.object) ses.lastObject = intent.object;
+    if (result.restart) return { state: next, session: newSession(), result };
+    return { state: next, session: ses, result };
+  }
+
+  const ARTICLE = /^(o|a|os|as|um|uma|uns|umas)\s+/i;
+
+  /** Menor frase ("chave", "chave pequena") que o parser resolve só para `id` agora. */
+  function nounPhrase(world, s, id) {
+    const it = world.items[id];
+    const adjs = (it.adjectives || []).map(normalize).filter(Boolean);
+    const tries = [];
+    for (const nw of it._nouns) {
+      const n = nw.join(' ');
+      tries.push(n);
+      for (const a of adjs) tries.push(n + ' ' + a);
+      if (adjs.length > 1) tries.push(n + ' ' + adjs.join(' '));
+    }
+    for (const t of tries) {
+      const r = resolve(world, s, words(t), null, null);
+      if (r.kind === 'item' && r.id === id) return t;
+    }
+    return null;
+  }
+
+  function itemLabel(it) {
+    if (it.label) return it.label;
+    return String(it.name).replace(ARTICLE, '');
+  }
+
+  /**
+   * O que a camada de botões mostra agora:
+   * { here: [{id,label,phrase}], held: [...], exits: [{dir,to,label}] }.
+   * Item com `clickable: false` fica de fora (cenário puro).
+   */
+  function clickables(world, s) {
+    const out = { here: [], held: [], exits: [] };
+    if (s.ending) return out;
+    for (const id of visibleItems(world, s)) {
+      const it = world.items[id];
+      if (it.clickable === false) continue;
+      const phrase = nounPhrase(world, s, id);
+      if (!phrase) continue;
+      (s.items[id] === INV ? out.held : out.here).push({ id, label: itemLabel(it), phrase });
+    }
+    const loc = world.locations[s.location];
+    const dests = new Set();
+    for (const dir of openExits(world, s)) {
+      const to = exitOf(loc, dir).to;
+      if (dests.has(to)) continue;
+      dests.add(to);
+      const known = s.visited[to] && world.locations[to];
+      const ex = exitOf(loc, dir);
+      out.exits.push({ dir, to, label: ex.label || (known ? known.name : (world.messages.dirNames[dir] || dir)), cmd: GO_WORD[dir] || 'ir ' + dir, intent: { kind: 'intent', verb: 'ir', dir } });
+    }
+    return out;
   }
 
   // ------------------------------------------------------------ saves
@@ -1160,6 +1342,54 @@
   }
 
   /**
+   * Busca exaustiva só com cliques: cada aresta é um comando que a camada de
+   * botões consegue montar, executado pelo parser como se fosse digitado.
+   * Garante que quem nunca digita chega a todos os finais e nunca fica preso.
+   */
+  function exploreClicks(world, opts) {
+    const limit = (opts && opts.limit) || 100000;
+    const key = st => stable(Object.assign({}, st, { turn: 0 }));
+    const start = newGame(world);
+    const seen = new Map([[key(start), start]]);
+    const edges = new Map();
+    const queue = [start];
+    const endings = new Set();
+    let truncated = false;
+    while (queue.length) {
+      const s = queue.shift();
+      const k = key(s);
+      const outs = [];
+      edges.set(k, outs);
+      if (s.ending) { endings.add(s.ending); continue; }
+      for (const intent of padIntents(world, s)) {
+        const r = stepIntent(world, s, newSession(), intent);
+        if (!r.result.ok || r.state === s) continue;
+        const nk = key(r.state);
+        if (nk === k) continue;
+        outs.push(nk);
+        if (!seen.has(nk)) {
+          if (seen.size >= limit) { truncated = true; continue; }
+          seen.set(nk, r.state);
+          queue.push(r.state);
+        }
+      }
+    }
+    const rev = new Map();
+    for (const [a, outs] of edges) for (const b of outs) { if (!rev.has(b)) rev.set(b, []); rev.get(b).push(a); }
+    const good = new Set();
+    const stack = [];
+    for (const [k, st] of seen) if (st.ending) { good.add(k); stack.push(k); }
+    while (stack.length) {
+      const k = stack.pop();
+      for (const p of rev.get(k) || []) if (!good.has(p)) { good.add(p); stack.push(p); }
+    }
+    const softlocks = [];
+    for (const [k, st] of seen) if (!good.has(k)) softlocks.push(st);
+    const missingEndings = Object.keys(world.endings).filter(e => !endings.has(e));
+    return { states: seen.size, endings: [...endings], missingEndings, softlocks, truncated };
+  }
+
+  /**
    * Com a busca sem "largar" (opts.drop = false), largar só cria softlock se
    * voltar a algum lugar depender de carregar um item. Estes são os itens que
    * aparecem em condição "has" de saída e que o jogador consegue largar.
@@ -1185,6 +1415,7 @@
     ENGINE_VERSION, FORMAT, INV, NOWHERE, CONSUMED,
     normalize, validate, compile, newGame, parse, execute, step, newSession,
     serialize, load, checkInvariants, describeLocation, currentArt, visibleItems,
-    explore, candidateIntents, test, stable
+    explore, candidateIntents, test, stable, clickables, nounPhrase,
+    PAD_VERBS, padVerbs, padIntents, stepIntent, exploreClicks
   };
 });

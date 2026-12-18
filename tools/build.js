@@ -21,6 +21,20 @@ function pngSize(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
+// Tamanho de um JPEG: procura o primeiro marcador SOFn.
+function jpgSize(buf) {
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) { i++; continue; }
+    const m = buf[i + 1];
+    const len = buf.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+    i += 2 + len;
+  }
+  return null;
+}
+
 function build(dir, opts) {
   opts = opts || {};
   const defPath = path.join(dir, 'adventure.json');
@@ -35,15 +49,16 @@ function build(dir, opts) {
     const f = path.join(dir, a.file || '');
     if (!a.file || !fs.existsSync(f)) { problems.push(`art.${id}: arquivo não encontrado (${a.file})`); continue; }
     const buf = fs.readFileSync(f);
-    const size = pngSize(buf);
-    if (!size) { problems.push(`art.${id}: não é PNG`); continue; }
+    const isJpg = /\.jpe?g$/i.test(a.file);
+    const size = isJpg ? jpgSize(buf) : pngSize(buf);
+    if (!size) { problems.push(`art.${id}: não é ${isJpg ? 'JPEG' : 'PNG'}`); continue; }
     if (size.width !== a.width || size.height !== a.height) {
-      problems.push(`art.${id}: PNG é ${size.width}x${size.height}, manifesto diz ${a.width}x${a.height}`);
+      problems.push(`art.${id}: imagem é ${size.width}x${size.height}, manifesto diz ${a.width}x${a.height}`);
     }
     if (def.meta && def.meta.kind === 'aventura' && a.status !== 'final' && !opts.draft) {
       problems.push(`art.${id}: status "${a.status}" (aventura real exige "final"; use --draft para rascunho)`);
     }
-    art[id] = 'data:image/png;base64,' + buf.toString('base64');
+    art[id] = `data:image/${isJpg ? 'jpeg' : 'png'};base64,` + buf.toString('base64');
   }
 
   let report = null;
@@ -59,6 +74,14 @@ function build(dir, opts) {
     for (const e of report.missingEndings) problems.push(`final inalcançável: ${e}`);
     if (report.softlocks.length) problems.push(`${report.softlocks.length} estado(s) sem caminho para nenhum final (softlock)`);
     for (const v of report.violations.slice(0, 10)) problems.push(`violação: ${v.error} em ${JSON.stringify(v.intent)}`);
+    // Com camada de botões, a aventura tem que ser vencível só clicando.
+    if (AW.padVerbs(world).length) {
+      const cr = AW.exploreClicks(world, { limit: opts.limit || 100000 });
+      report.clicks = cr;
+      if (cr.truncated) warnings.push(`busca por cliques truncada em ${cr.states} estados`);
+      for (const e of cr.missingEndings) problems.push(`final inalcançável só clicando: ${e}`);
+      if (cr.softlocks.length) problems.push(`${cr.softlocks.length} estado(s) em que quem só clica fica preso`);
+    }
   }
 
   if (problems.length) return { ok: false, problems, warnings, report };
@@ -67,7 +90,9 @@ function build(dir, opts) {
   const payload = JSON.stringify({ adventure: def, art }).replace(/</g, '\\u003c');
   const html = read('engine/template.html')
     .replace('/*AW_VERSION*/', () => AW.ENGINE_VERSION)
+    .replace('<html lang="pt-BR">', () => `<html lang="${(def.meta.language || 'pt-BR').replace(/[^a-zA-Z-]/g, '')}">`)
     .replace('<title>Adventure</title>', () => `<title>${def.meta.title.replace(/[<&]/g, '')}</title>`)
+    .replace(/(<meta name="claude:search" content=")[^"]*/, (m, a) => def.meta.search ? a + def.meta.search.replace(/["<&]/g, '') : m)
     .replace('/*AW_CSS*/', () => read('engine/style.css'))
     .replace('/*AW_DATA*/', () => payload)
     .replace('/*AW_ENGINE*/', () => read('engine/aw.js'))
@@ -96,5 +121,6 @@ if (require.main === module) {
   }
   const rep = r.report;
   console.log(`estados explorados: ${rep.states}; finais alcançados: ${rep.endings.join(', ')}; softlocks: 0`);
+  if (rep.clicks) console.log(`só clicando: ${rep.clicks.states} estados; finais: ${rep.clicks.endings.join(', ')}; preso: 0`);
   console.log('ok: ' + path.relative(process.cwd(), r.file));
 }

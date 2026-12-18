@@ -16,7 +16,14 @@
   const $input = document.getElementById('input');
   const $title = document.getElementById('title');
   const $prompt = $form.querySelector('label');
+  const $pad = document.getElementById('pad');
+  const $verbs = document.getElementById('verbs');
+  const $things = document.getElementById('things');
 
+  const UI = world.ui || {};
+  const PIXEL = UI.theme !== 'livro'; // arte de pixel escala inteira; ilustração escala livre
+  if (UI.theme) document.body.classList.add('theme-' + UI.theme);
+  const SIDE = window.matchMedia('(orientation: landscape) and (min-width: 900px)');
   document.title = world.meta.title;
   $title.textContent = world.meta.title;
 
@@ -40,11 +47,25 @@
     const id = $art.dataset.id;
     const meta = id && world.art[id];
     if (!meta) return;
-    const maxW = $art.parentElement.clientWidth;
-    const maxH = Math.max(meta.height, window.innerHeight * 0.55);
-    const scale = Math.max(1, Math.floor(Math.min(maxW / meta.width, maxH / meta.height)));
-    $art.style.width = meta.width * scale + 'px';
-    $art.style.height = meta.height * scale + 'px';
+    const cs = getComputedStyle($art.parentElement);
+    const maxW = $art.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let scale;
+    if (PIXEL) {
+      const maxH = Math.max(meta.height, window.innerHeight * 0.55);
+      scale = Math.max(1, Math.floor(Math.min(maxW / meta.width, maxH / meta.height)));
+    } else if (SIDE.matches) {
+      // Tela larga deitada: arte numa coluna, texto na outra.
+      $art.parentElement.style.height = '';
+      const maxH = $art.parentElement.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      scale = Math.min(maxW / meta.width, maxH / meta.height, 1.5);
+    } else {
+      // Ilustração: cabe numa faixa fixa da tela, sem pular entre retrato e paisagem.
+      const maxH = window.innerHeight * 0.38;
+      scale = Math.min(maxW / meta.width, maxH / meta.height, 1.5);
+      $art.parentElement.style.height = Math.round(maxH + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px';
+    }
+    $art.style.width = Math.round(meta.width * scale) + 'px';
+    $art.style.height = Math.round(meta.height * scale) + 'px';
   }
 
   // ---------------------------------------------------------------- texto
@@ -58,7 +79,7 @@
 
   function printResult(r) {
     if (r.title) print(r.title.toUpperCase(), r.ending ? 'ending' : 'heading');
-    for (const t of r.text || []) print(t);
+    for (const t of r.text || []) print(t, r.hint != null ? 'hint' : undefined);
   }
 
   // ---------------------------------------------------------------- tela
@@ -134,8 +155,9 @@
   function setPaging(on) {
     paging = on;
     $input.readOnly = on;
-    $prompt.textContent = on ? '[MAIS]' : '>';
+    $prompt.textContent = on ? (UI.moreLabel || '[MAIS]') : '>';
     $form.classList.toggle('more', on);
+    $pad.classList.toggle('wait', on);
   }
 
   function refit() {
@@ -149,6 +171,125 @@
     const d = AW.describeLocation(world, state);
     printResult({ title: d.title, text: d.text });
     showArt(AW.currentArt(world, state));
+  }
+
+
+  // ---------------------------------------------------------------- botões
+  //
+  // Camada opcional (adventure.json: "ui": { "buttons": true } ou uma lista
+  // de verbos). Cliques só montam um comando de texto, que passa pelo mesmo
+  // parser e aparece ecoado no log: quem clica aprende a digitar de graça.
+
+  const VERBS = AW.PAD_VERBS;
+  const padVerbs = AW.padVerbs(world);
+  const usePad = padVerbs.length > 0;
+  let sel = { verb: null, obj: null };
+
+  function button(label, cls, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    if (cls) b.className = cls;
+    b.addEventListener('click', ev => {
+      if (paging) return; // o clique sobe até o documento e vira [MAIS]
+      ev.stopPropagation();
+      onClick();
+    });
+    return b;
+  }
+
+  const LABEL_ECHO = UI.echo === 'label';
+  const vLabel = id => (UI.labels && UI.labels[id]) || VERBS[id].label;
+  const JOIN = Object.assign({ usar: ' + ', dar: ' → ' }, UI.joins || {});
+
+  function sentence() {
+    if (!sel.verb) return '';
+    const v = VERBS[sel.verb];
+    let t = vLabel(sel.verb);
+    if (sel.obj) t += ' ' + sel.obj.label + (LABEL_ECHO ? (JOIN[sel.verb] || ' + ').trimEnd() : ' ' + v.two) + '…';
+    else t += '…';
+    return t;
+  }
+
+  function renderPad() {
+    if (!usePad) return;
+    $pad.hidden = false;
+    $verbs.innerHTML = '';
+    for (const id of padVerbs) {
+      const b = button(vLabel(id), sel.verb === id ? 'on' : '', () => clickVerb(id));
+      $verbs.appendChild(b);
+    }
+    $things.innerHTML = '';
+    const c = state ? AW.clickables(world, state) : { here: [], held: [], exits: [] };
+    if (sel.obj) $things.appendChild(button(UI.aloneLabel || '✓ só isso', 'alone', () => runAlone()));
+    for (const x of c.here) $things.appendChild(button(x.label, sel.obj && sel.obj.id === x.id ? 'on' : '', () => clickThing(x)));
+    for (const x of c.held) $things.appendChild(button(x.label, 'held' + (sel.obj && sel.obj.id === x.id ? ' on' : ''), () => clickThing(x)));
+    for (const x of c.exits) $things.appendChild(button(x.label, 'exit', () => run(x.intent, LABEL_ECHO ? '→ ' + x.label : x.cmd)));
+    $input.placeholder = sentence();
+    refit();
+  }
+
+  const I = (verb, a, b) => ({ kind: 'intent', verb, object: a ? a.id : null, with: b ? b.id : null });
+  const canon = id => VERBS[id].verb || id;
+
+  function echoFor(id, a, b) {
+    const v = VERBS[id];
+    if (LABEL_ECHO) {
+      let t = vLabel(id);
+      if (a) t += ' ' + a.label;
+      if (b) t += (JOIN[id] || ' + ') + b.label;
+      return t;
+    }
+    if (!a) return v.bare;
+    return v.cmd + ' ' + a.phrase + (b ? ` ${v.two} ${b.phrase}` : '');
+  }
+
+  function runAlone() {
+    const id = sel.verb, a = sel.obj;
+    run(I(canon(id), a), echoFor(id, a));
+  }
+
+  function clickVerb(id) {
+    const v = VERBS[id];
+    if (v.only) return run({ kind: 'intent', verb: id }, echoFor(id));
+    if (sel.verb === id) {
+      // Segundo clique no mesmo verbo: ação sem objeto ("olhar", "usar X").
+      if (sel.obj) return runAlone();
+      if (v.bare) return run({ kind: 'intent', verb: id }, echoFor(id));
+      sel = { verb: null, obj: null };
+    } else sel = { verb: id, obj: null };
+    renderPad();
+  }
+
+  function clickThing(x) {
+    const id = sel.verb || 'olhar';
+    const v = VERBS[id];
+    if (v.two && !sel.obj) {
+      // Se a ação já faz sentido com um objeto só ("usar vassoura"), faz.
+      const alone = AW.execute(world, state, I(canon(id), x));
+      if (alone.result.ok) return run(I(canon(id), x), echoFor(id, x));
+      sel = { verb: id, obj: x }; renderPad(); return;
+    }
+    if (v.two) {
+      if (sel.obj.id === x.id) return runAlone();
+      return run(I(canon(id), sel.obj, x), echoFor(id, sel.obj, x));
+    }
+    run(I(canon(id), x), echoFor(id, x));
+  }
+
+  function run(intent, echo) {
+    sel = { verb: null, obj: null };
+    confirmRestart = false;
+    $input.value = '';
+    startTurn(echo);
+    const r = AW.stepIntent(world, state, session, intent);
+    state = r.state;
+    session = r.session;
+    printResult(r.result);
+    showArt(r.result.art || AW.currentArt(world, state));
+    if (r.result.ok) autosave();
+    renderPad();
+    present();
   }
 
   // ---------------------------------------------------------------- save
@@ -169,36 +310,42 @@
       const r = AW.load(world, saved);
       if (r.ok) {
         state = r.state;
-        print('(Continuando de onde você parou.)', 'system');
+        print(world.messages.uiResumed || '(Continuando de onde você parou.)', 'system');
         if (state.ending) {
           const en = world.endings[state.ending];
           printResult({ title: en.title, text: [en.text], ending: state.ending });
           showArt(AW.currentArt(world, state));
-          present();
+          renderPad(); present();
           return;
         }
         describe();
-        present();
+        renderPad(); present();
         return;
       }
-      print(`(Não foi possível retomar o jogo salvo: ${r.error}. Começando do zero.)`, 'system');
+      print(world.messages.uiLoadFail || `(Não foi possível retomar o jogo salvo: ${r.error}. Começando do zero.)`, 'system');
     }
     state = AW.newGame(world);
-    if (world.intro) {
-      if (world.intro.art) showArt(world.intro.art);
-      print(world.intro.text);
-    }
+    if (world.intro) print(world.intro.text);
     describe();
-    present();
+    if (world.intro && world.intro.art) showArt(world.intro.art);
+    renderPad(); present();
     autosave();
   }
 
   // ---------------------------------------------------------------- entrada
 
-  function submit(text) {
+  // Tela limpa a cada ação (ui.clearEachTurn): só o que acabou de acontecer.
+  function startTurn(echo) {
+    if (UI.clearEachTurn) $log.innerHTML = '';
     markTurn();
-    print('> ' + text, 'echo');
+    print(/^→/.test(echo) ? echo : '> ' + echo, 'echo');
+  }
+
+  function submit(text) {
+    startTurn(text);
     turn(text);
+    sel = { verb: null, obj: null };
+    renderPad();
     present();
   }
 
@@ -207,8 +354,8 @@
 
     if (confirmRestart) {
       confirmRestart = false;
-      if (['sim', 's', 'yes', 'y'].includes(n)) { try { localStorage.removeItem(KEY); } catch (e) { /* ok */ } begin(true); return; }
-      print('Certo, seguimos.');
+      if ((world.messages.uiYes || ['sim', 's', 'yes', 'y']).includes(n)) { try { localStorage.removeItem(KEY); } catch (e) { /* ok */ } begin(true); return; }
+      print(world.messages.uiNo || 'Certo, seguimos.');
       return;
     }
 
@@ -216,7 +363,7 @@
     if (p.kind === 'intent' && p.verb === 'reiniciar') {
       if (state.ending) { try { localStorage.removeItem(KEY); } catch (e) { /* ok */ } begin(true); return; }
       confirmRestart = true;
-      print('Isso apaga todo o progresso. Tem certeza? (SIM / NÃO)');
+      print(world.messages.uiRestartAsk || 'Isso apaga todo o progresso. Tem certeza? (SIM / NÃO)');
       return;
     }
 
@@ -244,13 +391,14 @@
       if (!['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(ev.key)) { ev.preventDefault(); more(); }
       return;
     }
+    if (sel.verb && ev.key.length === 1) { sel = { verb: null, obj: null }; renderPad(); }
     if (ev.key === 'ArrowUp' && hpos > 0) { hpos--; $input.value = history[hpos]; ev.preventDefault(); }
     if (ev.key === 'ArrowDown') { hpos = Math.min(history.length, hpos + 1); $input.value = history[hpos] || ''; ev.preventDefault(); }
   });
 
   document.addEventListener('click', () => {
-    if (paging) { more(); $input.focus(); return; }
-    if (!window.getSelection().toString()) $input.focus();
+    if (paging) { more(); if (!usePad) $input.focus(); return; }
+    if (!usePad && !window.getSelection().toString()) $input.focus();
   });
   // Teclado virtual de celular nem sempre manda keydown com campo só-leitura.
   $input.addEventListener('beforeinput', ev => { if (paging) { ev.preventDefault(); more(); } });
@@ -259,6 +407,6 @@
   // por esse canal (localStorage pode não existir ali).
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ save: state ? AW.serialize(world, state) : null }));
-  const start = d => { begin(false, d && d.save); $input.focus(); };
+  const start = d => { begin(false, d && d.save); if (!usePad) $input.focus(); };
   if (hot && hot.ready) hot.ready(start); else start({});
 })();

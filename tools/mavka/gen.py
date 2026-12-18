@@ -5,7 +5,7 @@ def T(s): return ' '.join(s.split())
 def W(s): return '— O salgueiro sussurra, de longe: ' + T(s)
 
 meta={"id":"mavka-preludio","title":"MAVKA · O PRELÚDIO","version":"1.0.0","kind":"aventura","scale":"P","language":"pt-BR",
- "note":"CONTÉM SPOILERS. Aventura real: o Álvaro e a esposa não devem ler este arquivo."}
+ "search":"Aventura de texto ilustrada como um livro de contos ucraniano do início do século XX: aquarela e nanquim em papel creme. Toca-se em verbos e palavras, ou escreve-se em português, para explorar uma floresta em fim de inverno. Parecida com os adventures clássicos, feita para quem nunca jogou um.","note":"CONTÉM SPOILERS. Aventura real: o Álvaro e a esposa não devem ler este arquivo."}
 
 intro={"art":"mavka","text":T("""Debaixo da casca do velho salgueiro, à beira do lago, uma coisa verde acorda. Primeiro os dedos, depois os cabelos, depois os olhos. É Mavka, o espírito da floresta, que dorme o inverno inteiro dentro da árvore e só sai quando a primavera chama.
 Só que ninguém chamou. O ar ainda corta, o lago continua branco, nenhum pássaro voltou. Mavka saiu sozinha, e a floresta está errada.""")+"\n\n"+T("""(Para jogar, toque num verbo, como OLHAR, PEGAR, USAR, FALAR ou DAR, e depois numa das palavras sublinhadas. Sem verbo, tocar numa palavra é olhar para ela. Se quiser, escreva o que fazer no campo lá embaixo. Ficou sem ideia? O botão DICA pede ajuda ao salgueiro.)""")}

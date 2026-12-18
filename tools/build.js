@@ -91,6 +91,7 @@ function build(dir, opts) {
   const html = read('engine/template.html')
     .replace('/*AW_VERSION*/', () => AW.ENGINE_VERSION)
     .replace('<title>Adventure</title>', () => `<title>${def.meta.title.replace(/[<&]/g, '')}</title>`)
+    .replace(/(<meta name="claude:search" content=")[^"]*/, (m, a) => def.meta.search ? a + def.meta.search.replace(/["<&]/g, '') : m)
     .replace('/*AW_CSS*/', () => read('engine/style.css'))
     .replace('/*AW_DATA*/', () => payload)
     .replace('/*AW_ENGINE*/', () => read('engine/aw.js'))

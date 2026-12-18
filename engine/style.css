@@ -35,7 +35,7 @@ body { display: flex; justify-content: center; align-items: stretch; padding: 3v
   -ms-interpolation-mode: nearest-neighbor;
   background: #000; visibility: hidden;
 }
-#log { flex: 1 1 auto; overflow-y: auto; margin-top: 14px; padding: 0 20px; }
+#log { flex: 1 1 0; min-height: 0; overflow: hidden; margin-top: 14px; padding: 0 20px; }
 #log p { margin: 0 0 0.7em; white-space: pre-wrap; }
 #log .heading { color: var(--accent); margin-top: 0.6em; }
 #log .ending { color: var(--accent); text-transform: uppercase; font-size: 1.4em; text-align: center; margin: 0.8em 0; }
@@ -47,6 +47,7 @@ body { display: flex; justify-content: center; align-items: stretch; padding: 3v
   flex: 1; background: transparent; border: 0; outline: 0;
   color: var(--bright); font: inherit; caret-color: var(--accent);
 }
-#log::-webkit-scrollbar { width: 10px; }
-#log::-webkit-scrollbar-thumb { background: var(--desk); }
+#cmd.more label { animation: aw-blink 1s steps(1) infinite; cursor: pointer; }
+#cmd.more #input { caret-color: transparent; }
+@keyframes aw-blink { 50% { opacity: 0; } }
 @media (max-width: 600px) { #screen { font-size: 15px; } body { padding: 0; } #frame, #log { padding-left: 10px; padding-right: 10px; } }

@@ -21,7 +21,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const ENGINE_VERSION = '0.1.0';
+  const ENGINE_VERSION = '0.2.0';
   const FORMAT = 'aw-adventure/1';
   const SAVE_FORMAT = 'aw-save/1';
   const SAVE_SCHEMA = 1;

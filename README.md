@@ -31,4 +31,4 @@ O build é bloqueado se o validador achar erro, se faltar arte ou se a busca exa
 
 ## Estado
 
-Motor 0.1.0. Testado com a microaventura `teste-m0` (XS, 2 locais, 3 puzzles). Nenhuma aventura real ainda.
+Motor 0.2.0. A tela não rola: texto que não cabe para em [MAIS] e espera uma tecla ou um toque, como nos adventures de Amiga.

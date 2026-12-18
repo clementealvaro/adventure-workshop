@@ -17,8 +17,9 @@ Uma aventura é uma pasta em `adventures/<id>/` com um `adventure.json` e uma pa
 | `endings` | sim | finais, por id |
 | `art` | sim | manifesto de imagens, por id |
 | `lexicon` | não | `verbs: { canonico: [formas...] }` para verbos novos ou sinônimos; `freeform: [verbos]` para verbos de texto livre (códigos, senhas); `ignore: [palavras]` que o parser descarta ("rosto" em "amarrar meia no rosto") |
+| `lexicon` (outras línguas) | não | `dirs: { norte: ['північ'] }`, `preps`, `stop` e `all` acrescentam direções, preposições, palavras descartadas e palavras de "tudo". O parser aceita cirílico; sem preposição, "дати перо куцю" é cortado em dois objetos |
 | `testing` | não | `{ explore: { drop: false } }` faz a busca exaustiva ignorar LARGAR (para aventuras com muitos itens); o build então exige que nenhum item cobrado por saída possa ser largado |
-| `ui` | não | `theme` (`"livro"`: papel creme, ilustração sem pixel, layout em duas colunas em tela deitada), `moreLabel` (texto do [MAIS]), `labels` (rótulos dos verbos) e `{ "buttons": true }` liga a camada de botões (Olhar, Pegar, Usar, Falar); ou uma lista de verbos de `PAD_VERBS` em `engine/aw.js`. Com ela, o build exige que todos os finais sejam alcançáveis só clicando, sem estado preso |
+| `ui` | não | `theme` (`"livro"`: papel creme, ilustração sem pixel, layout em duas colunas em tela deitada), `moreLabel` (texto do [MAIS]), `labels` (rótulos dos verbos), `clearEachTurn` (o texto anterior some a cada ação), `echo: "label"` (eco do clique em rótulos, para línguas que declinam), `aloneLabel`, `joins` e `{ "buttons": true }` liga a camada de botões (Olhar, Pegar, Usar, Falar); ou uma lista de verbos de `PAD_VERBS` em `engine/aw.js`. Com ela, o build exige que todos os finais sejam alcançáveis só clicando, sem estado preso |
 | `hints` | não | lista de `{ id, when, text: [vaga, clara, resposta] }`. O verbo DICA mostra a primeira cuja condição vale; pedir de novo sobe um nível. O nível vive na sessão: dica não muda estado nem save |
 | `messages` | não | sobrescreve mensagens padrão; `messages.fallback.<verbo>` muda a resposta neutra de um verbo |
 
@@ -105,3 +106,9 @@ Todo final exige arte própria, que não pode ser usada por nenhum local nem por
 ## Camada de botões
 
 Para quem nunca jogou adventure. Uma barra de verbos e uma linha de objetos (itens visíveis aqui, itens na mão marcados com •, saídas com →) ficam entre o texto e o campo de comando. Clicar só monta um comando de texto e o manda ao parser, ecoado no log como se tivesse sido digitado; o campo continua aceitando texto. Sem verbo escolhido, clicar num objeto examina. Verbo de dois objetos (Usar, Dar) espera o segundo; clicar de novo no verbo executa só com o primeiro. A frase de cada objeto é a menor que o parser resolve sem ambiguidade naquele estado (`AW.nounPhrase`).
+
+Verbo de dois objetos (Usar, Dar): se a ação com um objeto só já funciona naquele estado, ela roda direto; senão aparece o botão "só isso" e o jogo espera o segundo objeto. Cliques viram intenções resolvidas (`AW.stepIntent`), não texto.
+
+## Outra língua
+
+Mensagens do motor ficam em `messages` (inclui `and`, `or`, `dirNames` e `ui*` da interface). Verbos novos ou traduzidos vão em `lexicon.verbs` apontando para o verbo canônico em português.

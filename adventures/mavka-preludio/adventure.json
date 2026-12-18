@@ -3,7 +3,7 @@
  "meta": {
   "id": "mavka-preludio",
   "title": "MAVKA · O PRELÚDIO",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "aventura",
   "scale": "P",
   "language": "pt-BR",
@@ -1331,6 +1331,31 @@
    "else": "Você varre um pouco. Já está limpo."
   },
   {
+   "id": "varrer-com",
+   "verb": [
+    "varrer"
+   ],
+   "at": "choupana",
+   "when": [
+    {
+     "has": "vassoura"
+    },
+    {
+     "not": {
+      "flag": "zlydni-fora"
+     }
+    }
+   ],
+   "text": "Você começa a varrer. Primeiro a cinza, depois os cacos, depois os panos. Os Zlydni guincham: — Não! Limpo não! Limpo não! — A cada vassourada eles encolhem, e quando o chão aparece, liso e varrido, saem todos em fila pela fresta da porta, resmungando, e somem na neve. A choupana respira. Na prateleira, aparecem as coisas que o moleiro esqueceu.",
+   "do": [
+    {
+     "set": {
+      "zlydni-fora": true
+     }
+    }
+   ]
+  },
+  {
    "id": "varrer-sem",
    "verb": [
     "varrer"
@@ -2202,6 +2227,7 @@
  },
  "ui": {
   "theme": "livro",
+  "clearEachTurn": true,
   "moreLabel": "▸ toque para continuar",
   "buttons": [
    "olhar",

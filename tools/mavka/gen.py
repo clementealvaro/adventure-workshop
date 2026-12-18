@@ -4,7 +4,7 @@ HERE='@aqui'; INV='@inventario'; NONE='@nenhum'
 def T(s): return ' '.join(s.split())
 def W(s): return '— O salgueiro sussurra, de longe: ' + T(s)
 
-meta={"id":"mavka-preludio","title":"MAVKA · O PRELÚDIO","version":"1.0.0","kind":"aventura","scale":"P","language":"pt-BR",
+meta={"id":"mavka-preludio","title":"MAVKA · O PRELÚDIO","version":"1.1.0","kind":"aventura","scale":"P","language":"pt-BR",
  "search":"Aventura de texto ilustrada como um livro de contos ucraniano do início do século XX: aquarela e nanquim em papel creme. Toca-se em verbos e palavras, ou escreve-se em português, para explorar uma floresta em fim de inverno. Parecida com os adventures clássicos, feita para quem nunca jogou um.","note":"CONTÉM SPOILERS. Aventura real: o Álvaro e a esposa não devem ler este arquivo."}
 
 intro={"art":"mavka","text":T("""Debaixo da casca do velho salgueiro, à beira do lago, uma coisa verde acorda. Primeiro os dedos, depois os cabelos, depois os olhos. É Mavka, o espírito da floresta, que dorme o inverno inteiro dentro da árvore e só sai quando a primavera chama.
@@ -175,6 +175,7 @@ rule(id="zlydni-pegar",verb=["pegar","empurrar","quebrar","mover","puxar"],objec
 rule(id="varrer",verb=["usar","varrer","limpar"],object="vassoura",at="choupana",when=[{"has":"vassoura"},{"not":{"flag":"zlydni-fora"}}],
  text=T("""Você começa a varrer. Primeiro a cinza, depois os cacos, depois os panos. Os Zlydni guincham: — Não! Limpo não! Limpo não! — A cada vassourada eles encolhem, e quando o chão aparece, liso e varrido, saem todos em fila pela fresta da porta, resmungando, e somem na neve. A choupana respira. Na prateleira, aparecem as coisas que o moleiro esqueceu."""),
  do=[{"set":{"zlydni-fora":True}}],**{"else":"Você varre um pouco. Já está limpo."})
+rule(id="varrer-com",verb=["varrer","limpar"],at="choupana",when=[{"has":"vassoura"},{"not":{"flag":"zlydni-fora"}}],text=R[-1]["text"],do=[{"set":{"zlydni-fora":True}}])
 rule(id="varrer-sem",verb=["varrer","limpar"],at="choupana",when={"not":{"flag":"zlydni-fora"}},text="Varrer com o quê? Com as mãos só se espalha a cinza.")
 rule(id="vassoura-fora",verb=["usar","varrer","limpar"],object="vassoura",text="Você varre um pouco de neve. Fica bonito, mas não serve para nada aqui.")
 # --- forno e massa
@@ -299,7 +300,7 @@ for r in R:
 R=R2
 def_={"format":"aw-adventure/1","meta":meta,"intro":intro,"start":{"location":"salgueiro"},"flags":flags,"locations":L,"items":I,
  "rules":R,"endings":endings,"art":art,"hints":hints,
- "testing":{"explore":{"drop":False}},"ui":{"theme":"livro","moreLabel":"▸ toque para continuar","buttons":["olhar","pegar","usar","falar","dar","dica"]},
+ "testing":{"explore":{"drop":False}},"ui":{"theme":"livro","clearEachTurn":True,"moreLabel":"▸ toque para continuar","buttons":["olhar","pegar","usar","falar","dar","dica"]},
  "lexicon":{"verbs":{"cortar":["descascar","entalhar"],"varrer":["limpar"],"amarrar":["atar","prender"],"soprar":["assobiar","apitar"],
    "assar":["cozinhar"],"acender":[],"misturar":["amassar","sovar","molhar"],"chamar":["cantar"],"acordar":["despertar"]},"ignore":["pulso","favor"]},
  "messages":{"help":T("""Toque num verbo e depois numa palavra sublinhada, ou escreva o que quer fazer, em português simples: OLHAR, EXAMINAR NINHO, PEGAR RAMO, FALAR COM KUTS, USAR RAMO COM NINHO, DAR PENA PARA KUTS, IR NORTE (ou só N). Ficou sem ideia? Toque em DICA."""),

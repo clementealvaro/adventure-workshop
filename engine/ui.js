@@ -198,11 +198,15 @@
     return b;
   }
 
+  const LABEL_ECHO = UI.echo === 'label';
+  const vLabel = id => (UI.labels && UI.labels[id]) || VERBS[id].label;
+  const JOIN = Object.assign({ usar: ' + ', dar: ' → ' }, UI.joins || {});
+
   function sentence() {
     if (!sel.verb) return '';
     const v = VERBS[sel.verb];
-    let t = (UI.labels && UI.labels[sel.verb]) || v.label;
-    if (sel.obj) t += ' ' + sel.obj.label + ' ' + v.two + '…';
+    let t = vLabel(sel.verb);
+    if (sel.obj) t += ' ' + sel.obj.label + (LABEL_ECHO ? (JOIN[sel.verb] || ' + ').trimEnd() : ' ' + v.two) + '…';
     else t += '…';
     return t;
   }
@@ -212,25 +216,46 @@
     $pad.hidden = false;
     $verbs.innerHTML = '';
     for (const id of padVerbs) {
-      const b = button((UI.labels && UI.labels[id]) || VERBS[id].label, sel.verb === id ? 'on' : '', () => clickVerb(id));
+      const b = button(vLabel(id), sel.verb === id ? 'on' : '', () => clickVerb(id));
       $verbs.appendChild(b);
     }
     $things.innerHTML = '';
     const c = state ? AW.clickables(world, state) : { here: [], held: [], exits: [] };
+    if (sel.obj) $things.appendChild(button(UI.aloneLabel || '✓ só isso', 'alone', () => runAlone()));
     for (const x of c.here) $things.appendChild(button(x.label, sel.obj && sel.obj.id === x.id ? 'on' : '', () => clickThing(x)));
     for (const x of c.held) $things.appendChild(button(x.label, 'held' + (sel.obj && sel.obj.id === x.id ? ' on' : ''), () => clickThing(x)));
-    for (const x of c.exits) $things.appendChild(button(x.label, 'exit', () => run(x.cmd)));
+    for (const x of c.exits) $things.appendChild(button(x.label, 'exit', () => run(x.intent, LABEL_ECHO ? '→ ' + x.label : x.cmd)));
     $input.placeholder = sentence();
     refit();
   }
 
+  const I = (verb, a, b) => ({ kind: 'intent', verb, object: a ? a.id : null, with: b ? b.id : null });
+  const canon = id => VERBS[id].verb || id;
+
+  function echoFor(id, a, b) {
+    const v = VERBS[id];
+    if (LABEL_ECHO) {
+      let t = vLabel(id);
+      if (a) t += ' ' + a.label;
+      if (b) t += (JOIN[id] || ' + ') + b.label;
+      return t;
+    }
+    if (!a) return v.bare;
+    return v.cmd + ' ' + a.phrase + (b ? ` ${v.two} ${b.phrase}` : '');
+  }
+
+  function runAlone() {
+    const id = sel.verb, a = sel.obj;
+    run(I(canon(id), a), echoFor(id, a));
+  }
+
   function clickVerb(id) {
     const v = VERBS[id];
-    if (v.only) return run(v.bare);
+    if (v.only) return run({ kind: 'intent', verb: id }, echoFor(id));
     if (sel.verb === id) {
       // Segundo clique no mesmo verbo: ação sem objeto ("olhar", "usar X").
-      if (sel.obj) return run(v.cmd + ' ' + sel.obj.phrase);
-      if (v.bare) return run(v.bare);
+      if (sel.obj) return runAlone();
+      if (v.bare) return run({ kind: 'intent', verb: id }, echoFor(id));
       sel = { verb: null, obj: null };
     } else sel = { verb: id, obj: null };
     renderPad();
@@ -239,20 +264,32 @@
   function clickThing(x) {
     const id = sel.verb || 'olhar';
     const v = VERBS[id];
-    if (v.two && !sel.obj) { sel = { verb: id, obj: x }; renderPad(); return; }
-    if (v.two) {
-      if (sel.obj.id === x.id) { sel = { verb: id, obj: null }; renderPad(); return; }
-      return run(`${v.cmd} ${sel.obj.phrase} ${v.two} ${x.phrase}`);
+    if (v.two && !sel.obj) {
+      // Se a ação já faz sentido com um objeto só ("usar vassoura"), faz.
+      const alone = AW.execute(world, state, I(canon(id), x));
+      if (alone.result.ok) return run(I(canon(id), x), echoFor(id, x));
+      sel = { verb: id, obj: x }; renderPad(); return;
     }
-    run(v.cmd + ' ' + x.phrase);
+    if (v.two) {
+      if (sel.obj.id === x.id) return runAlone();
+      return run(I(canon(id), sel.obj, x), echoFor(id, sel.obj, x));
+    }
+    run(I(canon(id), x), echoFor(id, x));
   }
 
-  function run(text) {
+  function run(intent, echo) {
     sel = { verb: null, obj: null };
     confirmRestart = false;
-    session = Object.assign({}, session, { pending: null });
     $input.value = '';
-    submit(text);
+    startTurn(echo);
+    const r = AW.stepIntent(world, state, session, intent);
+    state = r.state;
+    session = r.session;
+    printResult(r.result);
+    showArt(r.result.art || AW.currentArt(world, state));
+    if (r.result.ok) autosave();
+    renderPad();
+    present();
   }
 
   // ---------------------------------------------------------------- save
@@ -273,7 +310,7 @@
       const r = AW.load(world, saved);
       if (r.ok) {
         state = r.state;
-        print('(Continuando de onde você parou.)', 'system');
+        print(world.messages.uiResumed || '(Continuando de onde você parou.)', 'system');
         if (state.ending) {
           const en = world.endings[state.ending];
           printResult({ title: en.title, text: [en.text], ending: state.ending });
@@ -285,7 +322,7 @@
         renderPad(); present();
         return;
       }
-      print(`(Não foi possível retomar o jogo salvo: ${r.error}. Começando do zero.)`, 'system');
+      print(world.messages.uiLoadFail || `(Não foi possível retomar o jogo salvo: ${r.error}. Começando do zero.)`, 'system');
     }
     state = AW.newGame(world);
     if (world.intro) print(world.intro.text);
@@ -297,9 +334,15 @@
 
   // ---------------------------------------------------------------- entrada
 
-  function submit(text) {
+  // Tela limpa a cada ação (ui.clearEachTurn): só o que acabou de acontecer.
+  function startTurn(echo) {
+    if (UI.clearEachTurn) $log.innerHTML = '';
     markTurn();
-    print('> ' + text, 'echo');
+    print(/^→/.test(echo) ? echo : '> ' + echo, 'echo');
+  }
+
+  function submit(text) {
+    startTurn(text);
     turn(text);
     sel = { verb: null, obj: null };
     renderPad();
@@ -311,8 +354,8 @@
 
     if (confirmRestart) {
       confirmRestart = false;
-      if (['sim', 's', 'yes', 'y'].includes(n)) { try { localStorage.removeItem(KEY); } catch (e) { /* ok */ } begin(true); return; }
-      print('Certo, seguimos.');
+      if ((world.messages.uiYes || ['sim', 's', 'yes', 'y']).includes(n)) { try { localStorage.removeItem(KEY); } catch (e) { /* ok */ } begin(true); return; }
+      print(world.messages.uiNo || 'Certo, seguimos.');
       return;
     }
 
@@ -320,7 +363,7 @@
     if (p.kind === 'intent' && p.verb === 'reiniciar') {
       if (state.ending) { try { localStorage.removeItem(KEY); } catch (e) { /* ok */ } begin(true); return; }
       confirmRestart = true;
-      print('Isso apaga todo o progresso. Tem certeza? (SIM / NÃO)');
+      print(world.messages.uiRestartAsk || 'Isso apaga todo o progresso. Tem certeza? (SIM / NÃO)');
       return;
     }
 

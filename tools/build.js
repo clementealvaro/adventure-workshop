@@ -90,6 +90,7 @@ function build(dir, opts) {
   const payload = JSON.stringify({ adventure: def, art }).replace(/</g, '\\u003c');
   const html = read('engine/template.html')
     .replace('/*AW_VERSION*/', () => AW.ENGINE_VERSION)
+    .replace('<html lang="pt-BR">', () => `<html lang="${(def.meta.language || 'pt-BR').replace(/[^a-zA-Z-]/g, '')}">`)
     .replace('<title>Adventure</title>', () => `<title>${def.meta.title.replace(/[<&]/g, '')}</title>`)
     .replace(/(<meta name="claude:search" content=")[^"]*/, (m, a) => def.meta.search ? a + def.meta.search.replace(/["<&]/g, '') : m)
     .replace('/*AW_CSS*/', () => read('engine/style.css'))

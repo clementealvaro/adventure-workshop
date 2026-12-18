@@ -137,3 +137,5 @@ body.theme-livro {
   .theme-livro #pad { grid-area: pad; }
   .theme-livro #cmd { grid-area: cmd; }
 }
+#things button.alone { color: var(--accent); }
+.theme-livro #things button.alone { color: var(--red); text-decoration: none; border: 1.5px dashed var(--red); }

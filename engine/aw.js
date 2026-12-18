@@ -65,11 +65,12 @@
     tocar: ['tocar', 'sentir', 'apalpar', 'mexer'],
     esperar: ['esperar', 'aguardar', 'z'],
     ajuda: ['ajuda', 'ajudar', 'socorro', 'help', 'comandos'],
+    dica: ['dica', 'pista', 'hint', 'dicas'],
     reiniciar: ['reiniciar', 'recomecar', 'restart']
   };
 
   // Verbos que não passam pelo mundo (não contam turno, não mudam estado).
-  const META_VERBS = new Set(['inventario', 'ajuda', 'reiniciar', 'olhar']);
+  const META_VERBS = new Set(['inventario', 'ajuda', 'reiniciar', 'olhar', 'dica']);
 
   const DEFAULT_DIRECTIONS = {
     norte: ['norte', 'n'],
@@ -124,6 +125,7 @@
     nothingHappens: 'Nada acontece.',
     cantUse: 'Não vejo como usar isso aqui.',
     wait: 'O tempo passa.',
+    noHint: 'Nenhuma dica agora. Explore, examine tudo, fale com quem encontrar.',
     ended: 'Esta história terminou. Digite REINICIAR para começar de novo.',
     youSee: 'Você vê aqui: {list}.',
     exits: 'Saídas: {list}.',
@@ -447,6 +449,15 @@
       if (!usedFlags.has(f) && !settableFlags.has(f)) warn('flags.' + f, 'declarada e nunca usada');
       else if (usedFlags.has(f) && !settableFlags.has(f)) warn('flags.' + f, 'lida mas nunca alterada');
     }
+
+    const hints = def.hints || [];
+    if (!Array.isArray(hints)) err('hints', 'deve ser uma lista');
+    else hints.forEach((h, i) => {
+      const p = `hints[${i}]`;
+      if (!h || !h.id) err(p, 'precisa de "id"');
+      if (!Array.isArray(h.text) || !h.text.length || h.text.some(t => typeof t !== 'string')) err(p, '"text" deve ser lista de 1 a 3 textos (vago, claro, resposta)');
+      checkCond(h.when, p + '.when');
+    });
 
     return issues;
   }
@@ -972,6 +983,24 @@
   function newSession() { return { pending: null, lastObject: null }; }
 
   /**
+   * Dicas em níveis: a primeira dica da lista cujo `when` vale é a do momento.
+   * Pedir de novo a mesma sobe um nível (vago, claro, resposta). O nível vive
+   * na sessão, não no estado: dica não muda o jogo nem o save.
+   */
+  function hint(world, state, session) {
+    const M = world.messages;
+    const h = state.ending ? null : (world.hints || []).find(x => test(world, state, x.when));
+    if (!h) return { state, session, result: { ok: false, meta: true, text: [M.noHint] } };
+    const prev = session.hint && session.hint.id === h.id ? session.hint.level : -1;
+    const level = Math.min(prev + 1, h.text.length - 1);
+    return {
+      state,
+      session: Object.assign({}, session, { hint: { id: h.id, level } }),
+      result: { ok: false, meta: true, hint: level, text: [h.text[level]] }
+    };
+  }
+
+  /**
    * Um comando de texto completo: parse + esclarecimento + execução.
    * Comandos separados por "." ou ";" são executados em sequência; o primeiro
    * que falhar interrompe os seguintes.
@@ -1026,6 +1055,7 @@
       };
     }
     const intent = parsed;
+    if (intent.verb === 'dica') return hint(world, state, session);
     const { state: next, result } = execute(world, state, intent);
     const ses = Object.assign({}, session);
     if (intent.object) ses.lastObject = intent.object;
@@ -1057,6 +1087,7 @@
     comer: { label: 'Comer', cmd: 'comer' },
     beber: { label: 'Beber', cmd: 'beber' },
     esperar: { label: 'Esperar', bare: 'esperar', only: true },
+    dica: { label: 'Dica', bare: 'dica', only: true },
     ajuda: { label: 'Ajuda', bare: 'ajuda', only: true }
   };
   const PAD_DEFAULT = ['olhar', 'pegar', 'usar', 'falar'];
@@ -1136,7 +1167,8 @@
       if (dests.has(to)) continue;
       dests.add(to);
       const known = s.visited[to] && world.locations[to];
-      out.exits.push({ dir, to, label: known ? known.name : dir, cmd: GO_WORD[dir] || 'ir ' + dir });
+      const ex = exitOf(loc, dir);
+      out.exits.push({ dir, to, label: ex.label || (known ? known.name : dir), cmd: GO_WORD[dir] || 'ir ' + dir });
     }
     return out;
   }

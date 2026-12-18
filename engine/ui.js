@@ -20,6 +20,10 @@
   const $verbs = document.getElementById('verbs');
   const $things = document.getElementById('things');
 
+  const UI = world.ui || {};
+  const PIXEL = UI.theme !== 'livro'; // arte de pixel escala inteira; ilustração escala livre
+  if (UI.theme) document.body.classList.add('theme-' + UI.theme);
+  const SIDE = window.matchMedia('(orientation: landscape) and (min-width: 900px)');
   document.title = world.meta.title;
   $title.textContent = world.meta.title;
 
@@ -43,11 +47,25 @@
     const id = $art.dataset.id;
     const meta = id && world.art[id];
     if (!meta) return;
-    const maxW = $art.parentElement.clientWidth;
-    const maxH = Math.max(meta.height, window.innerHeight * 0.55);
-    const scale = Math.max(1, Math.floor(Math.min(maxW / meta.width, maxH / meta.height)));
-    $art.style.width = meta.width * scale + 'px';
-    $art.style.height = meta.height * scale + 'px';
+    const cs = getComputedStyle($art.parentElement);
+    const maxW = $art.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let scale;
+    if (PIXEL) {
+      const maxH = Math.max(meta.height, window.innerHeight * 0.55);
+      scale = Math.max(1, Math.floor(Math.min(maxW / meta.width, maxH / meta.height)));
+    } else if (SIDE.matches) {
+      // Tela larga deitada: arte numa coluna, texto na outra.
+      $art.parentElement.style.height = '';
+      const maxH = $art.parentElement.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      scale = Math.min(maxW / meta.width, maxH / meta.height, 1.5);
+    } else {
+      // Ilustração: cabe numa faixa fixa da tela, sem pular entre retrato e paisagem.
+      const maxH = window.innerHeight * 0.38;
+      scale = Math.min(maxW / meta.width, maxH / meta.height, 1.5);
+      $art.parentElement.style.height = Math.round(maxH + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px';
+    }
+    $art.style.width = Math.round(meta.width * scale) + 'px';
+    $art.style.height = Math.round(meta.height * scale) + 'px';
   }
 
   // ---------------------------------------------------------------- texto
@@ -61,7 +79,7 @@
 
   function printResult(r) {
     if (r.title) print(r.title.toUpperCase(), r.ending ? 'ending' : 'heading');
-    for (const t of r.text || []) print(t);
+    for (const t of r.text || []) print(t, r.hint != null ? 'hint' : undefined);
   }
 
   // ---------------------------------------------------------------- tela
@@ -137,7 +155,7 @@
   function setPaging(on) {
     paging = on;
     $input.readOnly = on;
-    $prompt.textContent = on ? '[MAIS]' : '>';
+    $prompt.textContent = on ? (UI.moreLabel || '[MAIS]') : '>';
     $form.classList.toggle('more', on);
     $pad.classList.toggle('wait', on);
   }
@@ -183,7 +201,7 @@
   function sentence() {
     if (!sel.verb) return '';
     const v = VERBS[sel.verb];
-    let t = v.label;
+    let t = (UI.labels && UI.labels[sel.verb]) || v.label;
     if (sel.obj) t += ' ' + sel.obj.label + ' ' + v.two + '…';
     else t += '…';
     return t;
@@ -194,7 +212,7 @@
     $pad.hidden = false;
     $verbs.innerHTML = '';
     for (const id of padVerbs) {
-      const b = button(VERBS[id].label, sel.verb === id ? 'on' : '', () => clickVerb(id));
+      const b = button((UI.labels && UI.labels[id]) || VERBS[id].label, sel.verb === id ? 'on' : '', () => clickVerb(id));
       $verbs.appendChild(b);
     }
     $things.innerHTML = '';
@@ -270,11 +288,9 @@
       print(`(Não foi possível retomar o jogo salvo: ${r.error}. Começando do zero.)`, 'system');
     }
     state = AW.newGame(world);
-    if (world.intro) {
-      if (world.intro.art) showArt(world.intro.art);
-      print(world.intro.text);
-    }
+    if (world.intro) print(world.intro.text);
     describe();
+    if (world.intro && world.intro.art) showArt(world.intro.art);
     renderPad(); present();
     autosave();
   }

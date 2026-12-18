@@ -21,6 +21,20 @@ function pngSize(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
+// Tamanho de um JPEG: procura o primeiro marcador SOFn.
+function jpgSize(buf) {
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) { i++; continue; }
+    const m = buf[i + 1];
+    const len = buf.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+    i += 2 + len;
+  }
+  return null;
+}
+
 function build(dir, opts) {
   opts = opts || {};
   const defPath = path.join(dir, 'adventure.json');
@@ -35,15 +49,16 @@ function build(dir, opts) {
     const f = path.join(dir, a.file || '');
     if (!a.file || !fs.existsSync(f)) { problems.push(`art.${id}: arquivo não encontrado (${a.file})`); continue; }
     const buf = fs.readFileSync(f);
-    const size = pngSize(buf);
-    if (!size) { problems.push(`art.${id}: não é PNG`); continue; }
+    const isJpg = /\.jpe?g$/i.test(a.file);
+    const size = isJpg ? jpgSize(buf) : pngSize(buf);
+    if (!size) { problems.push(`art.${id}: não é ${isJpg ? 'JPEG' : 'PNG'}`); continue; }
     if (size.width !== a.width || size.height !== a.height) {
-      problems.push(`art.${id}: PNG é ${size.width}x${size.height}, manifesto diz ${a.width}x${a.height}`);
+      problems.push(`art.${id}: imagem é ${size.width}x${size.height}, manifesto diz ${a.width}x${a.height}`);
     }
     if (def.meta && def.meta.kind === 'aventura' && a.status !== 'final' && !opts.draft) {
       problems.push(`art.${id}: status "${a.status}" (aventura real exige "final"; use --draft para rascunho)`);
     }
-    art[id] = 'data:image/png;base64,' + buf.toString('base64');
+    art[id] = `data:image/${isJpg ? 'jpeg' : 'png'};base64,` + buf.toString('base64');
   }
 
   let report = null;

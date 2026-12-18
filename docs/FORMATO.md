@@ -18,7 +18,8 @@ Uma aventura é uma pasta em `adventures/<id>/` com um `adventure.json` e uma pa
 | `art` | sim | manifesto de imagens, por id |
 | `lexicon` | não | `verbs: { canonico: [formas...] }` para verbos novos ou sinônimos; `freeform: [verbos]` para verbos de texto livre (códigos, senhas); `ignore: [palavras]` que o parser descarta ("rosto" em "amarrar meia no rosto") |
 | `testing` | não | `{ explore: { drop: false } }` faz a busca exaustiva ignorar LARGAR (para aventuras com muitos itens); o build então exige que nenhum item cobrado por saída possa ser largado |
-| `ui` | não | `{ "buttons": true }` liga a camada de botões (Olhar, Pegar, Usar, Falar); ou uma lista de verbos de `PAD_VERBS` em `engine/aw.js`. Com ela, o build exige que todos os finais sejam alcançáveis só clicando, sem estado preso |
+| `ui` | não | `theme` (`"livro"`: papel creme, ilustração sem pixel, layout em duas colunas em tela deitada), `moreLabel` (texto do [MAIS]), `labels` (rótulos dos verbos) e `{ "buttons": true }` liga a camada de botões (Olhar, Pegar, Usar, Falar); ou uma lista de verbos de `PAD_VERBS` em `engine/aw.js`. Com ela, o build exige que todos os finais sejam alcançáveis só clicando, sem estado preso |
+| `hints` | não | lista de `{ id, when, text: [vaga, clara, resposta] }`. O verbo DICA mostra a primeira cuja condição vale; pedir de novo sobe um nível. O nível vive na sessão: dica não muda estado nem save |
 | `messages` | não | sobrescreve mensagens padrão; `messages.fallback.<verbo>` muda a resposta neutra de um verbo |
 
 ## Locais
@@ -35,7 +36,7 @@ Uma aventura é uma pasta em `adventures/<id>/` com um `adventure.json` e uma pa
 }
 ```
 
-`description` e `art` aceitam variantes: lista de `{ "when": condição, "text"|"art": ... }`, a primeira que valer é usada (deixe a última sem `when`). Direções: norte, sul, leste, oeste, cima, baixo, dentro, fora. `aliases` e `nouns` do destino permitem "ir para a porta", "entrar na cozinha". Saída com `hidden: true` só aparece quando `when` vale. O `else` de uma saída também aceita variantes `{ when, text }`, para explicar o bloqueio certo. Na lista de saídas, várias direções para o mesmo destino aparecem como uma só.
+`description` e `art` aceitam variantes: lista de `{ "when": condição, "text"|"art": ... }`, a primeira que valer é usada (deixe a última sem `when`). Direções: norte, sul, leste, oeste, cima, baixo, dentro, fora. `aliases` e `nouns` do destino permitem "ir para a porta", "entrar na cozinha". Saída com `hidden: true` só aparece quando `when` vale. `text` é dito ao passar; `label` muda o nome do botão da saída. O `else` de uma saída também aceita variantes `{ when, text }`, para explicar o bloqueio certo. Na lista de saídas, várias direções para o mesmo destino aparecem como uma só.
 
 ## Itens
 
@@ -99,7 +100,7 @@ olhar, examinar, pegar (inclui "pegar tudo"), largar, ir, inventário, esperar, 
 "art": { "final-liberdade": { "file": "art/final-liberdade.png", "width": 320, "height": 200, "status": "final", "scene": "final", "role": "final exclusivo" } }
 ```
 
-Todo final exige arte própria, que não pode ser usada por nenhum local nem por outro final. O build confere se o PNG existe e tem o tamanho declarado.
+Todo final exige arte própria, que não pode ser usada por nenhum local nem por outro final. O build confere se a imagem (PNG ou JPEG) existe e tem o tamanho declarado. JPEG é para ilustração (tema livro); arte de pixel continua PNG.
 
 ## Camada de botões
 

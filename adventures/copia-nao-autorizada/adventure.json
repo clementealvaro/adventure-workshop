@@ -1,0 +1,2622 @@
+{
+  "format": "aw-adventure/1",
+  "meta": {
+    "id": "copia-nao-autorizada",
+    "title": "CÓPIA NÃO AUTORIZADA",
+    "version": "1.0.0",
+    "kind": "aventura",
+    "scale": "P",
+    "language": "pt-BR",
+    "note": "CONTÉM SPOILERS. Aventura real do Álvaro: ele não deve ler este arquivo."
+  },
+  "intro": {
+    "art": "acampamento",
+    "text": "Cretáceo Superior. Uns 66 milhões de anos antes de alguém inventar o contrato temporário.\n\nMeu nome é Otávio Brás, guia de safári da Cretáceo Tours Ltda. Ontem, no fim do passeio, mandei os quatro clientes de volta pelo portal e fui buscar o pau de selfie que um deles esqueceu na beira do rio. Quando voltei, o portal estava apagado. Achei que era pane, como tudo nessa empresa, e fui dormir no módulo esperando o resgate.\n\nAcordei. Não teve resgate. O portal continua apagado, o rádio só chia e lá fora alguma coisa de vinte toneladas boceja."
+  },
+  "start": {
+    "location": "acampamento"
+  },
+  "flags": {
+    "cadeado-aberto": false,
+    "estojo-aberto": false,
+    "cica-cortada": false,
+    "gertrudes-saiu": false,
+    "troca-feita": false,
+    "portal-ligado": false,
+    "vidro-quebrado": false,
+    "porta-lemos-aberta": false,
+    "login-lemos": false,
+    "os-impressa": false,
+    "clone-foi": false,
+    "conversa-clone": 0,
+    "conversa-lucia": 0
+  },
+  "lexicon": {
+    "verbs": {
+      "digitar": [
+        "teclar",
+        "discar",
+        "codigo",
+        "senha",
+        "combinacao",
+        "logar"
+      ],
+      "cortar": [
+        "picar",
+        "podar",
+        "aparar",
+        "decepar",
+        "ceifar",
+        "talhar"
+      ],
+      "alimentar": [
+        "nutrir"
+      ],
+      "jogar": [
+        "atirar",
+        "arremessar",
+        "lancar"
+      ],
+      "acordar": [
+        "despertar",
+        "cutucar"
+      ],
+      "pular": [
+        "saltar",
+        "atravessar",
+        "mergulhar"
+      ],
+      "trocar": [
+        "permutar",
+        "negociar",
+        "barganhar"
+      ]
+    },
+    "freeform": [
+      "digitar"
+    ],
+    "ignore": []
+  },
+  "testing": {
+    "explore": {
+      "drop": false
+    }
+  },
+  "messages": {
+    "unknownVerb": "Hein? Dormi de bota no Cretáceo, meu cérebro ainda está de ressaca. Tenta de outro jeito. (AJUDA mostra exemplos.)",
+    "unknownNoun": "Não vejo nada disso por aqui. E olhar em volta é literalmente o meu emprego.",
+    "needObject": "O que eu devo {verb}?",
+    "taken": "Pego {item}.",
+    "alreadyHave": "Já está comigo.",
+    "cantTake": "Não sai do lugar. E eu não tenho plano de saúde pra hérnia.",
+    "dropped": "Largo {item}.",
+    "notCarrying": "Não estou com isso.",
+    "noExit": "Por ali não tem nada. Nem trilha, nem futuro.",
+    "exitBlocked": "Bloqueado.",
+    "where": "Ir pra onde? Norte, sul, leste, oeste, entrar, sair...",
+    "inventoryEmpty": "Não carrego nada. Nem salário fixo.",
+    "inventory": "Estou carregando: {list}.",
+    "noSpecial": "Nada de especial. A empresa não investe em detalhe.",
+    "nothingHappens": "Nada acontece. Coerente com o resto da minha semana.",
+    "cantUse": "Não sei como usar isso aqui. E eu fiz o treinamento. As duas horas dele.",
+    "wait": "Espero. Os dinossauros esperaram 66 milhões de anos, eu aguento uns minutos.",
+    "youSee": "Por aqui: {list}.",
+    "ended": "Acabou. Digite REINICIAR se quiser viver tudo de novo.",
+    "takenAllNone": "Não tem nada aqui que valha a pena levar.",
+    "help": "Escrevo o que quero fazer, em português simples: OLHAR, EXAMINAR CONSOLE, PEGAR CADERNO, USAR X EM Y, DAR X A Y, FALAR COM ALGUÉM, DIGITAR 1234, IR NORTE (ou só N), ENTRAR, INVENTÁRIO (ou I). Acento e artigo são opcionais. O jogo salva sozinho.",
+    "fallback": {
+      "digitar": "Digitar onde? Não tem teclado nenhum aqui.",
+      "falar": "Falo sozinho. No Cretáceo isso nem é sinal de loucura, é falta de opção.",
+      "comer": "Ainda não estou com tanta fome assim.",
+      "quebrar": "Quebrar isso não resolve. Aprendi no RH, onde quebram a gente.",
+      "cortar": "Cortar isso não vai ajudar em nada.",
+      "alimentar": "Alimentar quem, com o quê?",
+      "jogar": "Jogar coisa por aí não vai ajudar.",
+      "acordar": "Ninguém aqui precisa ser acordado. Muito menos por mim.",
+      "pular": "Pular onde? Já estou num buraco temporal, obrigado.",
+      "trocar": "Trocar o quê, com quem?"
+    }
+  },
+  "locations": {
+    "acampamento": {
+      "name": "Módulo do acampamento",
+      "nouns": [
+        "acampamento",
+        "modulo",
+        "barraca",
+        "base"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "text": "O módulo-base da Cretáceo Tours: três metros de alumínio, um catre, um rádio, um terminal de registro, um armário de cadeado e, na parede, o estojo de primeiros socorros e um mural para turistas. Pela janela, samambaias do tamanho de prédios e um vulcão fumando no horizonte. Lá fora, ao norte, a plataforma do portal brilha azul. A trilha segue para leste."
+        },
+        {
+          "text": "O módulo-base da Cretáceo Tours: três metros de alumínio, um catre, um rádio, um terminal de registro, um armário de cadeado e, na parede, o estojo de primeiros socorros e um mural para turistas. Pela janela, samambaias do tamanho de prédios e um vulcão fumando no horizonte. A plataforma do portal fica ao norte. A trilha segue para leste."
+        }
+      ],
+      "art": "acampamento",
+      "exits": {
+        "norte": {
+          "to": "plataforma",
+          "aliases": [
+            "plataforma",
+            "portal",
+            "anel"
+          ]
+        },
+        "leste": {
+          "to": "trilha",
+          "aliases": [
+            "trilha"
+          ]
+        },
+        "fora": {
+          "to": "plataforma"
+        }
+      }
+    },
+    "plataforma": {
+      "name": "Plataforma do portal",
+      "nouns": [
+        "plataforma",
+        "clareira"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "text": "Uma clareira de chão batido com uma plataforma de metal e, em cima dela, o anel do portal, agora girando num azul de propaganda de pasta de dente. O console ao lado mostra PARTIDA MANUAL e um destino: SEDE CAMPINAS, 2140. Em volta, cicas e pegadas. O módulo fica ao sul."
+        },
+        {
+          "text": "Uma clareira de chão batido com uma plataforma de metal e, em cima dela, o anel do portal: quatro metros de diâmetro, apagado, com cara de escultura de rotatória. Ao lado, o console de controle. Em volta, cicas parrudas, e no barro umas pegadinhas que eu conheço. O módulo fica ao sul."
+        }
+      ],
+      "art": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "art": "plataforma-ligada"
+        },
+        {
+          "art": "plataforma"
+        }
+      ],
+      "exits": {
+        "sul": {
+          "to": "acampamento",
+          "aliases": [
+            "modulo",
+            "acampamento",
+            "base"
+          ]
+        },
+        "dentro": {
+          "to": "laboratorio",
+          "when": [
+            {
+              "flag": "portal-ligado"
+            },
+            {
+              "not": {
+                "flag": "clone-foi"
+              }
+            }
+          ],
+          "else": [
+            {
+              "when": {
+                "flag": "clone-foi"
+              },
+              "text": "Voltar lá agora? Com ele lá? Não."
+            },
+            {
+              "text": "Subo na plataforma e passo pelo meio do anel. Do outro lado do anel tem... o outro lado do anel. Portal apagado é só um bambolê caro."
+            }
+          ],
+          "aliases": [
+            "portal",
+            "anel"
+          ]
+        }
+      }
+    },
+    "trilha": {
+      "name": "Trilha das samambaias",
+      "nouns": [
+        "trilha",
+        "samambaias"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "gertrudes-saiu"
+          },
+          "text": "Uma trilha aberta no meio de samambaias gigantes, agora com uma cratera em forma de titanossauro no chão. A Dona Gertrudes foi pastar em outro lugar. A trilha segue para leste, até o rio. O módulo fica a oeste."
+        },
+        {
+          "text": "Uma trilha aberta no meio de samambaias gigantes. Atravessada nela, de ponta a ponta, está a Dona Gertrudes: um titanossauro de vinte toneladas, deitado, de olho meio fechado, com a cara de quem não tem compromisso nenhum até o fim do período geológico. O rio fica do outro lado dela, a leste. O módulo fica a oeste."
+        }
+      ],
+      "art": [
+        {
+          "when": {
+            "flag": "gertrudes-saiu"
+          },
+          "art": "trilha-livre"
+        },
+        {
+          "art": "trilha"
+        }
+      ],
+      "exits": {
+        "oeste": {
+          "to": "acampamento",
+          "aliases": [
+            "modulo",
+            "acampamento",
+            "base"
+          ]
+        },
+        "leste": {
+          "to": "rio",
+          "when": {
+            "flag": "gertrudes-saiu"
+          },
+          "else": "Pular a Dona Gertrudes? Ela tem três metros de altura deitada. Dar a volta? A cauda dela some de um lado no mato e o pescoço some do outro. Ela não sai dali sem um bom motivo.",
+          "aliases": [
+            "rio"
+          ]
+        }
+      }
+    },
+    "rio": {
+      "name": "Beira do rio",
+      "nouns": [
+        "rio",
+        "margem",
+        "beira"
+      ],
+      "description": "Um rio largo, marrom e preguiçoso. Uma fileira de pedras atravessa até um tronco caído do outro lado, a leste. Mais longe, na outra margem, dorme um tiranossauro, roncando um ronco que eu sinto nos dentes. A trilha volta para oeste.",
+      "art": "rio",
+      "exits": {
+        "oeste": {
+          "to": "trilha",
+          "aliases": [
+            "trilha"
+          ]
+        },
+        "leste": {
+          "to": "ninho",
+          "aliases": [
+            "pedras",
+            "tronco",
+            "ninho"
+          ]
+        }
+      }
+    },
+    "ninho": {
+      "name": "O tronco oco",
+      "nouns": [
+        "ninho",
+        "toca"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "troca-feita"
+          },
+          "text": "Um tronco caído, oco, coberto de musgo. Lá dentro, enrolado na manta térmica como um imperador de papel de bombom, o Leleco me ignora. O tiranossauro continua dormindo do outro lado do rio, perto demais pro meu gosto. As pedras voltam para oeste."
+        },
+        {
+          "text": "Um tronco caído, oco, coberto de musgo. Lá dentro, um ninho de gravetos e tranqueira brilhante: tampinha, pedaço de espelho, um brinco de cliente. E no meio de tudo, guardada como ovo de ouro, uma coisa cilíndrica que brilha. Sentado em cima, me encarando, o Leleco. O tiranossauro dorme ali perto, do outro lado do rio. As pedras voltam para oeste."
+        }
+      ],
+      "art": "ninho",
+      "exits": {
+        "oeste": {
+          "to": "rio",
+          "aliases": [
+            "rio",
+            "pedras"
+          ]
+        }
+      }
+    },
+    "laboratorio": {
+      "name": "Laboratório de transferência",
+      "nouns": [
+        "laboratorio",
+        "lab"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "vidro-quebrado"
+          },
+          "text": "O laboratório da sede, em Campinas, 2140, de madrugada. O anel do portal ocupa metade da sala, girando azul. Na outra metade, uma máquina enorme com cara de geladeira de hospital: a impressora de restauração. Ao lado do anel, o console. A porta para o saguão, a leste, está destravada."
+        },
+        {
+          "text": "O laboratório da sede, em Campinas, 2140, de madrugada. O anel do portal ocupa metade da sala, girando azul. Na outra metade, uma máquina enorme com cara de geladeira de hospital: a impressora de restauração. Ao lado do anel, o console. A porta para o saguão, a leste, tem leitor de crachá e, do lado, uma caixinha vermelha de vidro."
+        }
+      ],
+      "art": "laboratorio",
+      "exits": {
+        "leste": {
+          "to": "saguao",
+          "when": {
+            "flag": "vidro-quebrado"
+          },
+          "else": "A porta não abre. Luzinha vermelha, trava noturna. Todo dia uma porta nova me trancando.",
+          "aliases": [
+            "porta",
+            "saguao"
+          ]
+        },
+        "fora": {
+          "to": "saguao",
+          "when": {
+            "flag": "vidro-quebrado"
+          },
+          "else": "A porta está com trava noturna."
+        },
+        "dentro": {
+          "to": "plataforma",
+          "when": {
+            "not": {
+              "flag": "clone-foi"
+            }
+          },
+          "else": "Voltar pro Cretáceo agora? Com ele lá? Nem a pau. Agora é desligar esse troço.",
+          "aliases": [
+            "portal",
+            "anel",
+            "cretaceo"
+          ]
+        }
+      }
+    },
+    "saguao": {
+      "name": "Saguão da Cretáceo Tours",
+      "nouns": [
+        "saguao",
+        "recepcao",
+        "lobby"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "porta-lemos-aberta"
+          },
+          "text": "O saguão da sede, todo em mármore falso e ambição verdadeira. Atrás do balcão, a recepcionista robô. No meio, numa vitrine, o fóssil mais famoso da casa. Na parede, um retrato enorme do Dr. Lemos e uma placa de bronze. A sala do Lemos, ao norte, está aberta. A copa fica a leste e o laboratório a oeste."
+        },
+        {
+          "text": "O saguão da sede, todo em mármore falso e ambição verdadeira. Atrás do balcão, a recepcionista robô. No meio, numa vitrine, o fóssil mais famoso da casa. Na parede, um retrato enorme do Dr. Lemos e uma placa de bronze. Ao norte, a porta da sala dele, com teclado numérico. A copa fica a leste e o laboratório a oeste."
+        }
+      ],
+      "art": "saguao",
+      "exits": {
+        "oeste": {
+          "to": "laboratorio",
+          "aliases": [
+            "laboratorio",
+            "lab"
+          ]
+        },
+        "leste": {
+          "to": "copa",
+          "aliases": [
+            "copa",
+            "cozinha"
+          ]
+        },
+        "norte": {
+          "to": "sala-lemos",
+          "when": {
+            "flag": "porta-lemos-aberta"
+          },
+          "else": "Trancada. O teclado ao lado espera uma senha de quatro dígitos. Para tentar uma, é só DIGITAR o número.",
+          "aliases": [
+            "sala",
+            "escritorio",
+            "gerencia"
+          ]
+        }
+      }
+    },
+    "sala-lemos": {
+      "name": "Sala do Dr. Lemos",
+      "nouns": [
+        "escritorio",
+        "gerencia"
+      ],
+      "description": "A sala do gerente: tapete felpudo, uma mesa do tamanho do meu módulo, um crânio de tiranossauro de resina em cima de um pedestal e um quadro de cortiça na parede. Na mesa, o terminal dele. O saguão fica ao sul.",
+      "art": "sala-lemos",
+      "exits": {
+        "sul": {
+          "to": "saguao",
+          "aliases": [
+            "saguao",
+            "recepcao"
+          ]
+        },
+        "fora": {
+          "to": "saguao"
+        }
+      }
+    },
+    "copa": {
+      "name": "Copa dos funcionários",
+      "nouns": [
+        "copa",
+        "cozinha"
+      ],
+      "description": [
+        {
+          "when": {
+            "flag": "clone-foi"
+          },
+          "text": "A copa, vazia. Uma cadeira afastada da mesa, uma caneca com JOINHA estampado e uma pilha de pesquisas de satisfação preenchidas com nota dez. O saguão fica a oeste."
+        },
+        {
+          "text": "A copa dos funcionários: micro-ondas, cafeteira e uma mesa. Na mesa, às três da manhã, cercado de formulários, sorrindo, está um homem com a minha cara, a minha barba e o meu crachá. O saguão fica a oeste."
+        }
+      ],
+      "art": [
+        {
+          "when": {
+            "flag": "clone-foi"
+          },
+          "art": "copa-vazia"
+        },
+        {
+          "art": "copa"
+        }
+      ],
+      "exits": {
+        "oeste": {
+          "to": "saguao",
+          "aliases": [
+            "saguao",
+            "recepcao"
+          ]
+        },
+        "fora": {
+          "to": "saguao"
+        }
+      }
+    }
+  },
+  "items": {
+    "cracha": {
+      "name": "meu crachá",
+      "nouns": [
+        "cracha",
+        "cartao",
+        "identificacao"
+      ],
+      "at": "@inventario",
+      "description": "OTÁVIO BRÁS. GUIA DE SAFÁRI TEMPORAL (CONTRATO TEMPORÁRIO). NASC. 2107. Na foto eu ainda acreditava em plano de carreira."
+    },
+    "pau-selfie": {
+      "name": "um pau de selfie",
+      "nouns": [
+        "pau de selfie",
+        "bastao",
+        "selfie",
+        "pau"
+      ],
+      "at": "@inventario",
+      "description": "O pau de selfie do cliente, motivo de eu estar aqui. Plástico fosco, cor de burro quando foge. Eu voltaria 66 milhões de anos só pra devolver isso com força."
+    },
+    "caderno": {
+      "name": "meu caderno",
+      "nouns": [
+        "caderno",
+        "anotacoes",
+        "bloco",
+        "caderneta"
+      ],
+      "at": "acampamento",
+      "description": "Meu caderno de campo. Metade é registro de fauna, metade é desabafo.\n\n\"RECLAMAÇÃO Nº 1: portal sem manutenção há nove meses.\nRECLAMAÇÃO Nº 2: a célula reserva do console não tem trava. Aquele bicho rouba.\nRECLAMAÇÃO Nº 3: o seguro não cobre 'eventos de extinção'. Estamos NO Cretáceo.\nResposta do Lemos: 'Vou resolver o seu problema de um jeito definitivo, Otávio.'\"\n\nNa última página, com a minha letra: \"Lembrete, já que eu esqueço tudo: cadeado do armário = o ano em que eu nasci, de trás pra frente. Gênio.\""
+    },
+    "terminal-registro": {
+      "name": "o terminal de registro",
+      "nouns": [
+        "terminal",
+        "registro",
+        "log",
+        "tela",
+        "diario"
+      ],
+      "at": "acampamento",
+      "description": "O terminal de registro do acampamento. As últimas linhas:\n\n17/03/2140 17:55 RETORNO: 4 CLIENTES. STATUS: EM CASA.\n17/03/2140 18:02 RETORNO: GUIA O. BRÁS. STATUS: EM CASA.\n17/03/2140 18:03 PORTAL EM HIBERNAÇÃO. AUTORIZADO POR: O. BRÁS (SEDE).\n\nÀs 18:02 eu estava na beira do rio pescando um pau de selfie. E eu não autorizei nada. Segundo o sistema, eu cheguei em casa ontem e desliguei o portal na minha própria cara.",
+      "portable": false
+    },
+    "radio": {
+      "name": "o rádio",
+      "nouns": [
+        "radio",
+        "chiado"
+      ],
+      "at": "acampamento",
+      "description": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "text": "Com o portal ligado o rádio pega a sede. Está tocando o jingle da empresa: \"Cretáceo Tours, o passado é logo ali!\" Eu preferia o chiado."
+        },
+        {
+          "text": "Rádio de longo alcance. Longo alcance mesmo: ele fala com a sede usando o portal como antena. Portal apagado, rádio mudo. Só chia, num tom que eu acho que é deboche."
+        }
+      ],
+      "portable": false
+    },
+    "catre": {
+      "name": "o catre",
+      "nouns": [
+        "catre",
+        "cama",
+        "beliche"
+      ],
+      "at": "acampamento",
+      "description": "Um catre de lona. Dormi de bota. Não recomendo.",
+      "portable": false
+    },
+    "janela": {
+      "name": "a janela",
+      "nouns": [
+        "janela",
+        "vulcao",
+        "vista"
+      ],
+      "at": "acampamento",
+      "description": "Samambaias, um céu de cor errada e um vulcão fumando ao longe. O cartão-postal mais caro do mundo, e eu aqui sem ninguém pra mandar.",
+      "portable": false
+    },
+    "mural": {
+      "name": "o mural para turistas",
+      "nouns": [
+        "mural",
+        "folheto",
+        "cartaz",
+        "aviso",
+        "fauna"
+      ],
+      "at": "acampamento",
+      "description": "FAUNA RESIDENTE — LEIA ANTES DO PASSEIO\n\nDONA GERTRUDES (titanossauro): dócil e preguiçosa. Adora deitar atravessada na trilha leste. Só se mexe por um bom motivo, e o único bom motivo dela é folha de cica. NÃO ALIMENTE A GERTRUDES.\n\nLELECO (terópode pequeno): fascinado por objetos brilhantes. Guarde relógios e joias. Se ele levar algo seu, só recupera oferecendo coisa mais brilhante.\n\nTIRANOSSAURO (sem nome oficial): dorme vinte horas por dia do outro lado do rio. NÃO ACORDE O TIRANOSSAURO.\n\nNo canto, a lápis, com a minha letra: \"tiranossauro = LEMOS. Dorme no expediente e come quem chega perto.\"",
+      "portable": false
+    },
+    "estojo": {
+      "name": "o estojo de primeiros socorros",
+      "nouns": [
+        "estojo",
+        "primeiros socorros",
+        "kit",
+        "caixa"
+      ],
+      "at": "acampamento",
+      "description": [
+        {
+          "when": {
+            "flag": "estojo-aberto"
+          },
+          "text": "O estojo aberto: esparadrapo, um antisséptico vencido em 2138 e um folheto: 'Mordida de dinossauro? Ligue para o seguro.' O seguro não cobre."
+        },
+        {
+          "text": "Uma caixa branca com cruz vermelha presa na parede. Fechada só com trinco."
+        }
+      ],
+      "portable": false
+    },
+    "armario": {
+      "name": "o armário",
+      "nouns": [
+        "armario",
+        "armario do guia"
+      ],
+      "at": "acampamento",
+      "description": [
+        {
+          "when": {
+            "flag": "cadeado-aberto"
+          },
+          "text": "O armário do guia, aberto. Cheira a repelente e frustração."
+        },
+        {
+          "text": "O armário do guia, de metal, com um cadeado de combinação de quatro dígitos. Pra tentar uma combinação, é só DIGITAR o número. Eu sei a combinação. Quer dizer, eu sabia."
+        }
+      ],
+      "portable": false
+    },
+    "cadeado": {
+      "name": "o cadeado",
+      "nouns": [
+        "cadeado",
+        "combinacao",
+        "segredo"
+      ],
+      "at": "acampamento",
+      "description": [
+        {
+          "when": {
+            "flag": "cadeado-aberto"
+          },
+          "text": "Aberto, pendurado na alça."
+        },
+        {
+          "text": "Cadeado de quatro dígitos. Escolhi uma combinação tão boa que nem eu lembro."
+        }
+      ],
+      "portable": false
+    },
+    "manta": {
+      "name": "uma manta térmica",
+      "nouns": [
+        "manta",
+        "manta termica",
+        "cobertor",
+        "papel aluminio"
+      ],
+      "at": "@nenhum",
+      "description": "Manta térmica aluminizada, de emergência. Dobrada, cabe no bolso. Aberta, brilha como papel de bombom do tamanho de um lençol."
+    },
+    "facao": {
+      "name": "um facão",
+      "nouns": [
+        "facao",
+        "faca",
+        "lamina"
+      ],
+      "at": "@nenhum",
+      "description": "Facão de mato, cabo de borracha, lâmina boa. Item obrigatório de guia, segundo o manual. Arma, não: 'ferramenta de manejo de vegetação'."
+    },
+    "console": {
+      "name": "o console",
+      "nouns": [
+        "console",
+        "painel",
+        "controle",
+        "encaixe",
+        "slot"
+      ],
+      "at": "plataforma",
+      "description": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "text": "O console aceso, com a célula reserva encaixada. Na tela: PARTIDA MANUAL ATIVA. DESTINO: SEDE CAMPINAS, 2140. Do jeito que tinha que ser desde ontem."
+        },
+        {
+          "text": "O console do portal, apagado. Uma etiqueta: 'Sem energia da sede? Use a CÉLULA RESERVA no encaixe abaixo para PARTIDA MANUAL.' O encaixe está vazio. Em volta dele, no barro, pegadinhas de três dedos."
+        }
+      ],
+      "portable": false
+    },
+    "anel": {
+      "name": "o anel do portal",
+      "nouns": [
+        "anel",
+        "portal",
+        "aro"
+      ],
+      "at": "plataforma",
+      "description": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "text": "O anel gira, zumbindo, com o centro cheio de uma luz azul que não para quieta. Do outro lado, se o console não mente, fica Campinas. Basta entrar."
+        },
+        {
+          "text": "Quatro metros de liga metálica, apagados. Sem energia, é um bambolê de dezenove milhões de reais."
+        }
+      ],
+      "portable": false
+    },
+    "pegadas": {
+      "name": "as pegadas",
+      "nouns": [
+        "pegadas",
+        "pegadinhas",
+        "rastro",
+        "barro"
+      ],
+      "at": "plataforma",
+      "description": "Pegadinhas de três dedos, do tamanho da minha mão, saindo do console e indo para leste, na direção da trilha e do rio. Eu conheço esse vagabundo.",
+      "portable": false
+    },
+    "cica": {
+      "name": "as cicas",
+      "nouns": [
+        "cica",
+        "cicas",
+        "palmeira",
+        "palmeiras"
+      ],
+      "at": "plataforma",
+      "description": [
+        {
+          "when": {
+            "flag": "cica-cortada"
+          },
+          "text": "Cicas parrudas, uma delas com umas folhas a menos. Ela vai sobreviver. Sobreviveu a coisa pior."
+        },
+        {
+          "text": "Cicas: parecem palmeiras anãs com folhas duras como couro. No mural chamam de 'o único bom motivo da Gertrudes'. Arrancar na mão não dá, já tentei com cliente olhando."
+        }
+      ],
+      "portable": false
+    },
+    "folhas": {
+      "name": "um feixe de folhas de cica",
+      "nouns": [
+        "folhas",
+        "folha",
+        "feixe",
+        "folhas de cica"
+      ],
+      "at": "@nenhum",
+      "description": "Um feixe de folhas de cica. Cheiro de salada pré-histórica. Pra mim, não. Pra alguém de vinte toneladas, um banquete."
+    },
+    "gertrudes": {
+      "name": "a Dona Gertrudes",
+      "nouns": [
+        "gertrudes",
+        "dona gertrudes",
+        "titanossauro",
+        "dinossauro",
+        "pescoco"
+      ],
+      "at": "trilha",
+      "description": "Vinte toneladas de pescoço, cauda e preguiça. A Dona Gertrudes me olha com um olho só, mastigando nada, atravessada na trilha como uma cancela de condomínio.",
+      "portable": false,
+      "cantTake": "Pegar a Gertrudes. Claro. Coloco ela no bolso de trás."
+    },
+    "rex": {
+      "name": "o tiranossauro",
+      "nouns": [
+        "tiranossauro",
+        "rex",
+        "lemos",
+        "dinossauro",
+        "t rex"
+      ],
+      "at": "rio",
+      "description": "Do outro lado do rio, deitado, um tiranossauro adulto. Doze metros de dente e mau humor, dormindo. Batizei de Lemos. A semelhança é de personalidade.",
+      "portable": false,
+      "cantTake": "Não."
+    },
+    "agua": {
+      "name": "o rio",
+      "nouns": [
+        "agua",
+        "rio",
+        "pedras",
+        "pedra"
+      ],
+      "at": "rio",
+      "description": "Água marrom, preguiçosa. As pedras levam até o tronco oco do outro lado, a leste. Se eu escorregar, o pior não é molhar a bota. O pior é o barulho.",
+      "portable": false
+    },
+    "tronco": {
+      "name": "o tronco oco",
+      "nouns": [
+        "tronco",
+        "ninho",
+        "gravetos",
+        "tranqueira"
+      ],
+      "at": "ninho",
+      "description": [
+        {
+          "when": {
+            "flag": "troca-feita"
+          },
+          "text": "O tronco oco com o ninho de tranqueira brilhante, agora coroado pela manta térmica. O Leleco tem gosto."
+        },
+        {
+          "text": "Um ninho de gravetos e coisa brilhante: tampinha, caco de espelho, um brinco que eu juro que era de cliente. No meio, a célula reserva do console, brilhando como troféu."
+        }
+      ],
+      "portable": false
+    },
+    "leleco": {
+      "name": "o Leleco",
+      "nouns": [
+        "leleco",
+        "bicho",
+        "teropode",
+        "compsognato",
+        "dinossauro",
+        "lagartinho"
+      ],
+      "at": "ninho",
+      "description": [
+        {
+          "when": {
+            "flag": "troca-feita"
+          },
+          "text": "O Leleco, enrolado na manta térmica, se admirando no reflexo dela. Finalmente alguém feliz nessa história."
+        },
+        {
+          "text": "Um terópode do tamanho de uma galinha metida, verde, de olho amarelo. Fica em cima do ninho de pescoço esticado, me encarando com a postura de quem sabe que é o dono da célula agora."
+        }
+      ],
+      "portable": false,
+      "cantTake": "Ele me dá uma bicada que é quase uma mordida. É o bicho mais mal-educado do Cretáceo, e olha que a concorrência é grande."
+    },
+    "brilho": {
+      "name": "a célula reserva",
+      "nouns": [
+        "celula",
+        "celula reserva",
+        "bateria",
+        "cilindro",
+        "coisa"
+      ],
+      "at": "ninho",
+      "description": "A célula reserva do console, no meio do ninho. Um cilindro do tamanho de uma garrafa térmica, com uma luzinha verde. Debaixo de um terópode muito possessivo.",
+      "portable": false,
+      "visibleWhen": {
+        "not": {
+          "flag": "troca-feita"
+        }
+      }
+    },
+    "celula": {
+      "name": "a célula reserva",
+      "nouns": [
+        "celula",
+        "celula reserva",
+        "bateria",
+        "cilindro"
+      ],
+      "at": "@nenhum",
+      "description": "A célula reserva do console. Do tamanho de uma garrafa térmica, ainda carregada, com marquinhas de dente."
+    },
+    "anel-sede": {
+      "name": "o anel do portal",
+      "nouns": [
+        "anel",
+        "portal",
+        "aro"
+      ],
+      "at": "laboratorio",
+      "description": "O anel do lado de cá, girando azul. Do outro lado, uma clareira no Cretáceo. Daqui, parece uma tela de descanso muito cara.",
+      "portable": false
+    },
+    "console-sede": {
+      "name": "o console do lado de cá",
+      "nouns": [
+        "console",
+        "painel",
+        "controle",
+        "botao"
+      ],
+      "at": "laboratorio",
+      "description": [
+        {
+          "when": {
+            "flag": "clone-foi"
+          },
+          "text": "O console do portal. Um botão grande: DESLIGAR. Nunca um botão me pareceu tão simpático."
+        },
+        {
+          "text": "O console do portal, do lado da sede. Botão grande: DESLIGAR. Um registro na tela: 'HIBERNAÇÃO SOLICITADA POR O. BRÁS. DESATIVADA POR PARTIDA MANUAL REMOTA.' Ou seja: eu."
+        }
+      ],
+      "portable": false
+    },
+    "impressora": {
+      "name": "a impressora de restauração",
+      "nouns": [
+        "impressora",
+        "maquina",
+        "geladeira",
+        "restauracao"
+      ],
+      "at": "laboratorio",
+      "description": "IMPRESSORA DE RESTAURAÇÃO BIO-3D. Uma plaquinha: 'Acidente no passeio? Fique tranquilo! Todo cliente é escaneado no embarque. Se algo acontecer, imprimimos você de novo a partir do backup. O seguro cobre.*' Asterisco: '*Exceto eventos de extinção.'\n\nNa telinha: 'ÚLTIMA IMPRESSÃO: 17/03, 18:01. FICHA: BRÁS, O. PERFIL: AJUSTADO.'\n\nAjustado. Me imprimiram. Ajustado.",
+      "portable": false
+    },
+    "porta-lab": {
+      "name": "a porta",
+      "nouns": [
+        "porta",
+        "leitor",
+        "trava"
+      ],
+      "at": "laboratorio",
+      "description": [
+        {
+          "when": {
+            "flag": "vidro-quebrado"
+          },
+          "text": "A porta, destravada. O leitor de crachá ficou num silêncio ofendido."
+        },
+        {
+          "text": "Porta com trava noturna e leitor de crachá. Do lado, uma caixinha vermelha de vidro."
+        }
+      ],
+      "portable": false
+    },
+    "caixa-vidro": {
+      "name": "a caixa de emergência",
+      "nouns": [
+        "caixa",
+        "vidro",
+        "caixinha",
+        "emergencia",
+        "alavanca",
+        "botao vermelho"
+      ],
+      "at": "laboratorio",
+      "description": [
+        {
+          "when": {
+            "flag": "vidro-quebrado"
+          },
+          "text": "O vidro quebrado e a alavanca de liberação puxada. Missão cumprida."
+        },
+        {
+          "text": "Caixinha vermelha com tampa de vidro. Dentro, uma alavanca de liberação da porta. Na tampa: QUEBRE O VIDRO EM CASO DE EXTINÇÃO. Alguém no marketing achou isso engraçado."
+        }
+      ],
+      "portable": false
+    },
+    "lucia": {
+      "name": "a recepcionista robô",
+      "nouns": [
+        "recepcionista",
+        "robo",
+        "lucia",
+        "atendente",
+        "balcao"
+      ],
+      "at": "saguao",
+      "description": "Um busto robótico de sorriso fixo atrás do balcão. Crachá: LÚCIA-9. Está ligada, piscando os olhos em intervalos regulares de exatamente quatro segundos.",
+      "portable": false
+    },
+    "placa": {
+      "name": "a placa de bronze",
+      "nouns": [
+        "placa",
+        "bronze",
+        "parede"
+      ],
+      "at": "saguao",
+      "description": "Placa de bronze, polida até brilhar:\n\nCRETÁCEO TOURS LTDA.\nLEVANDO VOCÊ AO PASSADO DESDE 2129.\n\"Quem vive de passado é a nossa clientela.\" — Dr. V. Lemos, fundador.",
+      "portable": false
+    },
+    "retrato": {
+      "name": "o retrato do Dr. Lemos",
+      "nouns": [
+        "retrato",
+        "quadro",
+        "lemos",
+        "doutor",
+        "gerente"
+      ],
+      "at": "saguao",
+      "description": "O Dr. Valdecir Lemos, pintado a óleo, sorrindo com dentes demais. Eu nunca tinha reparado como ele parece o tiranossauro. Ou o tiranossauro parece ele.",
+      "portable": false
+    },
+    "vitrine": {
+      "name": "a vitrine do fóssil",
+      "nouns": [
+        "vitrine",
+        "fossil",
+        "enigma",
+        "ovos",
+        "exposicao"
+      ],
+      "at": "saguao",
+      "description": "A estrela da casa: O ENIGMA DE CAMPINAS. Um ninho fossilizado de pequeno terópode, achado na fundação deste prédio, com três ovos e, enrolada entre eles, uma folha fina e metálica, amassada, que a ciência 'ainda não consegue explicar'.\n\nEu consigo. É a manta térmica do estojo de primeiros socorros. Eu dei pro Leleco hoje de manhã. Há 66 milhões de anos.\n\nVou precisar de um café.",
+      "portable": false
+    },
+    "teclado-lemos": {
+      "name": "o teclado da porta",
+      "nouns": [
+        "teclado",
+        "teclas",
+        "porta",
+        "senha"
+      ],
+      "at": "saguao",
+      "description": [
+        {
+          "when": {
+            "flag": "porta-lemos-aberta"
+          },
+          "text": "Luz verde. A porta do Lemos está aberta."
+        },
+        {
+          "text": "Teclado numérico na porta do Dr. Lemos. Quatro dígitos. Pra tentar, é só DIGITAR o número."
+        }
+      ],
+      "portable": false
+    },
+    "mesa-lemos": {
+      "name": "a mesa do Lemos",
+      "nouns": [
+        "mesa",
+        "gaveta",
+        "gavetas"
+      ],
+      "at": "sala-lemos",
+      "description": "Mesa de madeira de verdade, coisa que no século XXII custa mais que a minha vida. As gavetas estão trancadas e eu respeito isso tanto quanto ele respeita contrato.",
+      "portable": false
+    },
+    "cranio": {
+      "name": "o crânio de tiranossauro",
+      "nouns": [
+        "cranio",
+        "caveira",
+        "pedestal",
+        "trofeu"
+      ],
+      "at": "sala-lemos",
+      "description": "Crânio de tiranossauro de resina, com uma plaquinha: 'PARA LEMBRAR QUEM ESTÁ NO TOPO DA CADEIA ALIMENTAR'. Ele nunca viu um de verdade. Eu vi um hoje, dormindo. Era mais simpático.",
+      "portable": false
+    },
+    "quadro": {
+      "name": "o quadro de cortiça",
+      "nouns": [
+        "quadro",
+        "cortica",
+        "funcionario do mes",
+        "foto"
+      ],
+      "at": "sala-lemos",
+      "description": "Um quadro de cortiça com o FUNCIONÁRIO DO MÊS: eu. Uma foto minha, sorrindo um sorriso que eu nunca dei na vida. Embaixo, à mão: 'OTÁVIO 2. Primeiro dia e já é o melhor da casa!' Tem um adesivo de estrelinha.",
+      "portable": false
+    },
+    "terminal-lemos": {
+      "name": "o terminal do Lemos",
+      "nouns": [
+        "terminal",
+        "computador",
+        "tela",
+        "monitor",
+        "arquivo",
+        "projeto"
+      ],
+      "at": "sala-lemos",
+      "description": [
+        {
+          "when": {
+            "flag": "login-lemos"
+          },
+          "text": "Sessão aberta como V. LEMOS. Uma pasta na área de trabalho: PROJETO FUNCIONÁRIO IDEAL.\n\n\"Funcionário: BRÁS, Otávio. Problema: três reclamações formais, ironia em reunião, ameaça de procurar o sindicato. Solução: reimprimir a partir do backup de embarque com perfil ajustado (sarcasmo -90%, reivindicações -100%, entusiasmo +300%). O original fica no acampamento e o portal entra em hibernação até o fim da temporada. Evento de extinção: não coberto pelo seguro.\"\n\nEmbaixo, o sistema oferece: NOVA ORDEM DE SERVIÇO — DIGITE O LOCAL DO SERVIÇO."
+        },
+        {
+          "text": "O terminal do Lemos, bloqueado. SENHA: ____. Quatro dígitos. O Lemos é do tipo que usa a mesma senha pra tudo."
+        }
+      ],
+      "portable": false
+    },
+    "ordem": {
+      "name": "uma ordem de serviço",
+      "nouns": [
+        "ordem",
+        "ordem de servico",
+        "formulario",
+        "papel"
+      ],
+      "at": "@nenhum",
+      "description": "ORDEM DE SERVIÇO Nº 0001\nLOCAL: ACAMPAMENTO CRETÁCEO.\nSERVIÇO: GUIA RESIDENTE.\nPRAZO: INDETERMINADO.\nAPROVADO POR: DR. V. LEMOS.\n\nNunca gostei tanto de papelada."
+    },
+    "clone": {
+      "name": "o outro Otávio",
+      "nouns": [
+        "clone",
+        "otavio",
+        "copia",
+        "sosia",
+        "outro",
+        "outro otavio",
+        "homem",
+        "eu",
+        "otavio 2"
+      ],
+      "at": "copa",
+      "description": "Sou eu. Mesma cara, mesma barba, mesmo crachá. Só que penteado, de camisa polo da empresa por dentro da calça e com um sorriso de propaganda de creme dental. Está preenchendo pesquisas de satisfação. Às três da manhã. Por vontade própria.",
+      "portable": false,
+      "cantTake": "Eu não vou encostar em mim mesmo. Tem limite até pra viagem no tempo."
+    },
+    "cafeteira": {
+      "name": "a cafeteira",
+      "nouns": [
+        "cafeteira",
+        "cafe",
+        "microondas",
+        "micro ondas",
+        "caneca"
+      ],
+      "at": "copa",
+      "description": "A cafeteira da copa. Café ralo de empresa, o mesmo gosto em qualquer século.",
+      "portable": false
+    },
+    "pesquisas": {
+      "name": "as pesquisas de satisfação",
+      "nouns": [
+        "pesquisas",
+        "pesquisa",
+        "formularios",
+        "pilha"
+      ],
+      "at": "copa",
+      "description": "Pesquisas de satisfação do funcionário. Todas preenchidas. Todas nota dez. Campo 'sugestões': 'Mais trabalho!'",
+      "portable": false
+    }
+  },
+  "rules": [
+    {
+      "id": "nao-largar-cracha",
+      "verb": [
+        "largar"
+      ],
+      "object": "cracha",
+      "text": "Sem crachá nesta empresa eu viro ninguém. Bom, mais ninguém do que já sou."
+    },
+    {
+      "id": "cadeado-certo",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "7012",
+      "at": "acampamento",
+      "when": {
+        "not": {
+          "flag": "cadeado-aberto"
+        }
+      },
+      "text": "Giro 7, 0, 1, 2. Clique. Meu próprio aniversário de trás pra frente: a segurança da informação mais sofisticada do Cretáceo. Lá dentro: um facão e o cheiro de repelente.",
+      "do": [
+        {
+          "set": {
+            "cadeado-aberto": true
+          }
+        },
+        {
+          "move": {
+            "facao": "@aqui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cadeado-errado",
+      "verb": [
+        "digitar"
+      ],
+      "at": "acampamento",
+      "when": {
+        "not": {
+          "flag": "cadeado-aberto"
+        }
+      },
+      "text": "Giro os números e puxo. Nada. Eu sei que anotei essa combinação em algum lugar, porque eu anoto tudo. O problema é que eu também esqueço onde anoto.",
+      "else": "O cadeado já está aberto."
+    },
+    {
+      "id": "abrir-cadeado",
+      "verb": [
+        "abrir",
+        "puxar",
+        "quebrar",
+        "usar",
+        "mover"
+      ],
+      "object": [
+        "cadeado",
+        "armario"
+      ],
+      "when": {
+        "not": {
+          "flag": "cadeado-aberto"
+        }
+      },
+      "text": "Puxo, sacudo, xingo. O cadeado é de quatro dígitos e não aceita argumento. Pra tentar uma combinação é só DIGITAR o número.",
+      "else": "Já está aberto."
+    },
+    {
+      "id": "facao-cadeado",
+      "verb": [
+        "usar",
+        "quebrar",
+        "abrir",
+        "cortar"
+      ],
+      "object": "facao",
+      "text": "O cadeado é melhor que o facão. É a única coisa nesta empresa que tem qualidade.",
+      "with": "cadeado"
+    },
+    {
+      "id": "abrir-estojo",
+      "verb": [
+        "abrir",
+        "usar",
+        "puxar"
+      ],
+      "object": "estojo",
+      "when": {
+        "not": {
+          "flag": "estojo-aberto"
+        }
+      },
+      "text": "Abro o trinco. Lá dentro: esparadrapo, um antisséptico vencido e uma manta térmica aluminizada, dobradinha, brilhando como presente de Natal.",
+      "do": [
+        {
+          "set": {
+            "estojo-aberto": true
+          }
+        },
+        {
+          "move": {
+            "manta": "@aqui"
+          }
+        }
+      ],
+      "else": "Já está aberto."
+    },
+    {
+      "id": "usar-radio",
+      "verb": [
+        "usar",
+        "ligar",
+        "falar"
+      ],
+      "object": "radio",
+      "text": [
+        {
+          "when": {
+            "flag": "portal-ligado"
+          },
+          "text": "Chamo a sede. Ninguém atende: são três da manhã lá. Só o jingle. 'Cretáceo Tours, o passado é logo ali!' Desligo antes que grude."
+        },
+        {
+          "text": "Aperto o botão e chamo: 'Sede, aqui é o Otávio, no acampamento. Alô?' Chiado. O rádio usa o portal como antena. Sem portal, estou falando com o Cretáceo inteiro, e o Cretáceo não liga."
+        }
+      ]
+    },
+    {
+      "id": "ler-caderno",
+      "verb": [
+        "usar",
+        "abrir"
+      ],
+      "object": "caderno",
+      "text": "Meu caderno de campo. Metade é registro de fauna, metade é desabafo.\n\n\"RECLAMAÇÃO Nº 1: portal sem manutenção há nove meses.\nRECLAMAÇÃO Nº 2: a célula reserva do console não tem trava. Aquele bicho rouba.\nRECLAMAÇÃO Nº 3: o seguro não cobre 'eventos de extinção'. Estamos NO Cretáceo.\nResposta do Lemos: 'Vou resolver o seu problema de um jeito definitivo, Otávio.'\"\n\nNa última página, com a minha letra: \"Lembrete, já que eu esqueço tudo: cadeado do armário = o ano em que eu nasci, de trás pra frente. Gênio.\""
+    },
+    {
+      "id": "cortar-cica",
+      "verb": [
+        "cortar",
+        "usar",
+        "pegar",
+        "puxar"
+      ],
+      "object": "facao",
+      "when": [
+        {
+          "has": "facao"
+        },
+        {
+          "not": {
+            "flag": "cica-cortada"
+          }
+        }
+      ],
+      "text": "Três golpes de facão e eu tenho um feixe de folhas de cica. A planta pareceu ofendida. Eu também ficaria.",
+      "do": [
+        {
+          "set": {
+            "cica-cortada": true
+          }
+        },
+        {
+          "take": "folhas"
+        }
+      ],
+      "with": "cica",
+      "else": [
+        {
+          "when": {
+            "flag": "cica-cortada"
+          },
+          "text": "Já cortei o suficiente. A Gertrudes não precisa de rodízio."
+        },
+        {
+          "text": "Preciso estar segurando o facão."
+        }
+      ]
+    },
+    {
+      "id": "pegar-cica",
+      "verb": [
+        "pegar",
+        "puxar",
+        "cortar",
+        "quebrar",
+        "comer"
+      ],
+      "object": "cica",
+      "when": {
+        "not": {
+          "flag": "cica-cortada"
+        }
+      },
+      "text": "Puxo uma folha. A folha não vem. A cica tem fibras de cabo de aço e espinho na ponta. Na mão, não. Com alguma coisa que corte, talvez.",
+      "else": "Já tenho folhas de cica suficientes pra alimentar um titanossauro."
+    },
+    {
+      "id": "alimentar-gertrudes",
+      "verb": [
+        "dar",
+        "alimentar",
+        "jogar",
+        "usar",
+        "colocar",
+        "trocar"
+      ],
+      "object": "folhas",
+      "when": {
+        "has": "folhas"
+      },
+      "text": "Estendo o feixe de folhas de cica. Primeiro um olho abre. Depois o outro. Depois vinte toneladas resolvem que vale a pena levantar. A Dona Gertrudes come tudo, inclusive um pouco da minha manga, solta um arroto que derruba duas samambaias e sai andando pela mata atrás de mais cica, como quem vai ao bufê. A trilha está livre.\n\nNÃO ALIMENTE A GERTRUDES, diz o mural. O mural não estava preso no Cretáceo.",
+      "do": [
+        {
+          "consume": "folhas"
+        },
+        {
+          "set": {
+            "gertrudes-saiu": true
+          }
+        },
+        {
+          "move": {
+            "gertrudes": "@nenhum"
+          }
+        }
+      ],
+      "with": "gertrudes",
+      "else": "Preciso estar com as folhas na mão."
+    },
+    {
+      "id": "gertrudes-outros",
+      "verb": [
+        "dar",
+        "alimentar",
+        "jogar",
+        "usar",
+        "colocar",
+        "trocar"
+      ],
+      "object": [
+        "cracha",
+        "pau-selfie",
+        "caderno",
+        "manta",
+        "facao",
+        "celula"
+      ],
+      "text": "A Dona Gertrudes olha, cheira e fecha o olho de novo. Não é cica, não é motivo.",
+      "with": "gertrudes"
+    },
+    {
+      "id": "acordar-gertrudes",
+      "verb": [
+        "acordar",
+        "empurrar",
+        "mover",
+        "falar",
+        "tocar",
+        "puxar",
+        "quebrar"
+      ],
+      "object": "gertrudes",
+      "text": "'Dona Gertrudes, licença?' Empurro. É como empurrar um prédio que está de má vontade. Ela abre um olho, me avalia e fecha de novo. Ela só se mexe por um bom motivo, e eu não sou um."
+    },
+    {
+      "id": "pular-gertrudes",
+      "verb": [
+        "pular"
+      ],
+      "object": "gertrudes",
+      "text": "Três metros de altura, deitada. Eu não pulo nem catraca."
+    },
+    {
+      "id": "rex-nao",
+      "verb": [
+        "acordar",
+        "falar",
+        "tocar",
+        "empurrar",
+        "quebrar",
+        "jogar",
+        "dar",
+        "alimentar",
+        "pular"
+      ],
+      "object": "rex",
+      "text": "NÃO ACORDE O TIRANOSSAURO. Está no mural, está no treinamento e está no meu instinto de sobrevivência."
+    },
+    {
+      "id": "cruzar-rio",
+      "verb": [
+        "pular",
+        "usar"
+      ],
+      "object": "agua",
+      "at": "rio",
+      "text": "Vou pelas pedras, devagar, de pedra em pedra.",
+      "do": [
+        {
+          "goto": "ninho"
+        }
+      ]
+    },
+    {
+      "id": "pegar-celula-ninho",
+      "verb": [
+        "pegar",
+        "puxar",
+        "mover",
+        "usar",
+        "tocar"
+      ],
+      "object": "brilho",
+      "text": "Estico a mão pro ninho. O Leleco solta um grito que parece alarme de carro, agudo e interminável. Do outro lado do rio, o tiranossauro para de roncar. Um olho do tamanho de uma bola de futebol se abre.\n\nNão penso. Atravesso as pedras e a trilha correndo e só paro com o coração na garganta. Atrás de mim, o ronco recomeça.\n\nO Leleco não vai me dar essa célula de graça.",
+      "do": [
+        {
+          "goto": "trilha"
+        }
+      ]
+    },
+    {
+      "id": "trocar-manta",
+      "verb": [
+        "dar",
+        "trocar",
+        "jogar",
+        "colocar",
+        "usar",
+        "dar"
+      ],
+      "object": "manta",
+      "when": {
+        "has": "manta"
+      },
+      "text": "Desdobro a manta térmica. Ela pega a luz e o Leleco congela, de olho arregalado. Faço um ruído de 'olha só que coisa linda' e jogo a manta no ninho.\n\nO Leleco pula em cima dela, se enrola, se admira, e empurra a célula pra fora do ninho com o pé, como quem joga fora a decoração do ano passado. A célula rola até a minha bota.",
+      "do": [
+        {
+          "consume": "manta"
+        },
+        {
+          "set": {
+            "troca-feita": true
+          }
+        },
+        {
+          "move": {
+            "celula": "ninho"
+          }
+        }
+      ],
+      "with": "leleco",
+      "else": "Preciso estar segurando a manta."
+    },
+    {
+      "id": "trocar-manta-tronco",
+      "verb": [
+        "dar",
+        "colocar",
+        "jogar",
+        "usar",
+        "trocar"
+      ],
+      "object": "manta",
+      "when": {
+        "has": "manta"
+      },
+      "text": "Desdobro a manta térmica. Ela pega a luz e o Leleco congela, de olho arregalado. Jogo a manta no ninho.\n\nO Leleco pula em cima dela, se enrola, se admira, e empurra a célula pra fora do ninho com o pé, como quem joga fora a decoração do ano passado. A célula rola até a minha bota.",
+      "do": [
+        {
+          "consume": "manta"
+        },
+        {
+          "set": {
+            "troca-feita": true
+          }
+        },
+        {
+          "move": {
+            "celula": "ninho"
+          }
+        }
+      ],
+      "with": "tronco",
+      "else": "Preciso estar segurando a manta."
+    },
+    {
+      "id": "leleco-selfie",
+      "verb": [
+        "dar",
+        "trocar",
+        "jogar",
+        "colocar",
+        "usar"
+      ],
+      "object": "pau-selfie",
+      "text": "Ofereço o pau de selfie. O Leleco olha pra ele com o desprezo de um crítico de arte. Plástico fosco. Ele tem padrão.",
+      "with": "leleco"
+    },
+    {
+      "id": "leleco-outros",
+      "verb": [
+        "dar",
+        "trocar",
+        "jogar",
+        "colocar",
+        "usar"
+      ],
+      "object": [
+        "cracha",
+        "caderno",
+        "facao",
+        "folhas"
+      ],
+      "text": "O Leleco estica o pescoço, avalia e vira a cara. Não brilha o suficiente. Nada na minha vida brilha o suficiente.",
+      "with": "leleco"
+    },
+    {
+      "id": "falar-leleco",
+      "verb": [
+        "falar",
+        "acordar",
+        "tocar",
+        "empurrar",
+        "alimentar"
+      ],
+      "object": "leleco",
+      "text": [
+        {
+          "when": {
+            "flag": "troca-feita"
+          },
+          "text": "O Leleco me ignora. Está ocupado se admirando na manta."
+        },
+        {
+          "text": "'Leleco, meu querido, devolve a célula?' Ele infla o papo e chia. Não é não. No mural tinha alguma coisa sobre isso."
+        }
+      ]
+    },
+    {
+      "id": "celula-console",
+      "verb": [
+        "colocar",
+        "usar",
+        "ligar"
+      ],
+      "object": "celula",
+      "when": {
+        "has": "celula"
+      },
+      "text": "Encaixo a célula reserva. Um estalo, um zumbido que sobe, e o console acende: PARTIDA MANUAL. DESTINO: SEDE CAMPINAS, 2140. O anel começa a girar, devagar, depois rápido, e o centro se enche de uma luz azul que não para quieta.\n\nEm algum lugar do outro lado, alguém com a minha cara acha que eu nunca mais volto. Vamos ver.",
+      "do": [
+        {
+          "consume": "celula"
+        },
+        {
+          "set": {
+            "portal-ligado": true
+          }
+        }
+      ],
+      "with": "console",
+      "else": "Preciso estar com a célula na mão."
+    },
+    {
+      "id": "ligar-console",
+      "verb": [
+        "ligar",
+        "usar",
+        "empurrar"
+      ],
+      "object": "console",
+      "at": "plataforma",
+      "when": {
+        "not": {
+          "flag": "portal-ligado"
+        }
+      },
+      "text": "Aperto tudo que é botão. Nada. Sem energia da sede, o console só liga com a célula reserva no encaixe. E a célula reserva foi passear.",
+      "else": "Já está ligado. Agora é só entrar no anel."
+    },
+    {
+      "id": "pular-portal",
+      "verb": [
+        "pular",
+        "usar",
+        "tocar"
+      ],
+      "object": "anel",
+      "at": "plataforma",
+      "when": [
+        {
+          "flag": "portal-ligado"
+        },
+        {
+          "not": {
+            "flag": "clone-foi"
+          }
+        }
+      ],
+      "text": "Respiro fundo e entro no anel.",
+      "do": [
+        {
+          "goto": "laboratorio"
+        }
+      ],
+      "else": "Portal apagado é só um bambolê caro."
+    },
+    {
+      "id": "chegada-sede",
+      "on": "enter",
+      "at": "laboratorio",
+      "once": true,
+      "text": "Um frio que vai do dente ao dedão, um gosto de moeda na boca e um barulho de aspirador ao contrário. Pronto: Campinas, 2140. Três da manhã. O laboratório está vazio e cheira a desinfetante e a lucro."
+    },
+    {
+      "id": "pular-portal-sede",
+      "verb": [
+        "pular",
+        "usar",
+        "tocar"
+      ],
+      "object": "anel-sede",
+      "when": {
+        "not": {
+          "flag": "clone-foi"
+        }
+      },
+      "text": "Entro no anel de volta.",
+      "do": [
+        {
+          "goto": "plataforma"
+        }
+      ],
+      "else": "Voltar pro Cretáceo agora? Com ele lá? Não. Agora é desligar esse troço."
+    },
+    {
+      "id": "quebrar-vidro-facao",
+      "verb": [
+        "quebrar",
+        "usar",
+        "abrir",
+        "empurrar"
+      ],
+      "object": "facao",
+      "when": [
+        {
+          "has": "facao"
+        },
+        {
+          "not": {
+            "flag": "vidro-quebrado"
+          }
+        }
+      ],
+      "text": "Bato com o cabo do facão. O vidro estoura, eu puxo a alavanca e a trava da porta solta com um suspiro hidráulico. Se isso não foi um evento de extinção, foi quase. A porta para o saguão está livre.",
+      "do": [
+        {
+          "set": {
+            "vidro-quebrado": true
+          }
+        }
+      ],
+      "with": "caixa-vidro",
+      "else": [
+        {
+          "when": {
+            "flag": "vidro-quebrado"
+          },
+          "text": "O vidro já era."
+        },
+        {
+          "text": "Preciso estar segurando o facão."
+        }
+      ]
+    },
+    {
+      "id": "quebrar-vidro-outros",
+      "verb": [
+        "quebrar",
+        "usar",
+        "abrir",
+        "empurrar"
+      ],
+      "object": [
+        "cracha",
+        "pau-selfie",
+        "caderno"
+      ],
+      "when": {
+        "not": {
+          "flag": "vidro-quebrado"
+        }
+      },
+      "text": "Bato. O vidro nem percebe. Precisa de alguma coisa mais dura e mais pesada.",
+      "with": "caixa-vidro",
+      "else": "O vidro já era."
+    },
+    {
+      "id": "quebrar-vidro-mao",
+      "verb": [
+        "quebrar",
+        "abrir",
+        "empurrar",
+        "puxar",
+        "usar"
+      ],
+      "object": "caixa-vidro",
+      "when": {
+        "not": {
+          "flag": "vidro-quebrado"
+        }
+      },
+      "text": "Com o punho? Já fui abandonado no Cretáceo esta semana, não quero sair daqui com a mão costurada. Preciso de alguma coisa dura pra bater.",
+      "else": "O vidro já era e a alavanca já foi puxada."
+    },
+    {
+      "id": "cracha-leitor",
+      "verb": [
+        "usar",
+        "colocar",
+        "dar",
+        "tocar"
+      ],
+      "object": "cracha",
+      "text": "Encosto o crachá no leitor. Bipe grave. Na telinha: CRACHÁ CANCELADO. MOTIVO: TITULAR JÁ PRESENTE NO PRÉDIO.\n\nJá presente no prédio. Que bom pra ele.",
+      "with": "porta-lab"
+    },
+    {
+      "id": "abrir-porta-lab",
+      "verb": [
+        "abrir",
+        "empurrar",
+        "puxar",
+        "quebrar"
+      ],
+      "object": "porta-lab",
+      "when": {
+        "not": {
+          "flag": "vidro-quebrado"
+        }
+      },
+      "text": "Trava noturna. A porta nem se mexe. Mas porta de laboratório sempre tem liberação de emergência, nem que seja por lei.",
+      "else": "Já está destravada. É só ir para leste."
+    },
+    {
+      "id": "desligar-final",
+      "verb": [
+        "desligar",
+        "usar",
+        "empurrar",
+        "quebrar",
+        "puxar"
+      ],
+      "object": [
+        "console-sede",
+        "anel-sede"
+      ],
+      "when": {
+        "flag": "clone-foi"
+      },
+      "text": "Aperto DESLIGAR.",
+      "do": [
+        {
+          "end": "so-um"
+        }
+      ]
+    },
+    {
+      "id": "desligar-cedo",
+      "verb": [
+        "desligar",
+        "usar",
+        "empurrar",
+        "quebrar",
+        "puxar"
+      ],
+      "object": [
+        "console-sede",
+        "anel-sede"
+      ],
+      "text": "Desligar agora? Isso trancaria a porta com o problema do lado de dentro. O problema, no caso, sou eu. O outro eu."
+    },
+    {
+      "id": "usar-impressora",
+      "verb": [
+        "usar",
+        "ligar",
+        "abrir",
+        "empurrar",
+        "desligar",
+        "quebrar"
+      ],
+      "object": "impressora",
+      "text": "A tela pede LOGIN DE GERÊNCIA. Que bom: imprimir um terceiro Otávio não ia simplificar nada."
+    },
+    {
+      "id": "falar-lucia-1",
+      "verb": [
+        "falar"
+      ],
+      "object": "lucia",
+      "when": {
+        "flag": "conversa-lucia",
+        "is": 0
+      },
+      "text": "'Boa noite, senhor Otávio! De novo? O senhor passou por aqui faz uma hora, a caminho da copa. Fazendo hora extra não remunerada outra vez! O senhor é inspirador!'\n\nEu passei. Claro que passei.",
+      "do": [
+        {
+          "set": {
+            "conversa-lucia": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "falar-lucia-2",
+      "verb": [
+        "falar"
+      ],
+      "object": "lucia",
+      "when": {
+        "flag": "conversa-lucia",
+        "is": 1
+      },
+      "text": "'A sala do Dr. Lemos? Está trancada, senhor. Eu não posso informar a senha. O Dr. Lemos usa a mesma senha para tudo, e diz que é fácil de lembrar porque está escrita na parede para todo mundo ver, mas que ninguém repara. Ele acha isso muito engraçado. Eu fui programada para achar também.' Ela ri, em intervalos de quatro segundos.",
+      "do": [
+        {
+          "set": {
+            "conversa-lucia": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "falar-lucia-3",
+      "verb": [
+        "falar"
+      ],
+      "object": "lucia",
+      "text": "'Posso ajudar em mais alguma coisa, senhor Otávio? Uma pesquisa de satisfação, talvez? O outro senhor Otávio adora!'"
+    },
+    {
+      "id": "dar-lucia",
+      "verb": [
+        "dar",
+        "trocar"
+      ],
+      "object": [
+        "cracha",
+        "ordem",
+        "caderno",
+        "pau-selfie",
+        "facao"
+      ],
+      "text": "'Que gentil! Infelizmente não posso aceitar presentes. Política de compliance!' Ela sorri. Sempre sorri.",
+      "with": "lucia"
+    },
+    {
+      "id": "senha-lemos-certa",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "2129",
+      "at": "saguao",
+      "when": {
+        "not": {
+          "flag": "porta-lemos-aberta"
+        }
+      },
+      "text": "Digito 2, 1, 2, 9. Luz verde. A porta do Lemos abre com um clique discreto, de gente rica. 'Levando você ao passado desde 2129.' Gênio da segurança.",
+      "do": [
+        {
+          "set": {
+            "porta-lemos-aberta": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "senha-lemos-errada",
+      "verb": [
+        "digitar"
+      ],
+      "at": "saguao",
+      "when": {
+        "not": {
+          "flag": "porta-lemos-aberta"
+        }
+      },
+      "text": "Bipe triste. SENHA INCORRETA. Do balcão, a Lúcia comenta: 'Que pena, senhor Otávio! Tente de novo!'",
+      "else": "A porta já está aberta."
+    },
+    {
+      "id": "abrir-porta-lemos",
+      "verb": [
+        "abrir",
+        "empurrar",
+        "puxar",
+        "quebrar"
+      ],
+      "object": "teclado-lemos",
+      "when": {
+        "not": {
+          "flag": "porta-lemos-aberta"
+        }
+      },
+      "text": "Trancada. Teclado de quatro dígitos. Pra tentar, é só DIGITAR o número.",
+      "else": "Já está aberta."
+    },
+    {
+      "id": "login-certo",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "2129",
+      "at": "sala-lemos",
+      "when": {
+        "not": {
+          "flag": "login-lemos"
+        }
+      },
+      "text": "Digito 2129 de novo. Claro que é a mesma. SESSÃO INICIADA: V. LEMOS. Na área de trabalho, uma pasta: PROJETO FUNCIONÁRIO IDEAL.",
+      "do": [
+        {
+          "set": {
+            "login-lemos": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "os-acampamento",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "acampamento",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-cretaceo",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "cretaceo",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-acampamentocretaceo",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "acampamentocretaceo",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-cretacio",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "cretacio",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-acampamentodocretaceo",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "acampamentodocretaceo",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-plataforma",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "plataforma",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-passado",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "passado",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-portal",
+      "verb": [
+        "digitar"
+      ],
+      "literal": "portal",
+      "at": "sala-lemos",
+      "when": [
+        {
+          "flag": "login-lemos"
+        },
+        {
+          "not": {
+            "flag": "os-impressa"
+          }
+        }
+      ],
+      "text": "LOCAL: ACAMPAMENTO CRETÁCEO. SERVIÇO: preencho 'GUIA RESIDENTE'. PRAZO: 'INDETERMINADO'. APROVADOR: o sistema preenche sozinho, DR. V. LEMOS, porque a sessão é dele. A impressora da mesa cospe a folha, ainda quente.\n\nUma ordem de serviço aprovada pelo próprio Lemos. Se tem uma coisa que eu conheço é gente que obedece ordem de serviço. Eu conheço. Eu sou uma.",
+      "do": [
+        {
+          "set": {
+            "os-impressa": true
+          }
+        },
+        {
+          "take": "ordem"
+        }
+      ],
+      "else": [
+        {
+          "when": {
+            "not": {
+              "flag": "login-lemos"
+            }
+          },
+          "text": "O terminal está bloqueado. Primeiro a senha."
+        },
+        {
+          "text": "Já tenho uma ordem de serviço. Mais uma e vira burocracia."
+        }
+      ]
+    },
+    {
+      "id": "os-sede",
+      "verb": [
+        "digitar"
+      ],
+      "at": "sala-lemos",
+      "when": {
+        "flag": "login-lemos"
+      },
+      "text": [
+        {
+          "when": {
+            "flag": "os-impressa"
+          },
+          "text": "O sistema pergunta se quero outra ordem de serviço. Não quero. Uma já resolve."
+        },
+        {
+          "text": "LOCAL NÃO CADASTRADO. LOCAIS: SEDE CAMPINAS; ACAMPAMENTO CRETÁCEO.\n\nSe eu fosse mandar alguém pra algum lugar, mandaria pra longe."
+        }
+      ]
+    },
+    {
+      "id": "login-errado",
+      "verb": [
+        "digitar"
+      ],
+      "at": "sala-lemos",
+      "text": "SENHA INCORRETA. O Lemos usa a mesma senha pra tudo. Eu só preciso lembrar qual é."
+    },
+    {
+      "id": "usar-terminal-lemos",
+      "verb": [
+        "usar",
+        "ligar",
+        "abrir"
+      ],
+      "object": "terminal-lemos",
+      "text": [
+        {
+          "when": {
+            "flag": "login-lemos"
+          },
+          "text": "O sistema está aberto, esperando o LOCAL DO SERVIÇO de uma nova ordem. É só DIGITAR o local."
+        },
+        {
+          "text": "SENHA: ____. Quatro dígitos. É só DIGITAR."
+        }
+      ]
+    },
+    {
+      "id": "falar-clone-1",
+      "verb": [
+        "falar"
+      ],
+      "object": "clone",
+      "when": {
+        "flag": "conversa-clone",
+        "is": 0
+      },
+      "text": "Ele levanta os olhos e abre um sorriso enorme.\n\n'Ah! Você deve ser a cópia defeituosa! O Dr. Lemos me falou de você. Que legal te conhecer! Eu mesmo coloquei o portal em hibernação ontem, foi minha primeira tarefa. Fui muito elogiado.'\n\n'Você me deixou preso no Cretáceo.'\n\n'Na verdade, foi um processo de otimização de pessoal!' Ele faz um joinha. Eu nunca na vida fiz um joinha.",
+      "do": [
+        {
+          "set": {
+            "conversa-clone": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "falar-clone-2",
+      "verb": [
+        "falar"
+      ],
+      "object": "clone",
+      "when": {
+        "flag": "conversa-clone",
+        "is": 1
+      },
+      "text": "'E agora, vai fazer o quê? Chamar a segurança?' pergunto.\n\n'Já abri um chamado! Prioridade baixa, pra não incomodar ninguém de madrugada.' Ele carimba mais uma pesquisa. 'Olha, eu adoraria conversar, mas eu só saio desta cadeira com uma ordem de serviço aprovada pelo Dr. Lemos. Sem OS eu não dou um passo. Com OS aprovada eu vou até o fim do mundo!'\n\nAté o fim do mundo. Anotado.",
+      "do": [
+        {
+          "set": {
+            "conversa-clone": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "falar-clone-3",
+      "verb": [
+        "falar"
+      ],
+      "object": "clone",
+      "text": "'Tudo certo, cópia? Se precisar de mim, é só trazer uma ordem de serviço aprovada! Adoro uma OS!' Joinha de novo. Vou ter pesadelo com esse joinha."
+    },
+    {
+      "id": "dar-ordem-clone",
+      "verb": [
+        "dar",
+        "usar",
+        "colocar",
+        "jogar",
+        "trocar"
+      ],
+      "object": "ordem",
+      "when": {
+        "has": "ordem"
+      },
+      "text": "Entrego a ordem de serviço. Ele lê, e os olhos dele, os meus olhos, se enchem d'água.\n\n'Guia residente. Prazo indeterminado. Aprovado pelo Dr. Lemos.' Ele se levanta, endireita a polo. 'É a maior honra da minha vida. Que é curta, mas mesmo assim.'\n\nEle me dá um abraço que eu não pedi, pega uma pilha de pesquisas em branco 'pros dinossauros' e sai marchando para o laboratório. Lá do saguão eu ouço o zumbido do portal subir e descer, e a voz dele se afastando:\n\n'BOM DIA, CRETÁCEO!'\n\nAgora é desligar esse portal antes que ele perceba que lá não tem wi-fi.",
+      "do": [
+        {
+          "consume": "ordem"
+        },
+        {
+          "set": {
+            "clone-foi": true
+          }
+        },
+        {
+          "move": {
+            "clone": "@nenhum"
+          }
+        }
+      ],
+      "with": "clone",
+      "else": "Preciso estar com a ordem de serviço."
+    },
+    {
+      "id": "dar-clone-outros",
+      "verb": [
+        "dar",
+        "trocar"
+      ],
+      "object": [
+        "cracha",
+        "pau-selfie",
+        "caderno",
+        "facao"
+      ],
+      "text": "'Obrigado, mas sem ordem de serviço eu não posso aceitar nada. Política da empresa!' Joinha.",
+      "with": "clone"
+    },
+    {
+      "id": "atacar-clone",
+      "verb": [
+        "quebrar",
+        "empurrar",
+        "puxar",
+        "tocar",
+        "acordar"
+      ],
+      "object": "clone",
+      "text": "Penso em resolver isso no braço. Ele tem exatamente o meu braço. Vai dar empate, e empate às três da manhã na copa não é o final que eu quero."
+    },
+    {
+      "id": "facao-clone",
+      "verb": [
+        "usar",
+        "cortar",
+        "quebrar",
+        "jogar",
+        "dar"
+      ],
+      "object": "facao",
+      "text": "Não. Por pior que ele seja, ele sou eu. E eu não vou pro noticiário como 'homem ataca a si mesmo na copa'.",
+      "with": "clone"
+    },
+    {
+      "id": "pular-cafe",
+      "verb": [
+        "usar",
+        "beber",
+        "ligar"
+      ],
+      "object": "cafeteira",
+      "text": "Faço um café. Ralo, morno, gosto de empresa. Me sinto em casa, o que é deprimente."
+    }
+  ],
+  "endings": {
+    "so-um": {
+      "title": "SÓ UM OTÁVIO",
+      "art": "final-so-um",
+      "text": "O anel zumbe, engasga e apaga. Do outro lado, 66 milhões de anos atrás, o Otávio 2 deve estar agora apresentando o acampamento para a Dona Gertrudes, de crachá no peito e pesquisa de satisfação na mão. Vai ser o melhor guia residente da história do Cretáceo. O único, também.\n\nÀs oito da manhã o Dr. Lemos entra na sala dele e me encontra sentado na cadeira dele, com o PROJETO FUNCIONÁRIO IDEAL impresso em cima da mesa e uma cópia já enviada para o sindicato, para o Procon e para três jornais.\n\n'Bom dia, Lemos. Reclamação número quatro.'\n\nUma semana depois a Cretáceo Tours tem gerente novo, plano de manutenção do portal e um seguro que cobre evento de extinção. Uma vez por mês eu reabro o portal por dez minutos para mandar mantimentos. Sempre volta uma pesquisa de satisfação preenchida. Nota dez em tudo. No campo 'sugestões': 'A Gertrudes manda lembranças.'\n\nNo saguão, o Enigma de Campinas continua sem explicação. Deixo assim. Tem coisa que é melhor ninguém saber de onde veio.\n\nEu volto pra casa.\n\nFIM."
+    }
+  },
+  "art": {
+    "acampamento": {
+      "file": "art/acampamento.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "acampamento",
+      "role": "abertura e módulo do acampamento"
+    },
+    "plataforma": {
+      "file": "art/plataforma.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "plataforma",
+      "role": "portal apagado"
+    },
+    "plataforma-ligada": {
+      "file": "art/plataforma-ligada.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "plataforma",
+      "role": "portal ligado"
+    },
+    "trilha": {
+      "file": "art/trilha.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "trilha",
+      "role": "titanossauro deitado bloqueando"
+    },
+    "trilha-livre": {
+      "file": "art/trilha-livre.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "trilha",
+      "role": "trilha livre"
+    },
+    "rio": {
+      "file": "art/rio.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "rio",
+      "role": "rio com tiranossauro dormindo"
+    },
+    "ninho": {
+      "file": "art/ninho.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "ninho",
+      "role": "tronco oco com Leleco"
+    },
+    "laboratorio": {
+      "file": "art/laboratorio.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "laboratorio",
+      "role": "laboratório 2140, impressora e anel"
+    },
+    "saguao": {
+      "file": "art/saguao.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "saguao",
+      "role": "saguão com recepcionista e fóssil"
+    },
+    "sala-lemos": {
+      "file": "art/sala-lemos.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "sala-lemos",
+      "role": "sala do gerente"
+    },
+    "copa": {
+      "file": "art/copa.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "copa",
+      "role": "copa com o clone"
+    },
+    "copa-vazia": {
+      "file": "art/copa-vazia.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "copa",
+      "role": "copa vazia"
+    },
+    "final-so-um": {
+      "file": "art/final-so-um.png",
+      "width": 320,
+      "height": 200,
+      "status": "final",
+      "scene": "final",
+      "role": "final exclusivo: clone guia no Cretáceo"
+    }
+  }
+}

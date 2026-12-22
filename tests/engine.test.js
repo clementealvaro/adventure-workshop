@@ -392,3 +392,36 @@ test('microaventura é vencível só clicando, sem ficar preso', () => {
 test('verbos de botão desconhecidos são ignorados', () => {
   assert.deepEqual(padWorld(['olhar', 'voar']).ui && AW.padVerbs(padWorld(['olhar', 'voar'])), ['olhar']);
 });
+
+// ---------------------------------------------------------------- motor 0.4
+
+test('compareLanguages aponta diferença de estrutura e ignora texto', () => {
+  const a = JSON.parse(JSON.stringify(DEF));
+  const b = JSON.parse(JSON.stringify(a));
+  b.meta.title = 'Інша назва';
+  assert.deepStrictEqual(AW.compareLanguages(a, b), []);
+  b.rules[0].when = { flag: 'outra' };
+  b.rules.pop();
+  assert.ok(AW.compareLanguages(a, b).length > 0);
+});
+
+test('botões por lugar, item de ação e botão de toque', () => {
+  const d = JSON.parse(JSON.stringify(DEF));
+  const here = d.start.location;
+  d.ui = { buttons: ['olhar', 'cantar'], input: false, padVerbs: { cantar: { label: 'Cantar', cmd: 'cantar' } } };
+  d.lexicon = d.lexicon || {};
+  d.lexicon.verbs = Object.assign({ cantar: ['cantar'] }, d.lexicon.verbs);
+  d.flags['ja-cantou'] = false;
+  d.items.palco = { name: 'palco', nouns: ['palco'], at: here, act: 'cantar' };
+  d.rules.push({ id: 'canta', verb: 'cantar', object: 'palco', text: 'Lá.', do: [{ set: { 'ja-cantou': true } }] });
+  d.locations[here].verbs = [{ when: { flag: 'ja-cantou' }, verbs: ['olhar'] }, { verbs: ['cantar'] }];
+  assert.deepEqual(AW.validate(d).filter(i => i.level === 'erro'), []);
+  const w = AW.compile(d);
+  const s = AW.newGame(w);
+  assert.deepEqual(AW.padVerbs(w, s), ['cantar']);
+  assert.deepEqual(AW.clickables(w, s).acts, [{ id: 'palco', label: 'palco', act: 'cantar' }]);
+  const r = AW.stepIntent(w, s, AW.newSession(), { kind: 'intent', verb: 'cantar', object: 'palco', with: null });
+  assert.deepEqual(AW.padVerbs(w, r.state), ['olhar']);
+  d.locations[here].verbs = ['assobiar'];
+  assert.ok(AW.validate(d).some(i => i.level === 'erro' && /assobiar/.test(i.msg)));
+});

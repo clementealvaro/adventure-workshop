@@ -139,3 +139,40 @@ body.theme-livro {
 }
 #things button.alone { color: var(--accent); }
 .theme-livro #things button.alone { color: var(--red); text-decoration: none; border: 1.5px dashed var(--red); }
+
+/* Botões de ação (item com `act`): um toque já faz. */
+#things button.act { color: var(--bright); border-color: var(--accent); padding: 1px 10px; }
+.theme-livro #things button.act { background: var(--red); color: var(--paper); border-color: var(--red); text-decoration: none; padding: 4px 18px; }
+.theme-livro #things button.act:active { background: var(--ink); border-color: var(--ink); }
+
+/* Troca de língua, no alto. */
+#langs { position: absolute; top: 4px; right: 10px; z-index: 2; display: flex; gap: 2px; }
+#langs[hidden] { display: none; }
+#langs button { font: inherit; font-size: 0.8em; cursor: pointer; min-width: 44px; min-height: 34px; padding: 2px 8px; background: transparent; color: inherit; border: 0; opacity: 0.6; }
+#langs button.on { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+#screen { position: relative; }
+.theme-livro #langs { top: 18px; right: 24px; color: var(--red); }
+
+/* Escolha de língua antes da primeira partida. */
+#log .pick { text-align: center; font-size: 1.3em; margin-top: 0.6em; }
+
+/* Sem campo de texto (ui.input: false): a linha só aparece para pedir o toque. */
+.no-input #cmd { visibility: hidden; border-top: 0; padding: 2px 20px 8px; }
+.no-input #cmd.more { visibility: visible; }
+.no-input #input { width: 1px; flex: 0 0 1px; opacity: 0; pointer-events: none; padding: 0; }
+.no-input #cmd label { margin: 0 auto; }
+.no-input #cmd.more label { animation: none; }
+
+/* Cortina: a arte escurece devagar e os botões só voltam no fim. */
+#art, #screen { transition: filter 1.2s ease; }
+body.dim #art { filter: brightness(0.35); transition: filter 7s ease; }
+body.dim #screen { filter: brightness(0.75); transition: filter 7s ease; }
+body.dark #art { filter: none; }
+body.dark #screen { filter: none; }
+body.curtain #pad { visibility: hidden; }
+.no-input #log p { margin-bottom: 0.45em; }
+@media (orientation: landscape) and (min-width: 900px) {
+  /* Livro só de toques: a ilustração ganha a página maior. */
+  .theme-livro.no-input #screen { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) { .theme-livro #title { text-align: left; } .theme-livro #langs { top: 8px; right: 14px; } }

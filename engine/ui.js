@@ -6,7 +6,14 @@
   'use strict';
   const AW = window.AW;
   const data = JSON.parse(document.getElementById('aw-data').textContent);
-  const world = AW.compile(data.adventure);
+  // Uma aventura, uma ou mais línguas: mundos idênticos, só o texto muda. O
+  // estado (e o save) é o mesmo para todas.
+  const BASE_LANG = data.adventure.meta.language || 'pt-BR';
+  const worlds = { [BASE_LANG]: AW.compile(data.adventure) };
+  for (const [code, def] of Object.entries(data.langs || {})) worlds[code] = AW.compile(def);
+  const LANGS = Object.keys(worlds);
+  let lang = BASE_LANG;
+  let world = worlds[lang];
   const ART = data.art; // id -> data URI
   const KEY = `aw:${world.meta.id}:${world.meta.version}`;
 
@@ -20,12 +27,20 @@
   const $verbs = document.getElementById('verbs');
   const $things = document.getElementById('things');
 
-  const UI = world.ui || {};
+  const $langs = document.getElementById('langs');
+  const LANG_KEY = `aw:${world.meta.id}:lang`;
+
+  let UI = world.ui || {};
   const PIXEL = UI.theme !== 'livro'; // arte de pixel escala inteira; ilustração escala livre
   if (UI.theme) document.body.classList.add('theme-' + UI.theme);
   const SIDE = window.matchMedia('(orientation: landscape) and (min-width: 900px)');
-  document.title = world.meta.title;
-  $title.textContent = world.meta.title;
+  if (UI.input === false) document.body.classList.add('no-input');
+  function showTitle() {
+    document.title = world.meta.title;
+    $title.textContent = world.meta.title;
+    document.documentElement.lang = lang;
+  }
+  showTitle();
 
   let state;
   let session = AW.newSession();
@@ -79,7 +94,10 @@
 
   function printResult(r) {
     if (r.title) print(r.title.toUpperCase(), r.ending ? 'ending' : 'heading');
-    for (const t of r.text || []) print(t, r.hint != null ? 'hint' : undefined);
+    for (const t of r.text || []) {
+      // Livro sem campo de texto: cada linha é um parágrafo com respiro.
+      for (const line of UI.input === false ? t.split('\n') : [t]) print(line, r.hint != null ? 'hint' : undefined);
+    }
   }
 
   // ---------------------------------------------------------------- tela
@@ -130,6 +148,13 @@
     return top;
   }
 
+  // Onde a tela descansa: no fim do texto ou, com tela limpa a cada ação, no
+  // começo dele, se couber inteiro.
+  function restTop(boxes) {
+    const last = boxes[boxes.length - 1];
+    return UI.clearEachTurn && last && last.bottom <= $log.clientHeight ? 0 : $log.scrollHeight;
+  }
+
   // Chamado depois de cada turno impresso (e da arte já posta no lugar).
   function present() {
     const boxes = lineBoxes();
@@ -137,7 +162,7 @@
     const startBox = boxes.find(b => b.para >= turnStart);
     const start = startBox ? startBox.top : $log.scrollHeight;
     const end = boxes.length ? boxes[boxes.length - 1].bottom : $log.scrollHeight;
-    if (end - start <= h) { setPaging(false); showWindow($log.scrollHeight, boxes); return; }
+    if (end - start <= h) { setPaging(false); showWindow(restTop(boxes), boxes); armCurtain(); return; }
     showWindow(start, boxes);
     setPaging(true);
   }
@@ -148,7 +173,7 @@
     // Próxima página começa na primeira linha que não coube inteira.
     const next = boxes.find(b => b.bottom > top + h + 0.5);
     const end = boxes.length ? boxes[boxes.length - 1].bottom : $log.scrollHeight;
-    if (!next || end - next.top <= h) { setPaging(false); showWindow($log.scrollHeight, boxes); return; }
+    if (!next || end - next.top <= h) { setPaging(false); showWindow($log.scrollHeight, boxes); armCurtain(); return; }
     showWindow(next.top, boxes);
   }
 
@@ -162,7 +187,7 @@
 
   function refit() {
     if (paging) { const b = lineBoxes(); const t = $log.scrollTop; showWindow(t, b); }
-    else showWindow($log.scrollHeight, lineBoxes());
+    else { const b = lineBoxes(); showWindow(restTop(b), b); }
   }
   window.addEventListener('resize', () => { fitArt(); refit(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
@@ -180,9 +205,8 @@
   // de verbos). Cliques só montam um comando de texto, que passa pelo mesmo
   // parser e aparece ecoado no log: quem clica aprende a digitar de graça.
 
-  const VERBS = AW.PAD_VERBS;
-  const padVerbs = AW.padVerbs(world);
-  const usePad = padVerbs.length > 0;
+  const spec = id => AW.padSpec(world, id);
+  const usePad = AW.padVerbs(world).length > 0;
   let sel = { verb: null, obj: null };
 
   function button(label, cls, onClick) {
@@ -198,15 +222,15 @@
     return b;
   }
 
-  const LABEL_ECHO = UI.echo === 'label';
-  const vLabel = id => (UI.labels && UI.labels[id]) || VERBS[id].label;
-  const JOIN = Object.assign({ usar: ' + ', dar: ' → ' }, UI.joins || {});
+  const LABEL_ECHO = UI.echo === 'label'; // igual em todas as línguas
+  const vLabel = id => (UI.labels && UI.labels[id]) || spec(id).label;
+  const joinOf = id => (UI.joins || {})[id] || { usar: ' + ', dar: ' → ' }[id] || ' + ';
 
   function sentence() {
     if (!sel.verb) return '';
-    const v = VERBS[sel.verb];
+    const v = spec(sel.verb);
     let t = vLabel(sel.verb);
-    if (sel.obj) t += ' ' + sel.obj.label + (LABEL_ECHO ? (JOIN[sel.verb] || ' + ').trimEnd() : ' ' + v.two) + '…';
+    if (sel.obj) t += ' ' + sel.obj.label + (LABEL_ECHO ? joinOf(sel.verb).trimEnd() : ' ' + v.two) + '…';
     else t += '…';
     return t;
   }
@@ -215,29 +239,39 @@
     if (!usePad) return;
     $pad.hidden = false;
     $verbs.innerHTML = '';
-    for (const id of padVerbs) {
+    $things.innerHTML = '';
+    $langs.hidden = LANGS.length < 2 || picking;
+    if (picking) return renderPick();
+    if (curtain) { refit(); return; }
+    for (const id of state ? AW.padVerbs(world, state) : []) {
       const b = button(vLabel(id), sel.verb === id ? 'on' : '', () => clickVerb(id));
       $verbs.appendChild(b);
     }
-    $things.innerHTML = '';
-    const c = state ? AW.clickables(world, state) : { here: [], held: [], exits: [] };
+    const c = state ? AW.clickables(world, state) : { here: [], held: [], exits: [], acts: [] };
     if (sel.obj) $things.appendChild(button(UI.aloneLabel || '✓ só isso', 'alone', () => runAlone()));
     for (const x of c.here) $things.appendChild(button(x.label, sel.obj && sel.obj.id === x.id ? 'on' : '', () => clickThing(x)));
     for (const x of c.held) $things.appendChild(button(x.label, 'held' + (sel.obj && sel.obj.id === x.id ? ' on' : ''), () => clickThing(x)));
     for (const x of c.exits) $things.appendChild(button(x.label, 'exit', () => run(x.intent, LABEL_ECHO ? '→ ' + x.label : x.cmd)));
+    for (const x of c.acts) $things.appendChild(button(x.label, 'act', () => runAct(x)));
+    if (state && state.ending && UI.input === false) {
+      $things.appendChild(button(world.messages.uiRestart || 'Recomeçar', 'act', () => {
+        try { localStorage.removeItem(KEY); } catch (e) { /* ok */ }
+        begin(true);
+      }));
+    }
     $input.placeholder = sentence();
     refit();
   }
 
   const I = (verb, a, b) => ({ kind: 'intent', verb, object: a ? a.id : null, with: b ? b.id : null });
-  const canon = id => VERBS[id].verb || id;
+  const canon = id => spec(id).verb || id;
 
   function echoFor(id, a, b) {
-    const v = VERBS[id];
+    const v = spec(id);
     if (LABEL_ECHO) {
       let t = vLabel(id);
-      if (a) t += ' ' + a.label;
-      if (b) t += (JOIN[id] || ' + ') + b.label;
+      if (a) t += (v.sep || ' ') + a.label;
+      if (b) t += joinOf(id) + b.label;
       return t;
     }
     if (!a) return v.bare;
@@ -250,7 +284,7 @@
   }
 
   function clickVerb(id) {
-    const v = VERBS[id];
+    const v = spec(id);
     if (v.only) return run({ kind: 'intent', verb: id }, echoFor(id));
     if (sel.verb === id) {
       // Segundo clique no mesmo verbo: ação sem objeto ("olhar", "usar X").
@@ -262,8 +296,8 @@
   }
 
   function clickThing(x) {
-    const id = sel.verb || 'olhar';
-    const v = VERBS[id];
+    const id = sel.verb || (x.tap && AW.padVerbs(world, state).includes(x.tap) ? x.tap : 'olhar');
+    const v = spec(id);
     if (v.two && !sel.obj) {
       // Se a ação já faz sentido com um objeto só ("usar vassoura"), faz.
       const alone = AW.execute(world, state, I(canon(id), x));
@@ -277,19 +311,127 @@
     run(I(canon(id), x), echoFor(id, x));
   }
 
+  const runAct = x => run(I(x.act, { id: x.id }), '→ ' + x.label);
+
   function run(intent, echo) {
     sel = { verb: null, obj: null };
     confirmRestart = false;
     $input.value = '';
     startTurn(echo);
+    last = { state, session, intent };
+    const from = state.location;
     const r = AW.stepIntent(world, state, session, intent);
     state = r.state;
     session = r.session;
     printResult(r.result);
     showArt(r.result.art || AW.currentArt(world, state));
     if (r.result.ok) autosave();
+    if (state.location !== from) dropCurtain();
     renderPad();
     present();
+  }
+
+  // ---------------------------------------------------------------- línguas
+  //
+  // Trocar de língua não toca no estado. Para a tela mostrar a mesma frase, o
+  // último clique é refeito na outra língua a partir do estado de antes dele e
+  // só o texto é aproveitado.
+
+  let last = null;      // último clique: { state, session, intent }
+  let picking = false;  // tela de escolha de língua, antes da primeira partida
+
+  function setLang(code) {
+    if (!worlds[code]) return;
+    lang = code;
+    world = worlds[code];
+    UI = world.ui || {};
+    showTitle();
+    renderLangs();
+    try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* ok */ }
+  }
+
+  function renderLangs() {
+    if (LANGS.length < 2) return;
+    $langs.innerHTML = '';
+    for (const code of LANGS) {
+      $langs.appendChild(button(worlds[code].meta.langLabel || code, code === lang ? 'on' : '', () => switchLang(code)));
+    }
+  }
+
+  function echoOf(intent) {
+    if (!intent.object) {
+      const v = AW.padVerbs(world, last.state).find(id => id === intent.verb);
+      return v ? vLabel(v) : '';
+    }
+    const c = AW.clickables(world, last.state);
+    const act = c.acts.find(x => x.id === intent.object);
+    if (act) return '→ ' + act.label;
+    const all = c.here.concat(c.held);
+    const a = all.find(x => x.id === intent.object);
+    const b = intent.with && all.find(x => x.id === intent.with);
+    const id = AW.padVerbs(world, last.state).find(v => canon(v) === intent.verb) || 'olhar';
+    return a ? echoFor(id, a, b) : '';
+  }
+
+  function switchLang(code) {
+    if (code === lang) return;
+    setLang(code);
+    sel = { verb: null, obj: null };
+    setPaging(false);
+    $log.innerHTML = '';
+    markTurn();
+    if (last && last.intent.verb !== 'ir') {
+      const echo = echoOf(last.intent);
+      if (echo) print(/^→/.test(echo) ? echo : '> ' + echo, 'echo');
+      printResult(AW.stepIntent(world, last.state, last.session, last.intent).result);
+    } else if (state.ending) {
+      const en = world.endings[state.ending];
+      printResult({ title: en.title, text: [en.text], ending: state.ending });
+    } else {
+      const d = AW.describeLocation(world, state);
+      printResult({ title: d.title, text: d.text });
+    }
+    renderPad();
+    present();
+  }
+
+  function renderPick() {
+    for (const code of LANGS) {
+      $things.appendChild(button(worlds[code].meta.langName || code, 'act', () => {
+        picking = false;
+        setLang(code);
+        begin(false, null);
+      }));
+    }
+    refit();
+  }
+
+  // ---------------------------------------------------------------- cortina
+  //
+  // Local com `curtain: ms`: a tela escurece, os botões somem e só voltam
+  // depois desse tempo (contado a partir da última página do texto).
+
+  let curtain = false;
+  let curtainTimer = null;
+
+  function dropCurtain() {
+    clearTimeout(curtainTimer);
+    curtainTimer = null;
+    curtain = !!world.locations[state.location].curtain && !state.ending;
+    document.body.classList.toggle('curtain', curtain);
+    document.body.classList.remove('dark', 'dim');
+  }
+
+  function armCurtain() {
+    if (!curtain || paging || curtainTimer) return;
+    const ms = world.locations[state.location].curtain;
+    document.body.classList.add('dim');
+    curtainTimer = setTimeout(() => {
+      curtain = false;
+      document.body.classList.remove('curtain');
+      document.body.classList.add('dark');
+      renderPad();
+    }, ms);
   }
 
   // ---------------------------------------------------------------- save
@@ -306,10 +448,25 @@
     let saved = null;
     if (!fresh) { try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; } }
     if (!fresh && hotSave) saved = hotSave;
+    if (!saved && picking) {
+      state = null;
+      const first = world.locations[world.start.location];
+      showArt(typeof first.art === 'string' ? first.art : null);
+      print(LANGS.map(c => worlds[c].meta.title).join('  ·  '), 'pick');
+      renderPad(); present();
+      return;
+    }
+    picking = false;
+    last = null;
     if (saved) {
       const r = AW.load(world, saved);
       if (r.ok) {
         state = r.state;
+        // Fechou o jogo durante a cortina: ao voltar, ela já se abriu.
+        if (world.locations[state.location].curtain) {
+          const go = AW.clickables(world, state).acts[0];
+          if (go) { runAct(go); return; }
+        }
         print(world.messages.uiResumed || '(Continuando de onde você parou.)', 'system');
         if (state.ending) {
           const en = world.endings[state.ending];
@@ -350,6 +507,7 @@
   }
 
   function turn(text) {
+    last = null;
     const n = AW.normalize(text);
 
     if (confirmRestart) {
@@ -406,7 +564,14 @@
   // Quando publicado como página do Claude, o estado também sobrevive a recargas
   // por esse canal (localStorage pode não existir ali).
   const hot = window.claude && window.claude.hot;
-  if (hot && hot.snapshot) hot.snapshot(() => ({ save: state ? AW.serialize(world, state) : null }));
-  const start = d => { begin(false, d && d.save); if (!usePad) $input.focus(); };
+  if (hot && hot.snapshot) hot.snapshot(() => ({ save: state ? AW.serialize(world, state) : null, lang: LANGS.length > 1 && !picking ? lang : null }));
+  renderLangs();
+  let savedLang = null;
+  try { savedLang = localStorage.getItem(LANG_KEY); } catch (e) { /* ok */ }
+  const start = d => {
+    savedLang = (d && d.lang) || savedLang;
+    if (LANGS.length > 1 && worlds[savedLang]) setLang(savedLang);
+    else picking = LANGS.length > 1;
+    begin(false, d && d.save); if (!usePad) $input.focus(); };
   if (hot && hot.ready) hot.ready(start); else start({});
 })();

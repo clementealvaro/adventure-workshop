@@ -44,6 +44,15 @@ function build(dir, opts) {
 
   for (const i of AW.validate(def)) (i.level === 'erro' ? problems : warnings).push(`${i.path}: ${i.msg}`);
 
+  // Outras línguas da mesma aventura: { "langs": { "uk": "adventure.uk.json" } }.
+  const langs = {};
+  for (const [code, file] of Object.entries(def.langs || {})) {
+    const other = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+    for (const i of AW.validate(other)) (i.level === 'erro' ? problems : warnings).push(`${code}: ${i.path}: ${i.msg}`);
+    for (const p of AW.compareLanguages(def, other)) problems.push(`${code}: ${p}`);
+    langs[code] = other;
+  }
+
   const art = {};
   for (const [id, a] of Object.entries(def.art || {})) {
     const f = path.join(dir, a.file || '');
@@ -87,7 +96,7 @@ function build(dir, opts) {
   if (problems.length) return { ok: false, problems, warnings, report };
 
   const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-  const payload = JSON.stringify({ adventure: def, art }).replace(/</g, '\\u003c');
+  const payload = JSON.stringify({ adventure: def, langs, art }).replace(/</g, '\\u003c');
   const html = read('engine/template.html')
     .replace('/*AW_VERSION*/', () => AW.ENGINE_VERSION)
     .replace('<html lang="pt-BR">', () => `<html lang="${(def.meta.language || 'pt-BR').replace(/[^a-zA-Z-]/g, '')}">`)

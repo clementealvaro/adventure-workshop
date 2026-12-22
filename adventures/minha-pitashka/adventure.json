@@ -1,0 +1,5452 @@
+{
+ "format": "aw-adventure/1",
+ "meta": {
+  "title": "Minha Pitashka",
+  "language": "pt-BR",
+  "langLabel": "PT",
+  "langName": "Português",
+  "search": "Aventura ilustrada em português e ucraniano: uma maritaca brasileira e uma cegonha ucraniana se encontram na Irlanda. Joga-se só com toques.",
+  "note": "Presente. Contém o jogo inteiro.",
+  "id": "minha-pitashka",
+  "version": "1.0.0",
+  "kind": "aventura",
+  "scale": "M"
+ },
+ "start": {
+  "location": "capa"
+ },
+ "flags": {
+  "coquinho-aberto": false,
+  "fenda-tentada": false,
+  "partiu": false,
+  "voos": 0,
+  "festa": false,
+  "argolas-fora": false,
+  "galho-posto": false,
+  "levantou-voo": false,
+  "trouxinha-salva": false,
+  "no-tentado": false,
+  "ele-falou": false,
+  "ela-acenou": false,
+  "convite": false,
+  "aceito": false,
+  "voltas": 0,
+  "portao-aberto": false,
+  "ele-mudo": false,
+  "aprovado": false,
+  "cortou": false,
+  "pao-no-forno": false,
+  "mexeu": false,
+  "jantou": false,
+  "ruim-dito": false,
+  "ruim-entendido": false,
+  "outro-dia": false,
+  "roubou": false,
+  "poc-entendido": false,
+  "pediu": false,
+  "no-aberto": false,
+  "respondeu": false,
+  "opa-aprendido": false,
+  "batida": false,
+  "cantaram": false,
+  "passou": false,
+  "ouviu-velho": false,
+  "poc-festa": false,
+  "trocaram": false,
+  "pos-galho": false,
+  "pos-fio": false,
+  "pos-argolas": false,
+  "pos-dicionario": false,
+  "pos-sementes": false,
+  "nevou": false
+ },
+ "locations": {
+  "capa": {
+   "name": "Minha Pitashka",
+   "nouns": [
+    "capa"
+   ],
+   "art": "capa",
+   "description": "Um pássaro velho conta esta história. Diz que duas aves partiram de seus ninhos e voaram para longe, cada qual com seus motivos e pagando seus preços, até um território novo e desconhecido para as duas.\nQuem ouve pergunta logo se elas se encontraram. O velho finge que não escutou. História boa, diz ele, começa pelo ninho.\n(Para jogar, toque num verbo, lá embaixo, e depois numa palavra sublinhada. Sem verbo, tocar numa palavra é olhar para ela. Se empacar, o botão DICA pede ajuda ao velho. No alto da tela dá para trocar de língua a qualquer momento.)",
+   "verbs": [],
+   "exits": {},
+   "showExits": false
+  },
+  "arvore": {
+   "name": "A árvore",
+   "nouns": [
+    "arvore"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "argolas-fora"
+     },
+     "art": "arvore-festa"
+    },
+    {
+     "art": "arvore"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "festa"
+       },
+       {
+        "flag": "argolas-fora"
+       }
+      ]
+     },
+     "text": "A árvore de sempre. A fenda agora está vazia, e parece que respira melhor. Lá embaixo, o quintal espera pelos dois."
+    },
+    {
+     "when": {
+      "flag": "festa"
+     },
+     "text": "É a mesma árvore. A maritaca a mostra para a leleka como quem apresenta a mãe. O galho está no lugar, o sol também, e no fundo da fenda, depois de tantos anos, aquela coisa continua brilhando."
+    },
+    {
+     "when": {
+      "flag": "partiu"
+     },
+     "text": "A árvore já ficou para trás. É a primeira vez que você a vê desse lado."
+    },
+    {
+     "when": {
+      "flag": "voos",
+      "is": 3
+     },
+     "text": "Sol, montanha, bando. A árvore de sempre, com o mesmo galho de sempre, já com a marca dos seus pés. Só o horizonte parece ter ficado um pouco mais alto que ela."
+    },
+    {
+     "text": "Você é uma maritaca. Antes que alguém reclame: sim, esse barulho é você.\nNo dicionário, maritaca é palavra feminina. Este aqui é macho e nunca abriu o dicionário.\nÉ de manhã, faz sol, e o bando inteiro fala ao mesmo tempo sobre assuntos diferentes. O café da manhã, um coquinho, está fechado. Na fenda do tronco, bem lá no fundo, alguma coisa brilha. Em volta há céu para todos os lados."
+    }
+   ],
+   "verbs": [
+    {
+     "when": {
+      "flag": "festa"
+     },
+     "verbs": [
+      "olhar",
+      "maritaca",
+      "leleka",
+      "juntos",
+      "dica"
+     ]
+    },
+    {
+     "verbs": [
+      "olhar",
+      "maritaca",
+      "dica"
+     ]
+    }
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "ninho": {
+   "name": "O ninho da leleka",
+   "nouns": [
+    "ninho"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "galho-posto"
+     },
+     "art": "ninho-inverno"
+    },
+    {
+     "art": "ninho"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "levantou-voo"
+     },
+     "text": "O ninho ficou lá embaixo, cada vez menor, enchendo-se de neve."
+    },
+    {
+     "when": {
+      "flag": "galho-posto"
+     },
+     "text": "O amarelo foi embora. A neve cai atravessada e o ninho já está meio coberto. Na borda, a trouxinha espera, pronta."
+    },
+    {
+     "text": "Muito longe dali, onde os girassóis são mais altos que as cercas, você é uma leleka: uma cegonha, em bom português. Pernas compridas, bico comprido e quase nenhuma voz. Quando quer dizer alguma coisa, bate o bico.\nO ninho fica no telhado, em cima de uma roda velha de carroça. Dizem que casa com ninho de leleka tem sorte. Você nunca comentou, mas concorda. É fim de verão, e falta um galho no lado esquerdo."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "leleka",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "estrada": {
+   "name": "A estrada branca",
+   "nouns": [
+    "estrada"
+   ],
+   "art": "estrada",
+   "description": [
+    {
+     "when": {
+      "flag": "trouxinha-salva"
+     },
+     "text": "A estrada continua branca e continua comprida. A trouxinha está com você."
+    },
+    {
+     "text": "As asas cansam antes da vontade, e você segue um pedaço a pé. Uma rajada arranca a trouxinha do seu bico e a joga longe, onde a neve engoliria qualquer bicho menor.\nA estrada vai reto e não oferece opinião."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "leleka",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "rua": {
+   "name": "A ilha esmeralda",
+   "nouns": [
+    "rua"
+   ],
+   "art": "rua",
+   "description": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ele-falou"
+       },
+       {
+        "flag": "ela-acenou"
+       }
+      ]
+     },
+     "text": "Os dois estão agora do mesmo lado da rua. A porta do restaurante solta um cheiro quente cada vez que abre."
+    },
+    {
+     "text": "Ennis, Irlanda, janeiro. A chuva desce de lado, por hábito, e o frio está a um passo de virar gelo.\nDe um lado da rua treme uma maritaca. Do outro, uma leleka finge que não treme. Cegonha por aqui é raridade; em maritaca, nem o carteiro acredita. Ninguém na calçada comenta nada, por educação, e os dois se reconhecem por eliminação.\n(Daqui em diante você joga com os dois. Escolha quem age: MARITACA, LELEKA ou OS DOIS.)"
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "maritaca",
+    "leleka",
+    "juntos",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "restaurante": {
+   "name": "A mesa",
+   "nouns": [
+    "restaurante"
+   ],
+   "art": "restaurante",
+   "description": [
+    {
+     "when": {
+      "flag": "aceito"
+     },
+     "text": "A conta está paga e a vela, no fim. Lá fora, a noite está esperando."
+    },
+    {
+     "when": {
+      "flag": "convite"
+     },
+     "text": "YOU WALK? O convite está na mesa e ainda não tem resposta. A vela treme. A maritaca também."
+    },
+    {
+     "text": "Mesa para dois. Ela não sabe onde pôr as pernas, ele não alcança o prato.\nEle não fala a língua dela, ela não fala a dele. Sobrou o inglês, que nenhum dos dois tem inteiro. Ele trouxe no bolso YOU e COLD. Ela trouxe WALK e YES. As palavras estão na mesa, entre a vela e os garfos.\nEla tem uma ideia para depois do jantar. Falta uma palavra, e a palavra está com ele.\n(Toque em duas palavras para juntá-las.)"
+    }
+   ],
+   "verbs": [
+    "usar",
+    "olhar",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "parque": {
+   "name": "O parque",
+   "nouns": [
+    "parque"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "art": "portao"
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "flag": "voltas",
+        "is": 3
+       },
+       {
+        "flag": "voltas",
+        "is": 4
+       }
+      ]
+     },
+     "art": "parque-tarde"
+    },
+    {
+     "art": "parque"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "O portão está aberto. Nenhum dos dois tem pressa de passar por ele."
+    },
+    {
+     "when": {
+      "flag": "voltas",
+      "is": 4
+     },
+     "text": "O portão está fechado. Eles andaram tanto que o parque foi dormir com os dois dentro.\nA tranca fica do outro lado, lá no alto. A grade é estreita demais para uma cegonha e alta demais para uma maritaca."
+    },
+    {
+     "text": "Um parque pequeno, um caminho que dá a volta e um poste aceso. Está quase congelando. A respiração sai em flor.\nEles andam e conversam, naquele inglês manco, e o caminho, muito compreensivo, termina onde começa."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "maritaca",
+    "leleka",
+    "juntos",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "hostel": {
+   "name": "A porta do hostel",
+   "nouns": [
+    "hostel"
+   ],
+   "art": "hostel",
+   "description": [
+    {
+     "when": {
+      "flag": "aprovado"
+     },
+     "text": "A fileira abriu caminho. Alguém lá no fundo ainda está batendo o bico, baixinho, fazendo comentários."
+    },
+    {
+     "text": "Segundo encontro. Ela mora num hostel, com outras lelekas. A maritaca vem buscá-la com uma flor na pata, toca a campainha, e a porta se abre.\nSão muitas. Todas altas. Todas inclinam o pescoço no mesmo ângulo e o examinam de cima a baixo, o que é rápido, porque ele é curto."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "maritaca",
+    "leleka",
+    "juntos",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "cozinha": {
+   "name": "A cozinha",
+   "nouns": [
+    "cozinha"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "outro-dia"
+     },
+     "art": "cozinha-dela"
+    },
+    {
+     "art": "cozinha"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "respondeu"
+     },
+     "text": "A cozinha cheira a manteiga e a trigo-sarraceno. No teto há um alçapão, e por ele se vê a noite."
+    },
+    {
+     "when": {
+      "flag": "no-aberto"
+     },
+     "text": "As sementes estão na mesa, numa fileira. Ele está olhando para ela, de peito estufado, esperando."
+    },
+    {
+     "when": {
+      "flag": "poc-entendido"
+     },
+     "text": "Paz na cozinha. A colher de pau voltou para a panela. A trouxinha está na ponta da mesa, onde ela sempre a deixa, com o nó de sempre."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "outro-dia"
+       },
+       {
+        "flag": "roubou"
+       },
+       {
+        "not": {
+         "flag": "poc-entendido"
+        }
+       }
+      ]
+     },
+     "text": "A colher de pau está no ar. Um pelmeni está no ar. Uma palavra também."
+    },
+    {
+     "when": {
+      "flag": "outro-dia"
+     },
+     "text": "Outro dia, a mesma cozinha, só que agora quem manda no fogão é ela. Gretchka na panela, tchebureki na frigideira e, na tábua, pelmeni em fila, contados.\nEle foi avisado de que é visita. Está sentado. Sentado do lado dos pelmeni."
+    },
+    {
+     "when": {
+      "flag": "ruim-entendido"
+     },
+     "text": "A chuva continua ruim, agora em duas línguas. Na mesa há um caderninho novo."
+    },
+    {
+     "when": {
+      "flag": "ruim-dito"
+     },
+     "text": "Ela está sentada, muito reta, olhando para a parede. Ele está de pé, muito sorridente, sem saber de nada."
+    },
+    {
+     "when": {
+      "flag": "jantou"
+     },
+     "text": "Pratos vazios, os dois. Lá fora, a chuva da Irlanda cai deitada. Na parede, o relógio sem ponteiros continua dando a hora que quer."
+    },
+    {
+     "text": "A cozinha dele. Hoje a maritaca vai fazer strogonoff, um prato que ela já conhecia, com outro passaporte. Os ingredientes estão na tábua, a panela é funda, a massa do pão de queijo espera pelo forno.\nNa parede há um relógio sem ponteiros. Já estava assim quando ele chegou."
+    }
+   ],
+   "verbs": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "outro-dia"
+       },
+       {
+        "flag": "roubou"
+       },
+       {
+        "not": {
+         "flag": "poc-entendido"
+        }
+       }
+      ]
+     },
+     "verbs": [
+      "olhar",
+      "maritaca",
+      "leleka",
+      "juntos",
+      "usar",
+      "dica"
+     ]
+    },
+    {
+     "verbs": [
+      "olhar",
+      "maritaca",
+      "leleka",
+      "juntos",
+      "dica"
+     ]
+    }
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "telhado": {
+   "name": "O telhado",
+   "nouns": [
+    "telhado"
+   ],
+   "art": "telhado",
+   "description": [
+    {
+     "when": {
+      "flag": "opa-aprendido"
+     },
+     "text": "A cidade dorme, ou finge. No telhado, dois pássaros fazem planos."
+    },
+    {
+     "when": {
+      "flag": "cantaram"
+     },
+     "text": "O último acorde ainda está em algum lugar por cima das chaminés. Falta combinar a viagem."
+    },
+    {
+     "when": {
+      "flag": "batida"
+     },
+     "text": "Toc, toc-toc. Toc, toc-toc. A leleka marca o tempo e olha para ele, de lado, esperando."
+    },
+    {
+     "text": "Lua cheia, telhas molhadas, a cidade inteira para ouvir. A maritaca quer mostrar uma música do Brasil, daquelas que todo mundo da idade dele sabe de cor.\nEle tem voz e nenhum ritmo. Ela tem ritmo e nenhuma voz."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "maritaca",
+    "leleka",
+    "juntos",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "porteira": {
+   "name": "Dois voos, um ninho",
+   "nouns": [
+    "porteira"
+   ],
+   "art": "porteira",
+   "description": [
+    {
+     "when": {
+      "flag": "passou"
+     },
+     "text": "A porteira está aberta, e alguém já trouxe café."
+    },
+    {
+     "text": "Brasil, outubro. Terra vermelha, céu cor-de-rosa e uma porteira. Em cima da porteira, quarenta maritacas falando ao mesmo tempo.\nNenhuma delas viu uma cegonha antes, e todas têm uma teoria. Nenhuma sai da frente. A leleka se lembra de uma certa fileira de pescoços compridos, numa porta de hostel, e acha justo."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "maritaca",
+    "leleka",
+    "juntos",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "quintal": {
+   "name": "O quintal em festa",
+   "nouns": [
+    "quintal"
+   ],
+   "art": "quintal",
+   "description": [
+    {
+     "when": {
+      "flag": "trocaram"
+     },
+     "text": "A festa vai longe. Ninguém olha as horas."
+    },
+    {
+     "when": {
+      "flag": "argolas-fora"
+     },
+     "text": "O velho terminou de contar, e o quintal está olhando para os dois. As argolas estão com eles."
+    },
+    {
+     "when": {
+      "flag": "ouviu-velho"
+     },
+     "text": "O velho parou bem no meio de uma frase. Diz que falta uma coisa, e olha para a árvore antiga."
+    },
+    {
+     "text": "A mesa comprida, as bandeirinhas, a família inteira. Pão de queijo do lado de pelmeni, como se sempre tivessem morado na mesma toalha.\nEm cima de um caixote, um pássaro velho limpa a garganta. Você conhece esse pigarro. É ele quem está contando esta história desde o começo.\nAtrás do quintal está a árvore."
+    }
+   ],
+   "verbs": [
+    "olhar",
+    "maritaca",
+    "leleka",
+    "juntos",
+    "dica"
+   ],
+   "exits": {},
+   "showExits": false
+  },
+  "creditos": {
+   "name": "Minha Pitashka",
+   "nouns": [
+    "creditos"
+   ],
+   "art": "creditos",
+   "description": "Uma história de dois pássaros, contada por um pássaro velho, num quintal, em outubro.\nDICIONÁRIO DO NINHO\nRuim: o contrário de bom.\nPohano: a mesma coisa, com sotaque.\nPocaraio: eu vou castigar. Nunca castigou.\nOpa, bão?: abre qualquer porta.\nYes, cold: sim.\nPitashka: ela.\nSe alguma palavra saiu torta, em qualquer das línguas, a culpa é do narrador. Ele também tem sotaque.\nPara a minha pitashka.",
+   "verbs": [],
+   "exits": {},
+   "showExits": false,
+   "curtain": 8000
+  },
+  "montanha": {
+   "name": "Além das montanhas",
+   "nouns": [
+    "montanha"
+   ],
+   "art": [
+    {
+     "when": {
+      "any": [
+       {
+        "flag": "pos-galho"
+       },
+       {
+        "flag": "pos-fio"
+       },
+       {
+        "flag": "pos-argolas"
+       },
+       {
+        "flag": "pos-dicionario"
+       }
+      ]
+     },
+     "art": "montanha-ninho"
+    },
+    {
+     "art": "montanha"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "nevou"
+     },
+     "text": "Neva devagar. O ninho está pronto, menos um galho."
+    },
+    {
+     "when": {
+      "any": [
+       {
+        "flag": "pos-galho"
+       },
+       {
+        "flag": "pos-fio"
+       },
+       {
+        "flag": "pos-argolas"
+       },
+       {
+        "flag": "pos-dicionario"
+       },
+       {
+        "flag": "pos-sementes"
+       }
+      ]
+     },
+     "text": "O ninho vai tomando jeito."
+    },
+    {
+     "text": "O velho mentiu. A história não acabou.\nMontanhas de todos os lados, um lago parado e uma árvore grande de galhos vazios. Dizem que, tempos atrás, as cegonhas sumiram deste lugar, e todo mundo achou que era para sempre. Depois voltaram. Hoje muitas nem vão embora no inverno.\nOs dois chegam, pousam a bagagem e olham para cima. Ninguém tem mapa, ninguém tem pressa."
+    }
+   ],
+   "verbs": [],
+   "exits": {},
+   "showExits": false
+  }
+ },
+ "items": {
+  "comecar": {
+   "name": "Começar",
+   "label": "Começar",
+   "nouns": [
+    "xcomecar"
+   ],
+   "at": "capa",
+   "portable": false,
+   "listed": false,
+   "description": "Começar",
+   "act": "fazer"
+  },
+  "coquinho": {
+   "name": "coquinho",
+   "label": "coquinho",
+   "nouns": [
+    "xcoquinho"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "coquinho-aberto"
+     },
+     "text": "Metade de uma casca, muito bem limpa."
+    },
+    {
+     "text": "Pequeno, redondo e convencido. A casca é dura, mas o seu bico foi feito para discussões assim."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "flag": "festa"
+    }
+   }
+  },
+  "fenda": {
+   "name": "fenda",
+   "label": "fenda",
+   "nouns": [
+    "xfenda"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "argolas-fora"
+     },
+     "text": "Uma fenda comum. Já cumpriu o que tinha de cumprir."
+    },
+    {
+     "when": {
+      "flag": "festa"
+     },
+     "text": "Estreita e funda, como sempre foi. Lá no fim, o brilho não se cansou de esperar."
+    },
+    {
+     "text": "Estreita e funda. Lá no fim, uma coisa redonda brilha quando o sol bate. Está ali desde que você se lembra."
+    }
+   ]
+  },
+  "bando": {
+   "name": "bando",
+   "label": "bando",
+   "nouns": [
+    "xbando"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Família, vizinhos e gente que ninguém sabe de onde saiu. Todos têm opinião.",
+   "visibleWhen": {
+    "not": {
+     "flag": "festa"
+    }
+   }
+  },
+  "voar-norte": {
+   "name": "Voar para o norte",
+   "label": "Voar para o norte",
+   "nouns": [
+    "xvoarnorte"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Voar para o norte",
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "festa"
+      }
+     },
+     {
+      "not": {
+       "flag": "partiu"
+      }
+     },
+     {
+      "not": {
+       "flag": "voos",
+       "is": 3
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "voar-sul": {
+   "name": "Voar para o sul",
+   "label": "Voar para o sul",
+   "nouns": [
+    "xvoarsul"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Voar para o sul",
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "festa"
+      }
+     },
+     {
+      "not": {
+       "flag": "partiu"
+      }
+     },
+     {
+      "not": {
+       "flag": "voos",
+       "is": 3
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "voar-longe": {
+   "name": "Voar para bem longe",
+   "label": "Voar para bem longe",
+   "nouns": [
+    "xvoarlonge"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Voar para bem longe",
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "festa"
+      }
+     },
+     {
+      "not": {
+       "flag": "partiu"
+      }
+     },
+     {
+      "not": {
+       "flag": "voos",
+       "is": 3
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "partir": {
+   "name": "Partir",
+   "label": "Partir",
+   "nouns": [
+    "xpartir"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Partir",
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "festa"
+      }
+     },
+     {
+      "flag": "voos",
+      "is": 3
+     },
+     {
+      "flag": "coquinho-aberto"
+     },
+     {
+      "not": {
+       "flag": "partiu"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "pagina-1": {
+   "name": "Virar a página",
+   "label": "Virar a página",
+   "nouns": [
+    "xpagina1"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Virar a página",
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "festa"
+      }
+     },
+     {
+      "flag": "partiu"
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "galho-ninho": {
+   "name": "galho",
+   "label": "galho",
+   "nouns": [
+    "xgalhoninho"
+   ],
+   "at": "ninho",
+   "portable": false,
+   "listed": false,
+   "description": "Um galho direito, com folhas ainda. Escolhido entre muitos, porque você é exigente.",
+   "visibleWhen": {
+    "not": {
+     "flag": "galho-posto"
+    }
+   }
+  },
+  "ninho-dela": {
+   "name": "ninho",
+   "label": "ninho",
+   "nouns": [
+    "xninhodela"
+   ],
+   "at": "ninho",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "galho-posto"
+     },
+     "text": "Anos de galhos, um por um. A neve não pergunta quantos."
+    },
+    {
+     "text": "Grande, redondo e em ordem. Todo ano você volta para ele."
+    }
+   ]
+  },
+  "girassois": {
+   "name": "girassóis",
+   "label": "girassóis",
+   "nouns": [
+    "xgirassois"
+   ],
+   "at": "ninho",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "galho-posto"
+     },
+     "text": "De cabeça baixa, cinzentos. Mas a semente já amadureceu, e semente é teimosa."
+    },
+    {
+     "text": "Olham todos para o mesmo lado, como quem espera uma visita."
+    }
+   ]
+  },
+  "voar-embora": {
+   "name": "Levantar voo",
+   "label": "Levantar voo",
+   "nouns": [
+    "xvoarembora"
+   ],
+   "at": "ninho",
+   "portable": false,
+   "listed": false,
+   "description": "Levantar voo",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "galho-posto"
+     },
+     {
+      "not": {
+       "flag": "levantou-voo"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "pagina-2": {
+   "name": "Virar a página",
+   "label": "Virar a página",
+   "nouns": [
+    "xpagina2"
+   ],
+   "at": "ninho",
+   "portable": false,
+   "listed": false,
+   "description": "Virar a página",
+   "visibleWhen": {
+    "flag": "levantou-voo"
+   },
+   "act": "fazer"
+  },
+  "trouxinha-longe": {
+   "name": "trouxinha",
+   "label": "trouxinha",
+   "nouns": [
+    "xtrouxinhalonge"
+   ],
+   "at": "estrada",
+   "portable": false,
+   "listed": false,
+   "description": "Lá adiante, no meio da neve funda. O fio vermelho aparece de longe. Ainda bem que você gosta de vermelho.",
+   "visibleWhen": {
+    "not": {
+     "flag": "trouxinha-salva"
+    }
+   }
+  },
+  "neve": {
+   "name": "neve",
+   "label": "neve",
+   "nouns": [
+    "xneve"
+   ],
+   "at": "estrada",
+   "portable": false,
+   "listed": false,
+   "description": "Funda. Uma maritaca, por exemplo, sumiria aí dentro. Você não sabe por que pensou numa maritaca. Nunca viu uma."
+  },
+  "trouxinha": {
+   "name": "trouxinha",
+   "label": "trouxinha",
+   "nouns": [
+    "xtrouxinha"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "no-tentado"
+     },
+     "text": "Um pano bordado, um fio vermelho e um nó que não cede ao bico comprido. O que há dentro, só ela sabe."
+    },
+    {
+     "text": "Um pano bordado, fechado com um fio vermelho. O frio apertou o nó."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "any": [
+      {
+       "at": "ninho"
+      }
+     ]
+    }
+   }
+  },
+  "seguir": {
+   "name": "Seguir viagem",
+   "label": "Seguir viagem",
+   "nouns": [
+    "xseguir"
+   ],
+   "at": "estrada",
+   "portable": false,
+   "listed": false,
+   "description": "Seguir viagem",
+   "visibleWhen": {
+    "flag": "trouxinha-salva"
+   },
+   "act": "fazer"
+  },
+  "ela": {
+   "name": "a leleka",
+   "label": "a leleka",
+   "nouns": [
+    "xela"
+   ],
+   "at": "rua",
+   "portable": false,
+   "listed": false,
+   "description": "Alta, branca, enfeitada de azul e vermelho. Parece saber para onde está indo. Não sabe, mas o pescoço ajuda."
+  },
+  "ele": {
+   "name": "a maritaca",
+   "label": "a maritaca",
+   "nouns": [
+    "xele"
+   ],
+   "at": "rua",
+   "portable": false,
+   "listed": false,
+   "description": "Verde, baixinho, com duas manchas vermelhas e nenhum casaco. Fala sozinho, em volume de feira, para se esquentar."
+  },
+  "carteiro": {
+   "name": "gente na calçada",
+   "label": "gente na calçada",
+   "nouns": [
+    "xcarteiro"
+   ],
+   "at": "rua",
+   "portable": false,
+   "listed": false,
+   "description": "Guarda-chuvas com pessoas embaixo. Uma delas olha para a cegonha, olha para a maritaca, olha para o relógio e aperta o passo."
+  },
+  "porta-restaurante": {
+   "name": "restaurante",
+   "label": "restaurante",
+   "nouns": [
+    "xportarestaurante"
+   ],
+   "at": "rua",
+   "portable": false,
+   "listed": false,
+   "description": "Uma porta verde, luz amarela e cheiro de comida. O lugar perfeito para dois nervosos."
+  },
+  "entrar": {
+   "name": "Entrar no restaurante",
+   "label": "Entrar no restaurante",
+   "nouns": [
+    "xentrar"
+   ],
+   "at": "rua",
+   "portable": false,
+   "listed": false,
+   "description": "Entrar no restaurante",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "ele-falou"
+     },
+     {
+      "flag": "ela-acenou"
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "w-you": {
+   "name": "YOU",
+   "label": "YOU",
+   "nouns": [
+    "xwyou"
+   ],
+   "at": "restaurante",
+   "portable": false,
+   "listed": false,
+   "description": "Palavra dele. Serve para apontar alguém. Ele tem usado bastante hoje.",
+   "visibleWhen": {
+    "not": {
+     "flag": "aceito"
+    }
+   },
+   "tap": "usar"
+  },
+  "w-cold": {
+   "name": "COLD",
+   "label": "COLD",
+   "nouns": [
+    "xwcold"
+   ],
+   "at": "restaurante",
+   "portable": false,
+   "listed": false,
+   "description": "Palavra dele. A primeira que aprendeu na Irlanda, por necessidade.",
+   "visibleWhen": {
+    "not": {
+     "flag": "aceito"
+    }
+   },
+   "tap": "usar"
+  },
+  "w-walk": {
+   "name": "WALK",
+   "label": "WALK",
+   "nouns": [
+    "xwwalk"
+   ],
+   "at": "restaurante",
+   "portable": false,
+   "listed": false,
+   "description": "Palavra dela. Quem tem essas pernas gosta dessa palavra.",
+   "visibleWhen": {
+    "not": {
+     "flag": "aceito"
+    }
+   },
+   "tap": "usar"
+  },
+  "w-yes": {
+   "name": "YES",
+   "label": "YES",
+   "nouns": [
+    "xwyes"
+   ],
+   "at": "restaurante",
+   "portable": false,
+   "listed": false,
+   "description": "Palavra dela. Pequena, e ela não a gasta à toa.",
+   "visibleWhen": {
+    "not": {
+     "flag": "aceito"
+    }
+   },
+   "tap": "usar"
+  },
+  "vela": {
+   "name": "vela",
+   "label": "vela",
+   "nouns": [
+    "xvela"
+   ],
+   "at": "restaurante",
+   "portable": false,
+   "listed": false,
+   "description": "Acesa pela garçonete, que está torcendo pelos dois de trás do balcão."
+  },
+  "sair-noite": {
+   "name": "Sair para a noite",
+   "label": "Sair para a noite",
+   "nouns": [
+    "xsairnoite"
+   ],
+   "at": "restaurante",
+   "portable": false,
+   "listed": false,
+   "description": "Sair para a noite",
+   "visibleWhen": {
+    "flag": "aceito"
+   },
+   "act": "fazer"
+  },
+  "mais-volta": {
+   "name": "Mais uma volta",
+   "label": "Mais uma volta",
+   "nouns": [
+    "xmaisvolta"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": "Mais uma volta",
+   "visibleWhen": {
+    "not": {
+     "flag": "voltas",
+     "is": 4
+    }
+   },
+   "act": "fazer"
+  },
+  "ir-casa": {
+   "name": "Ir para casa",
+   "label": "Ir para casa",
+   "nouns": [
+    "xircasa"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": "Ir para casa",
+   "visibleWhen": {
+    "not": {
+     "flag": "voltas",
+     "is": 4
+    }
+   },
+   "act": "fazer"
+  },
+  "poste": {
+   "name": "poste",
+   "label": "poste",
+   "nouns": [
+    "xposte"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": "O único aceso. Faz o que pode."
+  },
+  "frio": {
+   "name": "frio",
+   "label": "frio",
+   "nouns": [
+    "xfrio"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": "Quase insuportável. Este “quase” é importante.",
+   "visibleWhen": {
+    "not": {
+     "flag": "voltas",
+     "is": 4
+    }
+   }
+  },
+  "portao": {
+   "name": "portão",
+   "label": "portão",
+   "nouns": [
+    "xportao"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "portao-aberto"
+     },
+     "text": "Aberto, com um arranhão novo no alto."
+    },
+    {
+     "text": "De ferro, alto, fechado. Alguém passou a tranca sem olhar para trás."
+    }
+   ],
+   "visibleWhen": {
+    "flag": "voltas",
+    "is": 4
+   }
+  },
+  "tranca": {
+   "name": "tranca",
+   "label": "tranca",
+   "nouns": [
+    "xtranca"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": "Do lado de fora, no alto. Um bico curto e forte resolvia. Mas teria que estar lá em cima.",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "voltas",
+      "is": 4
+     },
+     {
+      "not": {
+       "flag": "portao-aberto"
+      }
+     }
+    ]
+   }
+  },
+  "pagina-3": {
+   "name": "Virar a página",
+   "label": "Virar a página",
+   "nouns": [
+    "xpagina3"
+   ],
+   "at": "parque",
+   "portable": false,
+   "listed": false,
+   "description": "Virar a página",
+   "visibleWhen": {
+    "flag": "portao-aberto"
+   },
+   "act": "fazer"
+  },
+  "lelekas": {
+   "name": "as outras lelekas",
+   "label": "as outras lelekas",
+   "nouns": [
+    "xlelekas"
+   ],
+   "at": "hostel",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "aprovado"
+     },
+     "text": "Uma delas pisca para ele. Ou é cisco."
+    },
+    {
+     "text": "Uma fileira de bicos compridos. Não são más. Só já viram muita coisa, e cuidam umas das outras."
+    }
+   ]
+  },
+  "flor": {
+   "name": "flor",
+   "label": "flor",
+   "nouns": [
+    "xflor"
+   ],
+   "at": "hostel",
+   "portable": false,
+   "listed": false,
+   "description": "Uma flor, em janeiro. Não pergunte."
+  },
+  "cozinhar": {
+   "name": "Ir para a cozinha dele",
+   "label": "Ir para a cozinha dele",
+   "nouns": [
+    "xcozinhar"
+   ],
+   "at": "hostel",
+   "portable": false,
+   "listed": false,
+   "description": "Ir para a cozinha dele",
+   "visibleWhen": {
+    "flag": "aprovado"
+   },
+   "act": "fazer"
+  },
+  "ingredientes": {
+   "name": "ingredientes",
+   "label": "ingredientes",
+   "nouns": [
+    "xingredientes"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "cortou"
+     },
+     "text": "Cortados e na panela."
+    },
+    {
+     "text": "Tudo inteiro, ainda. Alguém com bico curto e forte precisa tomar uma atitude."
+    }
+   ],
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "outro-dia"
+      }
+     },
+     {
+      "not": {
+       "flag": "jantou"
+      }
+     }
+    ]
+   }
+  },
+  "panela": {
+   "name": "panela",
+   "label": "panela",
+   "nouns": [
+    "xpanela"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "outro-dia"
+     },
+     "text": "Gretchka. Solta, cheirosa, do jeito dela."
+    },
+    {
+     "when": {
+      "flag": "jantou"
+     },
+     "text": "Raspada."
+    },
+    {
+     "when": {
+      "flag": "mexeu"
+     },
+     "text": "Cremoso, no ponto. Os dois fazem de conta que não estão impressionados."
+    },
+    {
+     "text": "Funda como um poço. O que pega no fundo queima."
+    }
+   ]
+  },
+  "forno": {
+   "name": "forno",
+   "label": "forno",
+   "nouns": [
+    "xforno"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "jantou"
+     },
+     "text": "Apagado. Sobrou um pão de queijo. Não vai sobrar por muito tempo."
+    },
+    {
+     "when": {
+      "flag": "pao-no-forno"
+     },
+     "text": "Os pães de queijo incham devagar. É o único relógio da casa que funciona."
+    },
+    {
+     "text": "Quente e vazio. A massa está do lado."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "flag": "outro-dia"
+    }
+   }
+  },
+  "mesa": {
+   "name": "mesa",
+   "label": "mesa",
+   "nouns": [
+    "xmesa"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Dois pratos. Um deles em cima de uma pilha de livros, para ele alcançar.",
+   "visibleWhen": {
+    "all": [
+     {
+      "not": {
+       "flag": "outro-dia"
+      }
+     },
+     {
+      "not": {
+       "flag": "jantou"
+      }
+     }
+    ]
+   }
+  },
+  "janela": {
+   "name": "janela",
+   "label": "janela",
+   "nouns": [
+    "xjanela"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Chuva deitada, morro cinza, um pássaro irlandês com cara de quem escolheu isso.",
+   "visibleWhen": {
+    "not": {
+     "flag": "outro-dia"
+    }
+   }
+  },
+  "relogio": {
+   "name": "relógio",
+   "label": "relógio",
+   "nouns": [
+    "xrelogio"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Sem ponteiros. Ninguém consegue consertar, e ninguém conserta. Está sempre certo, à maneira dele."
+  },
+  "pelmeni": {
+   "name": "pelmeni",
+   "label": "pelmeni",
+   "nouns": [
+    "xpelmeni"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "roubou"
+     },
+     "text": "Há um buraco na terceira fila."
+    },
+    {
+     "text": "Redondinhos, enfarinhados, em filas de sete. Ela contou. Ele não sabe que ela contou."
+    }
+   ],
+   "visibleWhen": {
+    "flag": "outro-dia"
+   }
+  },
+  "tchebureki": {
+   "name": "tchebureki",
+   "label": "tchebureki",
+   "nouns": [
+    "xtchebureki"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Meias-luas douradas, estalando na frigideira. Quentes demais para roubar. Ele já verificou.",
+   "visibleWhen": {
+    "flag": "outro-dia"
+   }
+  },
+  "dicionario": {
+   "name": "dicionário do ninho",
+   "label": "dicionário do ninho",
+   "nouns": [
+    "xdicionario"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "opa-aprendido"
+     },
+     "text": "Um caderninho com a letra dela.\nRUIM: o contrário de bom. Não é o que ela ouviu.\nPOCARAIO: “eu vou castigar”. Não é o que ele ouviu.\nPITASHKA: ela.\nOPA, BÃO?: abre qualquer porta no Brasil."
+    },
+    {
+     "when": {
+      "flag": "respondeu"
+     },
+     "text": "Um caderninho com a letra dela.\nRUIM: o contrário de bom. Não é o que ela ouviu.\nPOCARAIO: “eu vou castigar”. Não é o que ele ouviu.\nPITASHKA: ela."
+    },
+    {
+     "when": {
+      "flag": "poc-entendido"
+     },
+     "text": "Um caderninho com a letra dela.\nRUIM: o contrário de bom. Não é o que ela ouviu.\nPOCARAIO: “eu vou castigar”. Não é o que ele ouviu."
+    },
+    {
+     "text": "Um caderninho com a letra dela.\nRUIM: o contrário de bom. Não é o que ela ouviu."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "any": [
+      {
+       "at": "creditos"
+      },
+      {
+       "at": "montanha"
+      }
+     ]
+    }
+   }
+  },
+  "dia-seguinte": {
+   "name": "Virar a página",
+   "label": "Virar a página",
+   "nouns": [
+    "xdiaseguinte"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Virar a página",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "ruim-entendido"
+     },
+     {
+      "not": {
+       "flag": "outro-dia"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "p-ruim": {
+   "name": "“ruim”",
+   "label": "“ruim”",
+   "nouns": [
+    "xpruim"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "A primeira palavra do dicionário. Parecia palavrão e era só a chuva.",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "outro-dia"
+     },
+     {
+      "flag": "roubou"
+     },
+     {
+      "not": {
+       "flag": "poc-entendido"
+      }
+     }
+    ]
+   },
+   "tap": "usar"
+  },
+  "p-poc": {
+   "name": "“pocaraio”",
+   "label": "“pocaraio”",
+   "nouns": [
+    "xppoc"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Ele ouviu direitinho. Ouviu, e não acredita que saiu daquele bico tão fino.",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "outro-dia"
+     },
+     {
+      "flag": "roubou"
+     },
+     {
+      "not": {
+       "flag": "poc-entendido"
+      }
+     }
+    ]
+   },
+   "tap": "usar"
+  },
+  "sementes": {
+   "name": "sementes",
+   "label": "sementes",
+   "nouns": [
+    "xsementes"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Onze. Ele contou, ela contou, e as contas bateram.",
+   "visibleWhen": {
+    "flag": "no-aberto"
+   }
+  },
+  "responder": {
+   "name": "Responder",
+   "label": "Responder",
+   "nouns": [
+    "xresponder"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Responder",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "no-aberto"
+     },
+     {
+      "not": {
+       "flag": "respondeu"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "subir": {
+   "name": "Subir ao telhado",
+   "label": "Subir ao telhado",
+   "nouns": [
+    "xsubir"
+   ],
+   "at": "cozinha",
+   "portable": false,
+   "listed": false,
+   "description": "Subir ao telhado",
+   "visibleWhen": {
+    "flag": "respondeu"
+   },
+   "act": "fazer"
+  },
+  "musica": {
+   "name": "música",
+   "label": "música",
+   "nouns": [
+    "xmusica"
+   ],
+   "at": "telhado",
+   "portable": false,
+   "listed": false,
+   "description": "É sobre o tempo. Ele diz que nem precisa explicar.",
+   "visibleWhen": {
+    "not": {
+     "flag": "cantaram"
+    }
+   }
+  },
+  "lua": {
+   "name": "lua",
+   "label": "lua",
+   "nouns": [
+    "xlua"
+   ],
+   "at": "telhado",
+   "portable": false,
+   "listed": false,
+   "description": "Redonda e sem ponteiros, como o relógio da cozinha."
+  },
+  "chamines": {
+   "name": "chaminés",
+   "label": "chaminés",
+   "nouns": [
+    "xchamines"
+   ],
+   "at": "telhado",
+   "portable": false,
+   "listed": false,
+   "description": "Boas para apoiar o cotovelo, se alguém ali tivesse cotovelo."
+  },
+  "combinar": {
+   "name": "Combinar a viagem",
+   "label": "Combinar a viagem",
+   "nouns": [
+    "xcombinar"
+   ],
+   "at": "telhado",
+   "portable": false,
+   "listed": false,
+   "description": "Combinar a viagem",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "cantaram"
+     },
+     {
+      "not": {
+       "flag": "opa-aprendido"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "p-opa": {
+   "name": "“Opa, bão?”",
+   "label": "“Opa, bão?”",
+   "nouns": [
+    "xpopa"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "Cumprimento brasileiro, tamanho único. Serve para gente, bicho e situação.",
+   "visibleWhen": {
+    "any": [
+     {
+      "at": "telhado"
+     },
+     {
+      "at": "porteira"
+     }
+    ]
+   }
+  },
+  "pagina-7": {
+   "name": "Virar a página",
+   "label": "Virar a página",
+   "nouns": [
+    "xpagina7"
+   ],
+   "at": "telhado",
+   "portable": false,
+   "listed": false,
+   "description": "Virar a página",
+   "visibleWhen": {
+    "flag": "opa-aprendido"
+   },
+   "act": "fazer"
+  },
+  "bando-porteira": {
+   "name": "bando",
+   "label": "bando",
+   "nouns": [
+    "xbandoporteira"
+   ],
+   "at": "porteira",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "passou"
+     },
+     "text": "Quarenta melhores amigos dela."
+    },
+    {
+     "text": "Tios, primos, vizinhos. A mesma conversa de quando ele partiu, no mesmo ponto."
+    }
+   ]
+  },
+  "porteira-obj": {
+   "name": "porteira",
+   "label": "porteira",
+   "nouns": [
+    "xporteiraobj"
+   ],
+   "at": "porteira",
+   "portable": false,
+   "listed": false,
+   "description": "Sem tranca. O que fecha a passagem são os parentes."
+  },
+  "entrar-quintal": {
+   "name": "Entrar no quintal",
+   "label": "Entrar no quintal",
+   "nouns": [
+    "xentrarquintal"
+   ],
+   "at": "porteira",
+   "portable": false,
+   "listed": false,
+   "description": "Entrar no quintal",
+   "visibleWhen": {
+    "flag": "passou"
+   },
+   "act": "fazer"
+  },
+  "velho": {
+   "name": "o velho",
+   "label": "o velho",
+   "nouns": [
+    "xvelho"
+   ],
+   "at": "quintal",
+   "portable": false,
+   "listed": false,
+   "description": "Um pássaro velho, de sobrancelha branca. Família. Conta histórias como quem serve comida: olhando se todo mundo tem."
+  },
+  "mesa-festa": {
+   "name": "mesa",
+   "label": "mesa",
+   "nouns": [
+    "xmesafesta"
+   ],
+   "at": "quintal",
+   "portable": false,
+   "listed": false,
+   "description": "Pão de queijo, pelmeni, café. Alguém já pôs um dentro do outro para ver o que dava. Deu certo."
+  },
+  "argolas": {
+   "name": "argolas",
+   "label": "argolas",
+   "nouns": [
+    "xargolas"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "Duas, uma presa na outra. Põem-se argolas em cegonha para saber se ela volta. Em maritaca, que se saiba, é a primeira vez.",
+   "visibleWhen": {
+    "any": [
+     {
+      "at": "quintal"
+     },
+     {
+      "at": "arvore"
+     }
+    ]
+   }
+  },
+  "ouvir-velho": {
+   "name": "Ouvir o velho",
+   "label": "Ouvir o velho",
+   "nouns": [
+    "xouvirvelho"
+   ],
+   "at": "quintal",
+   "portable": false,
+   "listed": false,
+   "description": "Ouvir o velho",
+   "visibleWhen": {
+    "not": {
+     "flag": "ouviu-velho"
+    }
+   },
+   "act": "fazer"
+  },
+  "ir-arvore": {
+   "name": "Ir até a árvore",
+   "label": "Ir até a árvore",
+   "nouns": [
+    "xirarvore"
+   ],
+   "at": "quintal",
+   "portable": false,
+   "listed": false,
+   "description": "Ir até a árvore",
+   "visibleWhen": {
+    "all": [
+     {
+      "flag": "ouviu-velho"
+     },
+     {
+      "not": {
+       "flag": "argolas-fora"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "voltar-festa": {
+   "name": "Voltar para a festa",
+   "label": "Voltar para a festa",
+   "nouns": [
+    "xvoltarfesta"
+   ],
+   "at": "arvore",
+   "portable": false,
+   "listed": false,
+   "description": "Voltar para a festa",
+   "visibleWhen": {
+    "flag": "festa"
+   },
+   "act": "fazer"
+  },
+  "pagina-9": {
+   "name": "Virar a página",
+   "label": "Virar a página",
+   "nouns": [
+    "xpagina9"
+   ],
+   "at": "quintal",
+   "portable": false,
+   "listed": false,
+   "description": "Virar a página",
+   "visibleWhen": {
+    "flag": "trocaram"
+   },
+   "act": "fazer"
+  },
+  "olhar-fim": {
+   "name": "Olhar",
+   "label": "Olhar",
+   "nouns": [
+    "xolharfim"
+   ],
+   "at": "creditos",
+   "portable": false,
+   "listed": false,
+   "description": "Olhar",
+   "act": "fazer"
+  },
+  "por-galho": {
+   "name": "Pôr o galho da árvore de lá",
+   "label": "Pôr o galho da árvore de lá",
+   "nouns": [
+    "xporgalho"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Pôr o galho da árvore de lá",
+   "visibleWhen": {
+    "not": {
+     "flag": "pos-galho"
+    }
+   },
+   "act": "fazer"
+  },
+  "por-fio": {
+   "name": "Passar o fio vermelho",
+   "label": "Passar o fio vermelho",
+   "nouns": [
+    "xporfio"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Passar o fio vermelho",
+   "visibleWhen": {
+    "not": {
+     "flag": "pos-fio"
+    }
+   },
+   "act": "fazer"
+  },
+  "por-argolas": {
+   "name": "Pendurar as argolas",
+   "label": "Pendurar as argolas",
+   "nouns": [
+    "xporargolas"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Pendurar as argolas",
+   "visibleWhen": {
+    "not": {
+     "flag": "pos-argolas"
+    }
+   },
+   "act": "fazer"
+  },
+  "por-dicionario": {
+   "name": "Guardar o dicionário",
+   "label": "Guardar o dicionário",
+   "nouns": [
+    "xpordicionario"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Guardar o dicionário",
+   "visibleWhen": {
+    "not": {
+     "flag": "pos-dicionario"
+    }
+   },
+   "act": "fazer"
+  },
+  "plantar": {
+   "name": "Plantar as sementes",
+   "label": "Plantar as sementes",
+   "nouns": [
+    "xplantar"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Plantar as sementes",
+   "visibleWhen": {
+    "not": {
+     "flag": "pos-sementes"
+    }
+   },
+   "act": "fazer"
+  },
+  "sentar": {
+   "name": "Sentar na borda do ninho",
+   "label": "Sentar na borda do ninho",
+   "nouns": [
+    "xsentar"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Sentar na borda do ninho",
+   "visibleWhen": {
+    "all": [
+     {
+      "all": [
+       {
+        "flag": "pos-galho"
+       },
+       {
+        "flag": "pos-fio"
+       },
+       {
+        "flag": "pos-argolas"
+       },
+       {
+        "flag": "pos-dicionario"
+       },
+       {
+        "flag": "pos-sementes"
+       }
+      ]
+     },
+     {
+      "not": {
+       "flag": "nevou"
+      }
+     }
+    ]
+   },
+   "act": "fazer"
+  },
+  "ficar": {
+   "name": "Ficar",
+   "label": "Ficar",
+   "nouns": [
+    "xficar"
+   ],
+   "at": "montanha",
+   "portable": false,
+   "listed": false,
+   "description": "Ficar",
+   "visibleWhen": {
+    "flag": "nevou"
+   },
+   "act": "fazer"
+  }
+ },
+ "rules": [
+  {
+   "id": "r-comecar",
+   "verb": [
+    "fazer"
+   ],
+   "object": "comecar",
+   "text": "",
+   "do": [
+    {
+     "goto": "arvore"
+    }
+   ]
+  },
+  {
+   "id": "coquinho-abre",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "coquinho",
+   "text": "Crac. O coquinho desiste. Você come a parte boa, deixa cair a casca na cabeça de alguém e se sente um pássaro completo, por uns quatro minutos.\n(É assim que se joga: primeiro quem age, depois em quê.)",
+   "when": {
+    "not": {
+     "flag": "coquinho-aberto"
+    }
+   },
+   "else": "Já não tem mais nada aí dentro. Você confere de novo, por garantia.",
+   "do": [
+    {
+     "set": {
+      "coquinho-aberto": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fenda-curta",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "fenda",
+   "text": "Você enfia o bico. Não chega. Tenta de cabeça para baixo. Não chega. Enfia a pata até o ombro e também não chega. O bico é forte, mas é curto, e a coisa brilha lá do fundo com a maior calma.\nFica para outro dia. Tem ficado para outro dia há anos.",
+   "when": {
+    "all": [
+     {
+      "not": {
+       "flag": "festa"
+      }
+     },
+     {
+      "not": {
+       "flag": "fenda-tentada"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "fenda-tentada": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fenda-de-novo",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "fenda",
+   "text": "O bico continua do mesmo tamanho.",
+   "when": {
+    "not": {
+     "flag": "argolas-fora"
+    }
+   }
+  },
+  {
+   "id": "bando-grita",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "bando",
+   "text": "Você entra na conversa. Agora são todos falando e mais um."
+  },
+  {
+   "id": "voo1-voar-norte",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-norte",
+   "text": "Você voa a manhã inteira, com vento nas asas e um plano na cabeça. Pousa cansado, satisfeito, e olha em volta. É a mesma árvore.",
+   "when": {
+    "flag": "voos",
+    "is": 0
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo2-voar-norte",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-norte",
+   "text": "Desta vez você capricha e vai muito mais longe. Passa um rio, passa outro, que por sinal era o mesmo. Pousa. A mesma árvore, o mesmo galho, a mesma conversa pela metade.",
+   "when": {
+    "flag": "voos",
+    "is": 1
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo3-voar-norte",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-norte",
+   "text": "Voou para o norte e chegou à mesma árvore. Voou para o sul e chegou à mesma árvore. Na sua idade, muita gente chama isso de lar. Você chama de segunda-feira.\nFaz tempo que você corre atrás do próprio rabo, e ele, justiça seja feita, corre bem. Só que hoje você olha o horizonte de outro jeito.",
+   "when": {
+    "flag": "voos",
+    "is": 2
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo1-voar-sul",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-sul",
+   "text": "Você voa a manhã inteira, com vento nas asas e um plano na cabeça. Pousa cansado, satisfeito, e olha em volta. É a mesma árvore.",
+   "when": {
+    "flag": "voos",
+    "is": 0
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo2-voar-sul",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-sul",
+   "text": "Desta vez você capricha e vai muito mais longe. Passa um rio, passa outro, que por sinal era o mesmo. Pousa. A mesma árvore, o mesmo galho, a mesma conversa pela metade.",
+   "when": {
+    "flag": "voos",
+    "is": 1
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo3-voar-sul",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-sul",
+   "text": "Voou para o norte e chegou à mesma árvore. Voou para o sul e chegou à mesma árvore. Na sua idade, muita gente chama isso de lar. Você chama de segunda-feira.\nFaz tempo que você corre atrás do próprio rabo, e ele, justiça seja feita, corre bem. Só que hoje você olha o horizonte de outro jeito.",
+   "when": {
+    "flag": "voos",
+    "is": 2
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo1-voar-longe",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-longe",
+   "text": "Você voa a manhã inteira, com vento nas asas e um plano na cabeça. Pousa cansado, satisfeito, e olha em volta. É a mesma árvore.",
+   "when": {
+    "flag": "voos",
+    "is": 0
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo2-voar-longe",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-longe",
+   "text": "Desta vez você capricha e vai muito mais longe. Passa um rio, passa outro, que por sinal era o mesmo. Pousa. A mesma árvore, o mesmo galho, a mesma conversa pela metade.",
+   "when": {
+    "flag": "voos",
+    "is": 1
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "voo3-voar-longe",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-longe",
+   "text": "Voou para o norte e chegou à mesma árvore. Voou para o sul e chegou à mesma árvore. Na sua idade, muita gente chama isso de lar. Você chama de segunda-feira.\nFaz tempo que você corre atrás do próprio rabo, e ele, justiça seja feita, corre bem. Só que hoje você olha o horizonte de outro jeito.",
+   "when": {
+    "flag": "voos",
+    "is": 2
+   },
+   "do": [
+    {
+     "set": {
+      "voos": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "parte",
+   "verb": [
+    "fazer"
+   ],
+   "object": "partir",
+   "text": [
+    {
+     "when": {
+      "flag": "fenda-tentada"
+     },
+     "text": "O bando para de falar. É a primeira vez, e dura pouco, mas você vai se lembrar desse silêncio por muito tempo.\nVai custar caro. Você sabe, eles sabem, ninguém faz a conta em voz alta. Então você abre as asas e, em vez de dar a volta, segue reto."
+    },
+    {
+     "text": "Antes de ir, você tenta alcançar a coisa que brilha na fenda. O bico é curto. Fica aí, então.\nO bando para de falar. É a primeira vez, e dura pouco, mas você vai se lembrar desse silêncio por muito tempo.\nVai custar caro. Você sabe, eles sabem, ninguém faz a conta em voz alta. Então você abre as asas e, em vez de dar a volta, segue reto."
+    }
+   ],
+   "do": [
+    {
+     "set": {
+      "partiu": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "verb": [
+    "fazer"
+   ],
+   "object": "pagina-1",
+   "text": "",
+   "do": [
+    {
+     "goto": "ninho"
+    }
+   ]
+  },
+  {
+   "id": "poe-galho",
+   "verb": [
+    "leleka"
+   ],
+   "object": "galho-ninho",
+   "text": "Você encaixa o galho no lado esquerdo, recua um passo, inclina a cabeça e encaixa de novo, dois dedos mais para dentro. Agora sim.\nTodo inverno, até aquele, tinha tido um fim marcado. As cegonhas sabiam a data de cor.\nEsse chegou fora de hora. Veio com um barulho que não era de vento, e o céu mudou de cor de um lado ao outro. Quando a neve começou a cair dentro do ninho, você entendeu que ele já não era seu.",
+   "do": [
+    {
+     "set": {
+      "galho-posto": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ninho-arruma",
+   "verb": [
+    "leleka"
+   ],
+   "object": "ninho-dela",
+   "text": "Você alisa uma vareta que já estava lisa. É só para encostar nela."
+  },
+  {
+   "id": "girassol-toca",
+   "verb": [
+    "leleka"
+   ],
+   "object": "girassois",
+   "text": [
+    {
+     "when": {
+      "flag": "galho-posto"
+     },
+     "text": "O que coube já está guardado na trouxinha. Você confere mesmo assim."
+    },
+    {
+     "text": "Você bate o bico para os girassóis. Eles balançam, educados."
+    }
+   ]
+  },
+  {
+   "id": "sobe",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voar-embora",
+   "text": "Não havia o que salvar com o bico. Você pegou a trouxinha, amarrada com um fio vermelho, e subiu.\nNo telhado do outro lado do campo, duas cegonhas velhas ficaram, e você voou olhando para trás até não dar mais para vê-las.",
+   "do": [
+    {
+     "set": {
+      "levantou-voo": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "verb": [
+    "fazer"
+   ],
+   "object": "pagina-2",
+   "text": "",
+   "do": [
+    {
+     "goto": "estrada"
+    }
+   ]
+  },
+  {
+   "id": "pega-trouxinha",
+   "verb": [
+    "leleka"
+   ],
+   "object": "trouxinha-longe",
+   "text": "Uma perna, depois a outra, levantando os joelhos como quem atravessa um rio. A neve que cobriria outro bicho, em você, mal passa do joelho. Você apanha a trouxinha, sacode e volta.\nÉ uma vitória pequena, mas é sua.\nO nó, com o gelo, apertou de vez. Você tenta. O bico é comprido, bom para alcançar o fundo das coisas e péssimo para miudezas. O nó nem se mexe. Alguém poderia ajudar, se houvesse alguém, e se você soubesse pedir.",
+   "do": [
+    {
+     "set": {
+      "trouxinha-salva": true,
+      "no-tentado": true
+     }
+    },
+    {
+     "move": {
+      "trouxinha": "@inventario"
+     }
+    }
+   ]
+  },
+  {
+   "id": "no-falha",
+   "verb": [
+    "leleka"
+   ],
+   "object": "trouxinha",
+   "text": "O nó continua fazendo o que os nós fazem.",
+   "when": {
+    "at": "estrada"
+   }
+  },
+  {
+   "id": "segue",
+   "verb": [
+    "fazer"
+   ],
+   "object": "seguir",
+   "text": "",
+   "do": [
+    {
+     "goto": "rua"
+    }
+   ]
+  },
+  {
+   "id": "ele-oi",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "ela",
+   "text": [
+    {
+     "when": {
+      "flag": "ela-acenou"
+     },
+     "text": "— HELLO! — grita a maritaca, do outro lado da rua. Um guarda-chuva cai. A leleka, que já tinha cumprimentado, atravessa sem pressa."
+    },
+    {
+     "text": "— HELLO! — grita a maritaca, do outro lado da rua. Um guarda-chuva cai. A leleka vira o pescoço devagar, por etapas, e procura de onde veio aquilo."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "ele-falou"
+    }
+   },
+   "else": "Mais um HELLO desses e chamam a polícia.",
+   "do": [
+    {
+     "set": {
+      "ele-falou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ela-aceno",
+   "verb": [
+    "leleka"
+   ],
+   "object": "ele",
+   "text": [
+    {
+     "when": {
+      "flag": "ele-falou"
+     },
+     "text": "A leleka bate o bico duas vezes, de leve. Em bico de cegonha, isso é quase um discurso. A maritaca atravessa a rua sem olhar para os lados."
+    },
+    {
+     "text": "A leleka bate o bico duas vezes, de leve. Em bico de cegonha, isso é quase um discurso. Do outro lado, a maritaca para de tremer para prestar atenção."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "ela-acenou"
+    }
+   },
+   "else": "Ela já cumprimentou. Repetir seria se atirar.",
+   "do": [
+    {
+     "set": {
+      "ela-acenou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ele-espelho",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "ele",
+   "text": "A maritaca ajeita as penas. Pioram."
+  },
+  {
+   "id": "ela-espelho",
+   "verb": [
+    "leleka"
+   ],
+   "object": "ela",
+   "text": "A leleka confere as próprias pernas. As duas presentes."
+  },
+  {
+   "id": "rua-dois",
+   "verb": [
+    "juntos"
+   ],
+   "object": [
+    "ela",
+    "ele"
+   ],
+   "text": "Ainda não são “os dois”. Falta um cumprimentar o outro.",
+   "when": {
+    "not": {
+     "all": [
+      {
+       "flag": "ele-falou"
+      },
+      {
+       "flag": "ela-acenou"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rua-porta",
+   "verb": [
+    "maritaca",
+    "leleka",
+    "juntos"
+   ],
+   "object": "porta-restaurante",
+   "text": [
+    {
+     "when": {
+      "not": {
+       "all": [
+        {
+         "flag": "ele-falou"
+        },
+        {
+         "flag": "ela-acenou"
+        }
+       ]
+      }
+     },
+     "text": "Entrar sozinho num restaurante, com essa companhia do outro lado da rua, seria um desperdício."
+    },
+    {
+     "text": "A porta está aberta. É só entrar."
+    }
+   ]
+  },
+  {
+   "id": "entra",
+   "verb": [
+    "fazer"
+   ],
+   "object": "entrar",
+   "text": "",
+   "do": [
+    {
+     "goto": "restaurante"
+    }
+   ]
+  },
+  {
+   "id": "convida",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-you",
+   "text": "A maritaca empurra YOU pela mesa, devagarinho, com a ponta do bico. A leleka encosta WALK do lado, ajeita e olha.\nYOU WALK?\nO convite é dela, com uma palavra dele. Ninguém respira. A garçonete enxuga o mesmo copo pela terceira vez.\nAgora falta a resposta.",
+   "with": "w-walk",
+   "when": {
+    "not": {
+     "flag": "convite"
+    }
+   },
+   "else": "O convite já está feito. Repetir seria afobação. Falta responder.",
+   "do": [
+    {
+     "set": {
+      "convite": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "responde",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-yes",
+   "text": "A maritaca procura no bolso e só encontra COLD. É verdade, mas não é resposta. Então pega emprestado o YES dela, põe os dois lado a lado e empurra tudo de volta.\nYES. COLD.\nSim, e está frio, e sim. A resposta é dele, com uma palavra dela, e foi a frase mais bonita que alguém disse em inglês naquela noite.",
+   "with": "w-cold",
+   "when": {
+    "flag": "convite"
+   },
+   "else": "COLD, YES. Os dois concordam que está frio. Silêncio. O assunto acabou.",
+   "do": [
+    {
+     "set": {
+      "aceito": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "j-you-cold",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-you",
+   "text": [
+    {
+     "when": {
+      "flag": "convite"
+     },
+     "text": "YOU COLD? Ela confirma que está. Ele continua devendo uma resposta."
+    },
+    {
+     "text": "YOU COLD? A leleka verifica se está. Está."
+    }
+   ],
+   "with": "w-cold"
+  },
+  {
+   "id": "j-you-yes",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-you",
+   "text": [
+    {
+     "when": {
+      "flag": "convite"
+     },
+     "text": "YES, YOU! Animador, mas ela perguntou uma coisa específica. E lá fora, como é que está mesmo?"
+    },
+    {
+     "text": "YES, YOU! Os dois apontam um para o outro, muito satisfeitos. Não quer dizer nada. Repetem."
+    }
+   ],
+   "with": "w-yes"
+  },
+  {
+   "id": "j-walk-yes",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-walk",
+   "text": [
+    {
+     "when": {
+      "flag": "convite"
+     },
+     "text": "WALK, YES! É quase uma resposta, só que as duas palavras são dela. Ele precisa pôr alguma coisa do próprio bolso."
+    },
+    {
+     "text": "WALK, YES. Ela gosta de andar, isso ficou claro. Falta dizer com quem."
+    }
+   ],
+   "with": "w-yes"
+  },
+  {
+   "id": "j-walk-cold",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-walk",
+   "text": [
+    {
+     "when": {
+      "flag": "convite"
+     },
+     "text": "WALK COLD. Isso é a previsão do tempo, e bastante exata. Mas ela queria um sim."
+    },
+    {
+     "text": "WALK COLD. Soa como o nome de uma banda triste."
+    }
+   ],
+   "with": "w-cold"
+  },
+  {
+   "id": "so-w-you",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-you",
+   "text": "YOU. Ele aponta para ela. Ela aponta para ele. Empate.",
+   "when": {
+    "flag": "festa"
+   },
+   "else": "YOU. Ele aponta para ela. Ela aponta para ele. Empate."
+  },
+  {
+   "id": "so-w-cold",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-cold",
+   "text": "COLD. A vela concorda.",
+   "when": {
+    "flag": "festa"
+   },
+   "else": "COLD. A vela concorda."
+  },
+  {
+   "id": "so-w-walk",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-walk",
+   "text": "WALK. A maritaca olha para as próprias pernas. Têm quatro centímetros.",
+   "when": {
+    "flag": "festa"
+   },
+   "else": "WALK. A maritaca olha para as próprias pernas. Têm quatro centímetros."
+  },
+  {
+   "id": "so-w-yes",
+   "verb": [
+    "usar"
+   ],
+   "object": "w-yes",
+   "text": "YES. Entusiasmo geral, sem objeto definido.",
+   "when": {
+    "flag": "festa"
+   },
+   "else": "YES. Entusiasmo geral, sem objeto definido."
+  },
+  {
+   "id": "sai-noite",
+   "verb": [
+    "fazer"
+   ],
+   "object": "sair-noite",
+   "text": "",
+   "do": [
+    {
+     "goto": "parque"
+    }
+   ]
+  },
+  {
+   "id": "volta-1",
+   "verb": [
+    "fazer"
+   ],
+   "object": "mais-volta",
+   "text": "A primeira volta é para esquentar. Não esquenta. Ele conta de uma terra onde janeiro é verão e as mangas caem sozinhas. Ela acha que entendeu mal. Pede para repetir. Ele repete com as asas.\nEla pergunta por que alguém sairia de um lugar onde a fruta vem até você. Ele demora a responder, o que nele é raro, e explica com o caminho: aponta a curva, aponta a outra curva, aponta o ponto de onde tinham saído. Ela entende. Continuam andando em círculos, mas agora a dois, e fica diferente.",
+   "when": {
+    "flag": "voltas",
+    "is": 0
+   },
+   "do": [
+    {
+     "set": {
+      "voltas": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "volta-2",
+   "verb": [
+    "fazer"
+   ],
+   "object": "mais-volta",
+   "text": "Na segunda volta é ela quem conta. De girassóis mais altos que gente, e de como se arruma um ninho para durar. Faltam palavras, e ela desenha com o bico na geada. Ele olha o desenho muito tempo. Não comenta, o que nele é um acontecimento.\nNo fim do desenho há um telhado, do outro lado de um campo. Ela não explica o telhado. Ele repara que ela olha para ele toda vez que o caminho vira para o leste.",
+   "when": {
+    "flag": "voltas",
+    "is": 1
+   },
+   "do": [
+    {
+     "set": {
+      "voltas": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "volta-3",
+   "verb": [
+    "fazer"
+   ],
+   "object": "mais-volta",
+   "text": "A terceira volta foi igual à segunda, só que mais devagar. A leleka podia jurar que não sentia mais os pés. A maritaca disse uma coisa em inglês que não existia em inglês. Fazia três graus, talvez menos. Nenhum dos dois mencionou a hora.\nEla abriu um pouco a asa, como quem não quer nada. Ele passou a andar do lado de dentro.",
+   "when": {
+    "flag": "voltas",
+    "is": 2
+   },
+   "do": [
+    {
+     "set": {
+      "voltas": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "volta-4",
+   "verb": [
+    "fazer"
+   ],
+   "object": "mais-volta",
+   "text": "Na quarta volta as janelas em redor já estavam apagadas, e os dois continuavam falando. De quê, nenhum saberia dizer depois. De tudo. De sopa, de mar, de quem ronca. A certa altura ela riu, batendo o bico, e o som correu pelo parque inteiro como alguém aplaudindo.\nQuando chegaram ao portão, ele estava trancado.",
+   "when": {
+    "flag": "voltas",
+    "is": 3
+   },
+   "do": [
+    {
+     "set": {
+      "voltas": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "casa-nao",
+   "verb": [
+    "fazer"
+   ],
+   "object": "ir-casa",
+   "text": [
+    {
+     "when": {
+      "flag": "voltas",
+      "is": 0
+     },
+     "text": "Ainda é cedo. Não é, mas ainda é."
+    },
+    {
+     "when": {
+      "flag": "voltas",
+      "is": 1
+     },
+     "text": "Ela diz que o caminho de casa passa pelo outro lado do parque. Não passa."
+    },
+    {
+     "when": {
+      "flag": "voltas",
+      "is": 2
+     },
+     "text": "Ele jura que esqueceu alguma coisa lá no banco. Os dois vão ver. Não era nada."
+    },
+    {
+     "text": "Os dois param. Os dois dizem “então...”. Os dois recomeçam a andar."
+    }
+   ]
+  },
+  {
+   "id": "frio-m",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "frio",
+   "text": "A maritaca xinga o frio em português. O frio não fala português."
+  },
+  {
+   "id": "frio-l",
+   "verb": [
+    "leleka"
+   ],
+   "object": "frio",
+   "text": "A leleka diz que já viu frio pior. É verdade, e não ajuda."
+  },
+  {
+   "id": "frio-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": "frio",
+   "text": "A dois, ele cai para “bastante”."
+  },
+  {
+   "id": "portao-so-ele",
+   "verb": [
+    "maritaca"
+   ],
+   "object": [
+    "tranca",
+    "portao"
+   ],
+   "text": "A maritaca passa pela grade sem dificuldade e olha para cima. A tranca está a três cegonhas de altura. Ele pula. Pula de novo. Volta para dentro, porque lá fora não tinha com quem conversar.",
+   "when": {
+    "not": {
+     "flag": "portao-aberto"
+    }
+   },
+   "else": "Já está aberto."
+  },
+  {
+   "id": "portao-so-ela",
+   "verb": [
+    "leleka"
+   ],
+   "object": [
+    "tranca",
+    "portao"
+   ],
+   "text": "A leleka estica o pescoço até o alto e enfia o bico na grade. Quase alcança. O bico escorrega, fino demais, e ela fica presa um instante. Faz de conta que era alongamento.",
+   "when": {
+    "not": {
+     "flag": "portao-aberto"
+    }
+   },
+   "else": "Já está aberto."
+  },
+  {
+   "id": "portao-abre",
+   "verb": [
+    "juntos"
+   ],
+   "object": [
+    "tranca",
+    "portao"
+   ],
+   "text": "A leleka abaixa a cabeça. A maritaca olha para a cabeça, olha para ela, pede licença em três línguas e sobe. Ela se levanta inteira, com ele em cima.\nLá do alto, ele se pendura de cabeça para baixo, passa meio corpo pela grade e morde a tranca. Clac.\nÉ a primeira coisa que os dois fazem juntos. Ficou meio ridículo. Os dois acham que ficou ótimo.",
+   "when": {
+    "not": {
+     "flag": "portao-aberto"
+    }
+   },
+   "else": "Já está aberto.",
+   "do": [
+    {
+     "set": {
+      "portao-aberto": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "verb": [
+    "fazer"
+   ],
+   "object": "pagina-3",
+   "text": "",
+   "do": [
+    {
+     "goto": "hostel"
+    }
+   ]
+  },
+  {
+   "id": "hostel-ele",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "lelekas",
+   "text": "A maritaca abre o bico para se apresentar. Nada. Ele, que nunca ficou sem assunto na vida, fica. Levanta a flor um pouco mais.",
+   "when": {
+    "not": {
+     "flag": "aprovado"
+    }
+   },
+   "else": "Ele já passou. Melhor não reabrir o processo.",
+   "do": [
+    {
+     "set": {
+      "ele-mudo": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "hostel-flor",
+   "verb": [
+    "maritaca",
+    "juntos"
+   ],
+   "object": "flor",
+   "text": "A flor treme. Pode ser o vento."
+  },
+  {
+   "id": "hostel-flor-l",
+   "verb": [
+    "leleka"
+   ],
+   "object": "flor",
+   "text": "Ela aceita a flor com a ponta do bico, com um cuidado enorme, e a devolve para ele segurar. A flor é dela, mas quem carrega é ele."
+  },
+  {
+   "id": "hostel-ela",
+   "verb": [
+    "leleka"
+   ],
+   "object": "lelekas",
+   "text": [
+    {
+     "when": {
+      "flag": "ele-mudo"
+     },
+     "text": "Ela chega por trás da fileira e bate o bico três vezes, curto. As outras se entreolham, olham de novo para ele, para a flor, para o tamanho dele, e abrem caminho. Ele não sabe o que ela disse. Nunca vai saber."
+    },
+    {
+     "text": "Ela bate o bico três vezes, curto, antes que ele tente explicar alguma coisa. As outras se entreolham, olham de novo para ele, para a flor, e abrem caminho. Ele não sabe o que ela disse. Nunca vai saber."
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "aprovado"
+    }
+   },
+   "else": "Já está resolvido.",
+   "do": [
+    {
+     "set": {
+      "aprovado": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "hostel-dois",
+   "verb": [
+    "juntos"
+   ],
+   "object": "lelekas",
+   "text": "Juntos ainda não. Primeiro alguém precisa falar por ele.",
+   "when": {
+    "not": {
+     "flag": "aprovado"
+    }
+   }
+  },
+  {
+   "id": "p4",
+   "verb": [
+    "fazer"
+   ],
+   "object": "cozinhar",
+   "text": "",
+   "do": [
+    {
+     "goto": "cozinha"
+    }
+   ]
+  },
+  {
+   "id": "relogio-x",
+   "verb": [
+    "maritaca",
+    "leleka",
+    "juntos"
+   ],
+   "object": "relogio",
+   "text": "Tentam. Discutem. Decidem que a hora é essa mesmo."
+  },
+  {
+   "id": "corta",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "ingredientes",
+   "text": "Crac, crac, crac. A maritaca corta tudo num minuto, metade em cubos e metade em entusiasmo, e joga na panela. O molho começa a borbulhar lá no fundo, onde ele não enxerga.",
+   "when": {
+    "not": {
+     "flag": "cortou"
+    }
+   },
+   "else": "Já está tudo na panela.",
+   "do": [
+    {
+     "set": {
+      "cortou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "corta-l",
+   "verb": [
+    "leleka",
+    "juntos"
+   ],
+   "object": "ingredientes",
+   "text": "Ela pega um cogumelo com a ponta do bico, muito delicada, e olha para o resto. Desse jeito, jantam na quinta-feira.",
+   "when": {
+    "not": {
+     "flag": "cortou"
+    }
+   }
+  },
+  {
+   "id": "mexe",
+   "verb": [
+    "leleka"
+   ],
+   "object": "panela",
+   "text": "A leleka segura a colher no bico, desce o pescoço panela adentro e mexe lá no fundo, em círculos lentos. O cheiro muda de ideia e fica maravilhoso. Ela não diz que na terra dela se faz de outro jeito. Só pensa alto, com as sobrancelhas.",
+   "when": {
+    "all": [
+     {
+      "not": {
+       "flag": "outro-dia"
+      }
+     },
+     {
+      "flag": "cortou"
+     },
+     {
+      "not": {
+       "flag": "mexeu"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "mexeu": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "mexe-nada",
+   "verb": [
+    "leleka"
+   ],
+   "object": "panela",
+   "text": [
+    {
+     "when": {
+      "flag": "outro-dia"
+     },
+     "text": "Ela mexe a gretchka uma vez, sem olhar. Está perfeita."
+    },
+    {
+     "when": {
+      "flag": "jantou"
+     },
+     "text": "Não sobrou nada para mexer."
+    },
+    {
+     "when": {
+      "flag": "mexeu"
+     },
+     "text": "Está no ponto. Mexer mais é vaidade."
+    },
+    {
+     "text": "A panela ainda está vazia. Falta cortar tudo."
+    }
+   ]
+  },
+  {
+   "id": "mexe-m",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "panela",
+   "text": [
+    {
+     "when": {
+      "flag": "outro-dia"
+     },
+     "text": "Ele levanta a tampa. Ela abaixa a tampa. Ninguém diz nada."
+    },
+    {
+     "when": {
+      "flag": "jantou"
+     },
+     "text": "Ele entra na panela para conferir. Sai limpo, e ela também."
+    },
+    {
+     "when": {
+      "flag": "mexeu"
+     },
+     "text": "Ele prova. Fecha os olhos. Prova de novo, por rigor científico."
+    },
+    {
+     "text": "Ele se debruça na borda para alcançar o fundo, escorrega e é resgatado pelo rabo. O bico é forte, mas é curto."
+    }
+   ]
+  },
+  {
+   "id": "assa",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "forno",
+   "text": "Ele enrola as bolinhas, conta, enfileira e fecha o forno. Os pães de queijo começam a crescer. Quando crescerem, está na hora, e isso dispensa relógio.",
+   "when": {
+    "not": {
+     "flag": "pao-no-forno"
+    }
+   },
+   "else": "Já foram. Abrir o forno agora não ajuda ninguém.",
+   "do": [
+    {
+     "set": {
+      "pao-no-forno": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "assa-l",
+   "verb": [
+    "leleka",
+    "juntos"
+   ],
+   "object": "forno",
+   "text": "Ela aproxima o bico da massa, desconfiada. Queijo dentro do pão? Deixa isso com ele.",
+   "when": {
+    "not": {
+     "flag": "pao-no-forno"
+    }
+   }
+  },
+  {
+   "id": "janta",
+   "verb": [
+    "juntos"
+   ],
+   "object": "mesa",
+   "text": "Jantam. O strogonoff ficou ótimo. O pão de queijo ficou ótimo. Ela come o primeiro devagar, por educação, o segundo por curiosidade e o quarto sem explicação.\nLá fora continua chovendo. Os dois olham para a janela, felizes, e ficam sem assunto por um instante.",
+   "when": {
+    "all": [
+     {
+      "flag": "mexeu"
+     },
+     {
+      "flag": "pao-no-forno"
+     }
+    ]
+   },
+   "else": [
+    {
+     "when": {
+      "not": {
+       "flag": "cortou"
+      }
+     },
+     "text": "Mesa posta, panela vazia. Primeiro é preciso cozinhar."
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "mexeu"
+      }
+     },
+     "text": "O molho está pegando no fundo da panela. Alguém precisa alcançar lá embaixo."
+    },
+    {
+     "text": "Falta o pão de queijo. Sem ele, a maritaca se recusa a chamar isto de jantar."
+    }
+   ],
+   "do": [
+    {
+     "set": {
+      "jantou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "janta-um",
+   "verb": [
+    "maritaca",
+    "leleka"
+   ],
+   "object": "mesa",
+   "text": "Jantar é coisa para os dois."
+  },
+  {
+   "id": "ruim-diz",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "janela",
+   "text": "A maritaca vai até a janela, olha aquela chuva deitada e resume a situação, alto, com gosto:\n— RUIM!\nA leleka larga o garfo. Ouviu outra coisa. Em russo, aquilo é o tipo de palavra que não se diz num segundo encontro, e muito menos com esse sorriso.",
+   "when": {
+    "all": [
+     {
+      "flag": "jantou"
+     },
+     {
+      "not": {
+       "flag": "ruim-dito"
+      }
+     },
+     {
+      "not": {
+       "flag": "outro-dia"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "ruim-dito": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruim-repete",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "janela",
+   "text": [
+    {
+     "when": {
+      "not": {
+       "flag": "jantou"
+      }
+     },
+     "text": "Agora não. As patas estão com farinha, e a panela, no fogo."
+    },
+    {
+     "when": {
+      "flag": "ruim-entendido"
+     },
+     "text": "— Pohano! — grita ele para a chuva, exibindo-se."
+    },
+    {
+     "text": "— RUIM! RUIM! — explica a maritaca, mais alto, para ajudar. Não ajuda. Ela já está olhando para a porta."
+    }
+   ]
+  },
+  {
+   "id": "ruim-l",
+   "verb": [
+    "leleka"
+   ],
+   "object": "janela",
+   "text": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ruim-dito"
+       },
+       {
+        "not": {
+         "flag": "ruim-entendido"
+        }
+       }
+      ]
+     },
+     "text": "Sozinha ela não vai até a janela. Está ofendida, sentada, muito reta. Alguém precisa levá-la até lá."
+    },
+    {
+     "text": "Chove. Ela já viu coisa pior e já viu coisa melhor."
+    }
+   ]
+  },
+  {
+   "id": "ruim-aprende",
+   "verb": [
+    "juntos"
+   ],
+   "object": "janela",
+   "text": "Ele a leva pela ponta da asa até a janela e aponta. A chuva. O morro. O pássaro encharcado.\n— Ruim — diz, baixinho desta vez, e faz uma careta.\nEla olha a chuva. Olha a careta. E entende, e bate o bico de tanto rir.\n— Pohano — ensina ela, apontando para a mesma chuva.\n— Pohano — repete ele, que repete tudo.\nEla pega um caderninho e anota a primeira linha. Vai ser útil.",
+   "when": {
+    "all": [
+     {
+      "flag": "ruim-dito"
+     },
+     {
+      "not": {
+       "flag": "ruim-entendido"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "ruim-entendido": true
+     }
+    },
+    {
+     "move": {
+      "dicionario": "@inventario"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruim-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": "janela",
+   "text": "Olham a chuva juntos. É melhor assim."
+  },
+  {
+   "id": "p5",
+   "verb": [
+    "fazer"
+   ],
+   "object": "dia-seguinte",
+   "text": "",
+   "do": [
+    {
+     "set": {
+      "outro-dia": true
+     }
+    },
+    {
+     "goto": "cozinha"
+    }
+   ]
+  },
+  {
+   "id": "rouba",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "pelmeni",
+   "text": "A maritaca estica a pata, como quem se espreguiça, e um pelmeni some da terceira fila.\n— Pocaraio! — diz a leleka, com a colher no ar.\nA maritaca parou com o pelmeni no meio do caminho. Aquilo tinha saído daquele bico. Daquele bico tão fino. No Brasil, por bem menos que isso, mãe lava boca de filho com sabão.\nEle está chocado. Chocado como ela ficou com o “ruim”, e olhe que aquilo foi sério.",
+   "when": {
+    "not": {
+     "flag": "roubou"
+    }
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "poc-entendido"
+     },
+     "text": "Agora ele pede. Ela dá dois."
+    },
+    {
+     "text": "Ele nem se mexe. Ainda está ouvindo o eco."
+    }
+   ],
+   "do": [
+    {
+     "set": {
+      "roubou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "pelmeni-l",
+   "verb": [
+    "leleka"
+   ],
+   "object": "pelmeni",
+   "text": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "outro-dia"
+       },
+       {
+        "flag": "roubou"
+       },
+       {
+        "not": {
+         "flag": "poc-entendido"
+        }
+       }
+      ]
+     },
+     "text": "Ela conta a terceira fila e repete a palavra, para não restar dúvida. Ele tapa os ouvidos."
+    },
+    {
+     "text": "Ela fecha mais um, com três dobras iguais, sem olhar."
+    }
+   ]
+  },
+  {
+   "id": "pelmeni-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": "pelmeni",
+   "text": [
+    {
+     "when": {
+      "flag": "poc-entendido"
+     },
+     "text": "Ela ensina a dobra. O dele parece um chapéu. Ela o cozinha assim mesmo."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "outro-dia"
+       },
+       {
+        "flag": "roubou"
+       },
+       {
+        "not": {
+         "flag": "poc-entendido"
+        }
+       }
+      ]
+     },
+     "text": "Ninguém vai fechar pelmeni enquanto houver um mal-entendido na mesa."
+    },
+    {
+     "text": "Ela diz que não precisa de ajuda. Ele continua olhando para a terceira fila."
+    }
+   ]
+  },
+  {
+   "id": "tcheb",
+   "verb": [
+    "maritaca",
+    "leleka",
+    "juntos"
+   ],
+   "object": "tchebureki",
+   "text": "Queima o bico. Mais cinco minutos."
+  },
+  {
+   "id": "poc-aprende",
+   "verb": [
+    "usar"
+   ],
+   "object": "p-poc",
+   "text": "A maritaca respira. Lembra-se da chuva, do garfo caído, da cara dela. “Ruim” também parecia palavrão, e não era.\nEntão, em vez de se ofender, ele pergunta. Aponta para o próprio ouvido, repete a palavra baixinho, com vergonha, e faz cara de interrogação.\nA leleka entende onde ele foi parar e quase derruba a panela de tanto bater o bico. Depois explica, com a colher de pau: pelmeni roubado, colher, asa atrás das costas. Eu vou castigar. Só isso.\nEle larga o pelmeni. Ela anota no caderninho. E o castigo é sentar e aprender a dobrar.",
+   "with": "p-ruim",
+   "do": [
+    {
+     "set": {
+      "poc-entendido": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "so-p-poc",
+   "verb": [
+    "usar"
+   ],
+   "object": "p-poc",
+   "text": "Sozinha, a palavra só assusta. Talvez ao lado de outra que já assustou.",
+   "when": {
+    "flag": "festa"
+   },
+   "else": "Sozinha, a palavra só assusta. Talvez ao lado de outra que já assustou."
+  },
+  {
+   "id": "so-p-ruim",
+   "verb": [
+    "usar"
+   ],
+   "object": "p-ruim",
+   "text": "Sozinha, a palavra só assusta. Talvez ao lado de outra que já assustou.",
+   "when": {
+    "flag": "festa"
+   },
+   "else": "Sozinha, a palavra só assusta. Talvez ao lado de outra que já assustou."
+  },
+  {
+   "id": "pede",
+   "verb": [
+    "leleka"
+   ],
+   "object": "trouxinha",
+   "text": "A leleka olha para a trouxinha. Olha para o bico dele, que abre coquinho, corta cebola e solta tranca de portão. Abre o próprio bico, fecha, arruma uma colher que já estava arrumada.\nEla atravessou metade do mundo sem pedir nada a ninguém.\nEmpurra a trouxinha pela mesa, até a frente dele, e não diz nada. É assim que ela pede.",
+   "when": {
+    "all": [
+     {
+      "flag": "poc-entendido"
+     },
+     {
+      "not": {
+       "flag": "pediu"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "pediu": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "pede-antes",
+   "verb": [
+    "leleka"
+   ],
+   "object": "trouxinha",
+   "text": [
+    {
+     "when": {
+      "flag": "pediu"
+     },
+     "text": "Está na frente dele. Ela olha para o outro lado, para não apressar."
+    },
+    {
+     "text": "Ela puxa a trouxinha um pouco mais para perto. Um dia, talvez."
+    }
+   ]
+  },
+  {
+   "id": "desata",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "trouxinha",
+   "text": "Um nó é um coquinho com paciência. A maritaca vira a cabeça para um lado, para o outro, acha a ponta e puxa. O fio vermelho cede, inteirinho.\nDentro do pano há sementes de girassol. São de casa. São, por infelicidade, a comida favorita da maritaca.\nA maritaca olha para as sementes. As sementes olham para a maritaca. É o momento de maior caráter de toda a sua vida.\nEle não come nenhuma. Põe uma por uma em fila, na mesa, e conta em voz alta, para ela conferir. Depois endireita o corpo, todo seguro, e a chama pelo nome que passou a semana treinando:\n— Pitashka.",
+   "when": {
+    "flag": "pediu"
+   },
+   "else": "A trouxinha é dela. Ele não encosta sem ser convidado.",
+   "do": [
+    {
+     "set": {
+      "no-aberto": true
+     }
+    },
+    {
+     "move": {
+      "trouxinha": "@nenhum"
+     }
+    }
+   ]
+  },
+  {
+   "id": "desata-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": "trouxinha",
+   "text": "Quatro patas num nó só apertam mais."
+  },
+  {
+   "id": "sementes-m",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "sementes",
+   "text": "Não. Ele senta em cima das próprias patas."
+  },
+  {
+   "id": "sementes-l",
+   "verb": [
+    "leleka",
+    "juntos"
+   ],
+   "object": "sementes",
+   "text": "Ela as embrulha de novo no pano e, desta vez, em lugar do nó, dá um laço. Laço, os dois sabem desfazer."
+  },
+  {
+   "id": "responde-nome",
+   "verb": [
+    "fazer"
+   ],
+   "object": "responder",
+   "text": "Ela fica um instante parada, com a cabeça de lado. Depois bate o bico, uma vez, bem de leve.\nAcertei, pensa a maritaca, e estufa o peito ainda mais. De primeira, e sem sotaque nenhum.\nEla anota alguma coisa no caderninho e não mostra. Dali em diante, quando alguém dizia Pitashka, era ela.",
+   "do": [
+    {
+     "set": {
+      "respondeu": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "verb": [
+    "fazer"
+   ],
+   "object": "subir",
+   "text": "",
+   "do": [
+    {
+     "goto": "telhado"
+    }
+   ]
+  },
+  {
+   "id": "bate",
+   "verb": [
+    "leleka"
+   ],
+   "object": "musica",
+   "text": "A leleka joga a cabeça para trás e bate o bico. Toc, toc-toc. Toc, toc-toc. Firme como chuva em telhado. Ainda falta muito para ser música, mas uma música já teria onde pousar.",
+   "when": {
+    "not": {
+     "flag": "batida"
+    }
+   },
+   "else": "Ela já está marcando o tempo. Falta quem cante.",
+   "do": [
+    {
+     "set": {
+      "batida": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "canta",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "musica",
+   "text": "Ele escuta duas voltas. Na terceira, entra.\nE entra no lugar certo, pela primeira vez na vida, porque alguém guardou o lugar. A voz dele sobe, o bico dela segura, e por cima dos telhados as duas coisas se trançam.\nLá embaixo, na cozinha, o relógio sem ponteiros continua sem ponteiros. Ninguém tem pressa.\nQuando acaba, uma janela se abre e alguém aplaude. Ou reclama. Na Irlanda é difícil saber.",
+   "when": {
+    "flag": "batida"
+   },
+   "else": "Ele abre o peito e canta. A letra vai na frente, a melodia vem atrás, e as duas não se falam. Falta alguém marcando o tempo.",
+   "do": [
+    {
+     "set": {
+      "cantaram": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "canta-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": "musica",
+   "text": "Os dois começam ao mesmo tempo, cada um de um lado, e se atropelam no meio. Alguém tem que dar o tempo primeiro."
+  },
+  {
+   "id": "combina",
+   "verb": [
+    "fazer"
+   ],
+   "object": "combinar",
+   "text": "— Brasil — diz ele. — Outubro. Família. Todos.\nEla pergunta quantos. Ele abre as asas, o máximo que dá, e pede desculpas.\nEntão ela quer saber como se cumprimenta tanta gente. Ele pensa muito e resume a sabedoria de um povo inteiro em duas palavras:\n— Opa, bão?\nEla treina a noite toda. Diz para a lua, para as chaminés, para um gato. Fica tão bom que ele se arrepia. Vai para o dicionário.",
+   "do": [
+    {
+     "set": {
+      "opa-aprendido": true
+     }
+    },
+    {
+     "move": {
+      "p-opa": "@inventario"
+     }
+    }
+   ]
+  },
+  {
+   "id": "opa-telhado",
+   "verb": [
+    "leleka",
+    "juntos"
+   ],
+   "object": "p-opa",
+   "text": "— Opa, bão? — diz ela para a lua. A lua, lisonjeada, continua cheia.",
+   "when": {
+    "at": "telhado"
+   }
+  },
+  {
+   "id": "opa-telhado-m",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "p-opa",
+   "text": "Ele diz, ela repete. O dela já está melhor.",
+   "when": {
+    "at": "telhado"
+   }
+  },
+  {
+   "id": "p7",
+   "verb": [
+    "fazer"
+   ],
+   "object": "pagina-7",
+   "text": "",
+   "do": [
+    {
+     "goto": "porteira"
+    }
+   ]
+  },
+  {
+   "id": "bando-m",
+   "verb": [
+    "maritaca"
+   ],
+   "object": [
+    "bando-porteira",
+    "porteira-obj"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "passou"
+     },
+     "text": "Ele abraça todo mundo de novo."
+    },
+    {
+     "text": "A maritaca explica. Explica a Irlanda, o frio, o strogonoff, tudo junto e aos gritos. O bando responde aos gritos. Agora são quarenta e um."
+    }
+   ]
+  },
+  {
+   "id": "bando-l",
+   "verb": [
+    "leleka"
+   ],
+   "object": [
+    "bando-porteira",
+    "porteira-obj"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "passou"
+     },
+     "text": "Ela já é da casa."
+    },
+    {
+     "text": "Ela bate o bico, educada. O bando acha o som interessantíssimo e tenta imitar, todos ao mesmo tempo. Piorou. Ela vai precisar falar a língua deles."
+    }
+   ]
+  },
+  {
+   "id": "bando-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": [
+    "bando-porteira",
+    "porteira-obj"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "passou"
+     },
+     "text": "A foto sai tremida, com quarenta bicos na frente."
+    },
+    {
+     "text": "Os dois avançam de asas dadas. O bando faz “oooh” e não sai do lugar."
+    }
+   ]
+  },
+  {
+   "id": "opa-l",
+   "verb": [
+    "leleka"
+   ],
+   "object": "p-opa",
+   "text": "A leleka dá um passo à frente, levanta o pescoço inteiro, espera uma brecha que não vem, e diz assim mesmo:\n— Opa, bão?\nFez-se um silêncio que aquele bando não fazia desde o eclipse.\nUma casca de coquinho caiu no chão, e todo mundo ouviu. Então a mais velha se inclina para a do lado e declara, comovida:\n— É da família.\nDepois ofereceram café.",
+   "when": {
+    "all": [
+     {
+      "at": "porteira"
+     },
+     {
+      "not": {
+       "flag": "passou"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "passou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "opa-l2",
+   "verb": [
+    "leleka"
+   ],
+   "object": "p-opa",
+   "text": "— Opa, bão? — repete ela, por prazer. Quarenta vozes respondem: — Bão!",
+   "when": {
+    "at": "porteira"
+   }
+  },
+  {
+   "id": "opa-m",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "p-opa",
+   "text": "— Opa, bão? — diz a maritaca. — Bão — respondem quarenta, e continuam a conversa. Vindo dele, ninguém nem repara. Tem que sair de outro bico.",
+   "when": {
+    "at": "porteira"
+   }
+  },
+  {
+   "id": "opa-j",
+   "verb": [
+    "juntos"
+   ],
+   "object": "p-opa",
+   "text": "Se os dois disserem juntos, só vão ouvir o dele. Melhor ela sozinha.",
+   "when": {
+    "at": "porteira"
+   }
+  },
+  {
+   "id": "p8",
+   "verb": [
+    "fazer"
+   ],
+   "object": "entrar-quintal",
+   "text": "",
+   "do": [
+    {
+     "set": {
+      "festa": true
+     }
+    },
+    {
+     "goto": "quintal"
+    }
+   ]
+  },
+  {
+   "id": "ouve",
+   "verb": [
+    "fazer"
+   ],
+   "object": "ouvir-velho",
+   "text": "O quintal se cala, aos poucos, do fundo para a frente.\nO velho conta de duas aves que partiram de seus ninhos e voaram para longe, cada qual com seus motivos e pagando seus preços, até um território novo e desconhecido para as duas. Conta sem pressa. Conta olhando para eles.\nA maritaca, que já ouviu mil histórias e interrompeu todas, não interrompe. A leleka não entende todas as palavras, e entende a história.\nNo fim, o velho para no meio de uma frase e pigarreia. Falta uma coisa, diz, e aponta o bico para a árvore.",
+   "do": [
+    {
+     "set": {
+      "ouviu-velho": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "verb": [
+    "fazer"
+   ],
+   "object": "ir-arvore",
+   "text": "",
+   "do": [
+    {
+     "goto": "arvore"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "verb": [
+    "fazer"
+   ],
+   "object": "voltar-festa",
+   "text": "",
+   "do": [
+    {
+     "goto": "quintal"
+    }
+   ]
+  },
+  {
+   "id": "tira-argolas",
+   "verb": [
+    "leleka"
+   ],
+   "object": "fenda",
+   "text": "— Curto — diz a maritaca, apontando para o próprio bico. — A vida toda.\nA leleka olha para a fenda. Olha para ele. E desce o bico comprido até o fundo, sem esforço nenhum, como quem apanha uma coisa que deixou cair ontem.\nSai uma argola dourada. E, presa nela, sai outra.\nEle passou anos olhando aquele brilho e achando que era um só. Eram duas o tempo todo.\nAntes de descer, ela escolhe um galho da árvore, bem direito, e o leva junto. Leleka não sai de uma árvore sem um galho.",
+   "when": {
+    "all": [
+     {
+      "flag": "festa"
+     },
+     {
+      "not": {
+       "flag": "argolas-fora"
+      }
+     }
+    ]
+   },
+   "do": [
+    {
+     "set": {
+      "argolas-fora": true
+     }
+    },
+    {
+     "move": {
+      "argolas": "@inventario"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fenda-dois",
+   "verb": [
+    "juntos"
+   ],
+   "object": "fenda",
+   "text": "Dois bicos não cabem na fenda. O comprido cabe.",
+   "when": {
+    "all": [
+     {
+      "flag": "festa"
+     },
+     {
+      "not": {
+       "flag": "argolas-fora"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fenda-vazia",
+   "verb": [
+    "maritaca",
+    "leleka",
+    "juntos"
+   ],
+   "object": "fenda",
+   "text": "Vazia. Espiam assim mesmo."
+  },
+  {
+   "id": "poc-na-mesa",
+   "verb": [
+    "maritaca"
+   ],
+   "object": "mesa-festa",
+   "text": "A maritaca estica a pata para um pelmeni, antes da hora.\n— Pocaraio! — diz a leleka.\nO quintal inteiro para de mastigar. Uma tia tapa os ouvidos de um filhote. O velho engasga com o café.\n— Calma, gente — diz ele, de asas abertas. — Eu explico.\nE desta vez é ele quem explica, com a colher de pau.",
+   "when": {
+    "not": {
+     "flag": "poc-festa"
+    }
+   },
+   "else": "Agora ele espera ela olhar para o outro lado. Ela nunca olha para o outro lado.",
+   "do": [
+    {
+     "set": {
+      "poc-festa": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "mesa-l",
+   "verb": [
+    "leleka",
+    "juntos"
+   ],
+   "object": "mesa-festa",
+   "text": "Um pão de queijo, um pelmeni, um pão de queijo. Alguém está sempre enchendo o prato dela."
+  },
+  {
+   "id": "velho-x",
+   "verb": [
+    "maritaca",
+    "leleka",
+    "juntos"
+   ],
+   "object": "velho",
+   "text": [
+    {
+     "when": {
+      "flag": "trocaram"
+     },
+     "text": "O velho está sentado agora, com um pão de queijo na pata, muito satisfeito com o próprio trabalho."
+    },
+    {
+     "when": {
+      "flag": "ouviu-velho"
+     },
+     "text": "Ele espera. Tem prática nisso."
+    },
+    {
+     "text": "Ele está quase começando. É só ouvir."
+    }
+   ]
+  },
+  {
+   "id": "troca-argolas",
+   "verb": [
+    "juntos"
+   ],
+   "object": "argolas",
+   "text": "A leleka segura uma, a maritaca segura a outra, e por um momento as duas argolas continuam presas entre si, e eles também.\nEntão, com um jeitinho de bico curto e um jeitinho de bico comprido, elas se soltam. Uma para a perna dela. Outra para a perna dele, que tem quatro centímetros, e serviu.\nO velho termina a frase. Ninguém escuta o fim, porque quarenta maritacas gritam ao mesmo tempo. No meio da gritaria ela bate o bico, e pela primeira vez o bando inteiro entra no ritmo.",
+   "when": {
+    "at": "quintal"
+   },
+   "else": "Aqui não. Tem gente lá embaixo esperando para ver.",
+   "do": [
+    {
+     "set": {
+      "trocaram": true
+     }
+    },
+    {
+     "move": {
+      "argolas": "@nenhum"
+     }
+    }
+   ]
+  },
+  {
+   "id": "argola-um",
+   "verb": [
+    "maritaca",
+    "leleka"
+   ],
+   "object": "argolas",
+   "text": "Uma está presa na outra. Sozinho não dá."
+  },
+  {
+   "id": "p11",
+   "verb": [
+    "fazer"
+   ],
+   "object": "pagina-9",
+   "text": "",
+   "do": [
+    {
+     "goto": "creditos"
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "verb": [
+    "fazer"
+   ],
+   "object": "olhar-fim",
+   "text": "",
+   "do": [
+    {
+     "goto": "montanha"
+    }
+   ]
+  },
+  {
+   "id": "r-por-galho",
+   "verb": [
+    "fazer"
+   ],
+   "object": "por-galho",
+   "text": "Este galho veio do outro lado do mar. Ela o encaixa no lado esquerdo, recua, inclina a cabeça e encaixa de novo, dois dedos mais para dentro. Agora sim.",
+   "do": [
+    {
+     "set": {
+      "pos-galho": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "r-por-fio",
+   "verb": [
+    "fazer"
+   ],
+   "object": "por-fio",
+   "text": "Ele se pendura de cabeça para baixo e trança o fio entre as varetas. O fio que fechava agora segura.",
+   "do": [
+    {
+     "set": {
+      "pos-fio": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "r-por-argolas",
+   "verb": [
+    "fazer"
+   ],
+   "object": "por-argolas",
+   "text": "Só enquanto trabalham, para não arranhar. Penduradas no mesmo galho, elas balançam e se encostam, com um som pequeno.",
+   "do": [
+    {
+     "set": {
+      "pos-argolas": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "r-por-dicionario",
+   "verb": [
+    "fazer"
+   ],
+   "object": "por-dicionario",
+   "text": "Entre dois galhos, onde não molha e se alcança sem levantar. Ainda há muitas páginas em branco, e nesta terra falam mais umas quatro línguas.",
+   "do": [
+    {
+     "set": {
+      "pos-dicionario": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "r-plantar",
+   "verb": [
+    "fazer"
+   ],
+   "object": "plantar",
+   "text": "Onze buraquinhos ao pé da árvore. Ele cava, ela planta, ele cobre. Ele jura que são onze. Ela conta mesmo assim. São onze.",
+   "do": [
+    {
+     "set": {
+      "pos-sementes": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "neva",
+   "verb": [
+    "fazer"
+   ],
+   "object": "sentar",
+   "text": "A neve começou de tarde. A leleka olhou para o sul, por costume, e depois olhou para a árvore.\nA maritaca não disse nada. Quem conhece maritaca sabe o que isso quer dizer: elas gritam em qualquer lugar do mundo, e só ficam quietas perto do ninho.",
+   "do": [
+    {
+     "set": {
+      "nevou": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fica",
+   "verb": [
+    "fazer"
+   ],
+   "object": "ficar",
+   "text": "",
+   "do": [
+    {
+     "end": "ninho-novo"
+    }
+   ]
+  }
+ ],
+ "endings": {
+  "ninho-novo": {
+   "title": "Um galho ainda estava vazio",
+   "art": "final",
+   "text": "Deixaram assim."
+  }
+ },
+ "art": {
+  "capa": {
+   "file": "art/capa.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "capa",
+   "role": "cenário"
+  },
+  "arvore": {
+   "file": "art/arvore.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "arvore",
+   "role": "cenário"
+  },
+  "arvore-festa": {
+   "file": "art/arvore-festa.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "arvore-festa",
+   "role": "cenário"
+  },
+  "ninho": {
+   "file": "art/ninho.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "ninho",
+   "role": "cenário"
+  },
+  "ninho-inverno": {
+   "file": "art/ninho-inverno.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "ninho-inverno",
+   "role": "cenário"
+  },
+  "estrada": {
+   "file": "art/estrada.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "estrada",
+   "role": "cenário"
+  },
+  "rua": {
+   "file": "art/rua.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "rua",
+   "role": "cenário"
+  },
+  "restaurante": {
+   "file": "art/restaurante.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "restaurante",
+   "role": "cenário"
+  },
+  "parque": {
+   "file": "art/parque.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "parque",
+   "role": "cenário"
+  },
+  "parque-tarde": {
+   "file": "art/parque-tarde.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "parque-tarde",
+   "role": "cenário"
+  },
+  "portao": {
+   "file": "art/portao.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "portao",
+   "role": "cenário"
+  },
+  "hostel": {
+   "file": "art/hostel.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "hostel",
+   "role": "cenário"
+  },
+  "cozinha": {
+   "file": "art/cozinha.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "cozinha",
+   "role": "cenário"
+  },
+  "cozinha-dela": {
+   "file": "art/cozinha-dela.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "cozinha-dela",
+   "role": "cenário"
+  },
+  "telhado": {
+   "file": "art/telhado.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "telhado",
+   "role": "cenário"
+  },
+  "porteira": {
+   "file": "art/porteira.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "porteira",
+   "role": "cenário"
+  },
+  "quintal": {
+   "file": "art/quintal.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "quintal",
+   "role": "cenário"
+  },
+  "creditos": {
+   "file": "art/creditos.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "creditos",
+   "role": "cenário"
+  },
+  "montanha": {
+   "file": "art/montanha.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "montanha",
+   "role": "cenário"
+  },
+  "montanha-ninho": {
+   "file": "art/montanha-ninho.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "montanha-ninho",
+   "role": "cenário"
+  },
+  "final": {
+   "file": "art/final.jpg",
+   "width": 1152,
+   "height": 768,
+   "status": "final",
+   "scene": "final",
+   "role": "final exclusivo"
+  }
+ },
+ "hints": [
+  {
+   "id": "h-coq",
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "at": "arvore"
+       },
+       {
+        "not": {
+         "flag": "festa"
+        }
+       }
+      ]
+     },
+     {
+      "not": {
+       "flag": "coquinho-aberto"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ninguém parte em jejum.",
+    "O velho pigarreia. — O coquinho está fechado, e ele tem um bico.",
+    "O velho pigarreia. — Toque em MARITACA e depois em coquinho."
+   ]
+  },
+  {
+   "id": "h-voo",
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "at": "arvore"
+       },
+       {
+        "not": {
+         "flag": "festa"
+        }
+       }
+      ]
+     },
+     {
+      "not": {
+       "flag": "voos",
+       "is": 3
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Tanto céu, e ele aí parado.",
+    "O velho pigarreia. — Experimente voar. Para qualquer lado.",
+    "O velho pigarreia. — Voe três vezes. A direção não importa, e é esse o problema dele."
+   ]
+  },
+  {
+   "id": "h-partir",
+   "when": {
+    "all": [
+     {
+      "at": "arvore"
+     },
+     {
+      "not": {
+       "flag": "festa"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Agora ele já sabe.",
+    "O velho pigarreia. — Há um botão novo.",
+    "O velho pigarreia. — Toque em PARTIR e vire a página."
+   ]
+  },
+  {
+   "id": "h-galho",
+   "when": {
+    "all": [
+     {
+      "at": "ninho"
+     },
+     {
+      "not": {
+       "flag": "galho-posto"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Falta um detalhe naquele ninho, e ela não descansa.",
+    "O velho pigarreia. — O galho ainda não está no lugar.",
+    "O velho pigarreia. — Toque em LELEKA e depois em galho."
+   ]
+  },
+  {
+   "id": "h-voo2",
+   "when": {
+    "at": "ninho"
+   },
+   "text": [
+    "O velho pigarreia. — Aqui não há resposta certa. Só há ir.",
+    "O velho pigarreia. — A trouxinha já está pronta.",
+    "O velho pigarreia. — Toque em LEVANTAR VOO e vire a página."
+   ]
+  },
+  {
+   "id": "h-neve",
+   "when": {
+    "all": [
+     {
+      "at": "estrada"
+     },
+     {
+      "not": {
+       "flag": "trouxinha-salva"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Para que servem pernas daquele tamanho?",
+    "O velho pigarreia. — A trouxinha caiu na neve funda, e neve funda não é problema para ela.",
+    "O velho pigarreia. — Toque em LELEKA e depois em trouxinha."
+   ]
+  },
+  {
+   "id": "h-seguir",
+   "when": {
+    "at": "estrada"
+   },
+   "text": [
+    "O velho pigarreia. — O nó não vai ceder hoje. Nem precisa.",
+    "O velho pigarreia. — A estrada está esperando.",
+    "O velho pigarreia. — Toque em SEGUIR VIAGEM."
+   ]
+  },
+  {
+   "id": "h-rua",
+   "when": {
+    "all": [
+     {
+      "at": "rua"
+     },
+     {
+      "not": {
+       "all": [
+        {
+         "flag": "ele-falou"
+        },
+        {
+         "flag": "ela-acenou"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Alguém tem que começar. Os dois, aliás.",
+    "O velho pigarreia. — Ele fala alto, ela bate o bico. Um para o outro.",
+    "O velho pigarreia. — Toque em MARITACA e em a leleka. Depois em LELEKA e em a maritaca."
+   ]
+  },
+  {
+   "id": "h-entrar",
+   "when": {
+    "at": "rua"
+   },
+   "text": [
+    "O velho pigarreia. — Está frio aí fora.",
+    "O velho pigarreia. — O restaurante está aberto.",
+    "O velho pigarreia. — Toque em ENTRAR NO RESTAURANTE."
+   ]
+  },
+  {
+   "id": "h-convite",
+   "when": {
+    "all": [
+     {
+      "at": "restaurante"
+     },
+     {
+      "not": {
+       "flag": "convite"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ela quer propor uma coisa. Falta uma palavra que está com ele.",
+    "O velho pigarreia. — Ela gosta de andar, e não quer ir sozinha.",
+    "O velho pigarreia. — Junte YOU e WALK."
+   ]
+  },
+  {
+   "id": "h-resposta",
+   "when": {
+    "all": [
+     {
+      "at": "restaurante"
+     },
+     {
+      "not": {
+       "flag": "aceito"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Uma palavra de cada um, outra vez.",
+    "O velho pigarreia. — Que ele aceite, mas sem mentir sobre o clima.",
+    "O velho pigarreia. — Junte YES e COLD."
+   ]
+  },
+  {
+   "id": "h-sair",
+   "when": {
+    "at": "restaurante"
+   },
+   "text": [
+    "O velho pigarreia. — E a caminhada?",
+    "O velho pigarreia. — A noite está lá fora.",
+    "O velho pigarreia. — Toque em SAIR PARA A NOITE."
+   ]
+  },
+  {
+   "id": "h-volta",
+   "when": {
+    "all": [
+     {
+      "at": "parque"
+     },
+     {
+      "not": {
+       "flag": "voltas",
+       "is": 4
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Isto não é um problema. Não procure solução.",
+    "O velho pigarreia. — Ninguém quer ir para casa.",
+    "O velho pigarreia. — Toque em MAIS UMA VOLTA. Quantas vezes? Até eles cansarem, e eles não cansam."
+   ]
+  },
+  {
+   "id": "h-portao",
+   "when": {
+    "all": [
+     {
+      "at": "parque"
+     },
+     {
+      "not": {
+       "flag": "portao-aberto"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ele cabe e não alcança. Ela alcança e não cabe.",
+    "O velho pigarreia. — Um em cima do outro, talvez.",
+    "O velho pigarreia. — Toque em OS DOIS e depois em tranca."
+   ]
+  },
+  {
+   "id": "h-p3",
+   "when": {
+    "at": "parque"
+   },
+   "text": [
+    "O velho pigarreia. — Está aberto.",
+    "O velho pigarreia. — A noite acabou, a história não.",
+    "O velho pigarreia. — Vire a página."
+   ]
+  },
+  {
+   "id": "h-hostel",
+   "when": {
+    "all": [
+     {
+      "at": "hostel"
+     },
+     {
+      "not": {
+       "flag": "aprovado"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ele não vai se salvar sozinho.",
+    "O velho pigarreia. — Quem fala a língua delas?",
+    "O velho pigarreia. — Toque em LELEKA e depois em as outras lelekas."
+   ]
+  },
+  {
+   "id": "h-p4",
+   "when": {
+    "at": "hostel"
+   },
+   "text": [
+    "O velho pigarreia. — O fogão está esperando.",
+    "O velho pigarreia. — Ele prometeu cozinhar.",
+    "O velho pigarreia. — Toque em IR PARA A COZINHA DELE."
+   ]
+  },
+  {
+   "id": "h-corta",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "cortou"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Cozinha se começa pela tábua.",
+    "O velho pigarreia. — Cortar é com o bico curto.",
+    "O velho pigarreia. — Toque em MARITACA e depois em ingredientes."
+   ]
+  },
+  {
+   "id": "h-mexe",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "mexeu"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Tem coisa pegando no fundo.",
+    "O velho pigarreia. — Quem alcança o fundo de uma panela dessas?",
+    "O velho pigarreia. — Toque em LELEKA e depois em panela."
+   ]
+  },
+  {
+   "id": "h-assa",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "pao-no-forno"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Falta a parte brasileira do jantar.",
+    "O velho pigarreia. — A massa está esperando pelo forno.",
+    "O velho pigarreia. — Toque em MARITACA e depois em forno."
+   ]
+  },
+  {
+   "id": "h-janta",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "jantou"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Está pronto.",
+    "O velho pigarreia. — Ninguém janta sozinho hoje.",
+    "O velho pigarreia. — Toque em OS DOIS e depois em mesa."
+   ]
+  },
+  {
+   "id": "h-ruim",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "ruim-dito"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ele não aguenta ficar calado muito tempo.",
+    "O velho pigarreia. — O tempo lá fora merece um comentário.",
+    "O velho pigarreia. — Toque em MARITACA e depois em janela."
+   ]
+  },
+  {
+   "id": "h-ruim2",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "ruim-entendido"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Repetir mais alto nunca funcionou para ninguém.",
+    "O velho pigarreia. — Ela precisa ver do que ele está falando.",
+    "O velho pigarreia. — Toque em OS DOIS e depois em janela."
+   ]
+  },
+  {
+   "id": "h-p5",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "outro-dia"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Outro dia, outra panela.",
+    "O velho pigarreia. — Agora é a vez de ela cozinhar.",
+    "O velho pigarreia. — Vire a página."
+   ]
+  },
+  {
+   "id": "h-rouba",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "roubou"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ele está sentado perto demais dos pelmeni.",
+    "O velho pigarreia. — Você sabe o que ele vai fazer. Deixe.",
+    "O velho pigarreia. — Toque em MARITACA e depois em pelmeni."
+   ]
+  },
+  {
+   "id": "h-poc",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "poc-entendido"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Já aconteceu uma coisa parecida, ao contrário.",
+    "O velho pigarreia. — A palavra nova parece com uma do dicionário: as duas soaram feio e não eram.",
+    "O velho pigarreia. — Junte “ruim” e “pocaraio”."
+   ]
+  },
+  {
+   "id": "h-pede",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "pediu"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Há um nó antigo naquela mesa.",
+    "O velho pigarreia. — Ele não vai tocar no que é dela. Ela é que precisa oferecer.",
+    "O velho pigarreia. — Toque em LELEKA e depois em trouxinha."
+   ]
+  },
+  {
+   "id": "h-desata",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "no-aberto"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ela pediu.",
+    "O velho pigarreia. — Bico curto, nó apertado.",
+    "O velho pigarreia. — Toque em MARITACA e depois em trouxinha."
+   ]
+  },
+  {
+   "id": "h-resp",
+   "when": {
+    "all": [
+     {
+      "at": "cozinha"
+     },
+     {
+      "not": {
+       "flag": "respondeu"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ele a chamou.",
+    "O velho pigarreia. — Está esperando, de peito estufado.",
+    "O velho pigarreia. — Toque em RESPONDER."
+   ]
+  },
+  {
+   "id": "h-p6",
+   "when": {
+    "at": "cozinha"
+   },
+   "text": [
+    "O velho pigarreia. — A noite está bonita.",
+    "O velho pigarreia. — Lá de cima se ouve melhor.",
+    "O velho pigarreia. — Toque em SUBIR AO TELHADO."
+   ]
+  },
+  {
+   "id": "h-bate",
+   "when": {
+    "all": [
+     {
+      "at": "telhado"
+     },
+     {
+      "not": {
+       "flag": "batida"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Música começa por quem sabe esperar.",
+    "O velho pigarreia. — Primeiro o tempo, depois a voz.",
+    "O velho pigarreia. — Toque em LELEKA e depois em música."
+   ]
+  },
+  {
+   "id": "h-canta",
+   "when": {
+    "all": [
+     {
+      "at": "telhado"
+     },
+     {
+      "not": {
+       "flag": "cantaram"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ela já está segurando o lugar dele.",
+    "O velho pigarreia. — Falta a voz.",
+    "O velho pigarreia. — Toque em MARITACA e depois em música."
+   ]
+  },
+  {
+   "id": "h-comb",
+   "when": {
+    "all": [
+     {
+      "at": "telhado"
+     },
+     {
+      "not": {
+       "flag": "opa-aprendido"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Há uma viagem pela frente.",
+    "O velho pigarreia. — Eles ainda não combinaram nada.",
+    "O velho pigarreia. — Toque em COMBINAR A VIAGEM."
+   ]
+  },
+  {
+   "id": "h-p7",
+   "when": {
+    "at": "telhado"
+   },
+   "text": [
+    "O velho pigarreia. — O Brasil está esperando.",
+    "O velho pigarreia. — Não há mais nada a fazer no telhado.",
+    "O velho pigarreia. — Vire a página."
+   ]
+  },
+  {
+   "id": "h-opa",
+   "when": {
+    "all": [
+     {
+      "at": "porteira"
+     },
+     {
+      "not": {
+       "flag": "passou"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Isso se resolve com educação. Educação brasileira.",
+    "O velho pigarreia. — Ela treinou uma noite inteira para este momento.",
+    "O velho pigarreia. — Toque em LELEKA e depois em “Opa, bão?”."
+   ]
+  },
+  {
+   "id": "h-p8",
+   "when": {
+    "at": "porteira"
+   },
+   "text": [
+    "O velho pigarreia. — Estão chamando.",
+    "O velho pigarreia. — A festa é lá dentro.",
+    "O velho pigarreia. — Toque em ENTRAR NO QUINTAL."
+   ]
+  },
+  {
+   "id": "h-velho",
+   "when": {
+    "all": [
+     {
+      "at": "quintal"
+     },
+     {
+      "not": {
+       "flag": "ouviu-velho"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Eu estou aqui em cima do caixote, caso não tenham notado.",
+    "O velho pigarreia. — Parem de comer um minuto.",
+    "O velho pigarreia. — Toque em OUVIR O VELHO. Sou eu."
+   ]
+  },
+  {
+   "id": "h-arv",
+   "when": {
+    "all": [
+     {
+      "at": "quintal"
+     },
+     {
+      "not": {
+       "flag": "argolas-fora"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Ficou uma coisa para trás, no começo da história.",
+    "O velho pigarreia. — Lembra do que brilhava?",
+    "O velho pigarreia. — Toque em IR ATÉ A ÁRVORE."
+   ]
+  },
+  {
+   "id": "h-fenda",
+   "when": {
+    "all": [
+     {
+      "at": "arvore"
+     },
+     {
+      "flag": "festa"
+     },
+     {
+      "not": {
+       "flag": "argolas-fora"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — O bico dele não cresceu.",
+    "O velho pigarreia. — Mas agora ele não veio sozinho.",
+    "O velho pigarreia. — Toque em LELEKA e depois em fenda."
+   ]
+  },
+  {
+   "id": "h-volta-festa",
+   "when": {
+    "at": "arvore"
+   },
+   "text": [
+    "O velho pigarreia. — Estão esperando por eles.",
+    "O velho pigarreia. — No quintal.",
+    "O velho pigarreia. — Toque em VOLTAR PARA A FESTA."
+   ]
+  },
+  {
+   "id": "h-troca",
+   "when": {
+    "all": [
+     {
+      "at": "quintal"
+     },
+     {
+      "not": {
+       "flag": "trocaram"
+      }
+     }
+    ]
+   },
+   "text": [
+    "O velho pigarreia. — Vocês é que sabem. Os dois.",
+    "O velho pigarreia. — Uma argola está presa na outra.",
+    "O velho pigarreia. — Toque em OS DOIS e depois em argolas."
+   ]
+  },
+  {
+   "id": "h-p11",
+   "when": {
+    "at": "quintal"
+   },
+   "text": [
+    "O velho pigarreia. — Pronto. Contei tudo.",
+    "O velho pigarreia. — Eu acho.",
+    "O velho pigarreia. — Vire a página."
+   ]
+  }
+ ],
+ "testing": {
+  "explore": {
+   "drop": false
+  }
+ },
+ "ui": {
+  "theme": "livro",
+  "buttons": [
+   "olhar",
+   "maritaca",
+   "leleka",
+   "juntos",
+   "usar",
+   "dica"
+  ],
+  "input": false,
+  "echo": "label",
+  "clearEachTurn": true,
+  "moreLabel": "▸ toque para continuar",
+  "aloneLabel": "✓ só essa",
+  "labels": {
+   "olhar": "Olhar",
+   "usar": "Juntar",
+   "dica": "Dica"
+  },
+  "padVerbs": {
+   "maritaca": {
+    "label": "Maritaca",
+    "cmd": "maritaca",
+    "sep": " → "
+   },
+   "leleka": {
+    "label": "Leleka",
+    "cmd": "leleka",
+    "sep": " → "
+   },
+   "juntos": {
+    "label": "Os dois",
+    "cmd": "juntos",
+    "sep": " → "
+   }
+  }
+ },
+ "messages": {
+  "cantUse": "As duas coisas se olham, sem assunto.",
+  "nothingHappens": "Nada acontece.",
+  "noSpecial": "Nada de especial.",
+  "noHint": "O velho pigarreia, mas não diz nada. Agora é só seguir.",
+  "ended": "Esta história chegou até aqui.",
+  "uiResumed": "(A história continua de onde você parou.)",
+  "uiLoadFail": "(Não deu para retomar a história. Ela recomeça do início.)",
+  "uiRestart": "Ouvir a história outra vez",
+  "fallback": {
+   "maritaca": "A maritaca olha, cutuca, opina em voz alta. Não adianta.",
+   "leleka": "A leleka inclina o pescoço, avalia e deixa como está.",
+   "juntos": "Os dois se entreolham. Para isso não precisa de dois."
+  }
+ },
+ "lexicon": {
+  "verbs": {
+   "maritaca": [
+    "maritaca"
+   ],
+   "leleka": [
+    "leleka"
+   ],
+   "juntos": [
+    "juntos"
+   ],
+   "fazer": [
+    "fazer"
+   ]
+  }
+ },
+ "langs": {
+  "uk": "adventure.uk.json"
+ }
+}

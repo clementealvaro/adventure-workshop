@@ -21,7 +21,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const ENGINE_VERSION = '0.3.0';
+  const ENGINE_VERSION = '0.4.0';
   const FORMAT = 'aw-adventure/1';
   const SAVE_FORMAT = 'aw-save/1';
   const SAVE_SCHEMA = 1;
@@ -337,6 +337,16 @@
       else checkText(loc.description, p + '.description');
       if (loc.art == null) warn(p + '.art', 'local sem arte');
       checkArtRef(loc.art, p + '.art');
+      if (loc.verbs != null) {
+        if (!Array.isArray(loc.verbs)) err(p + '.verbs', 'deve ser lista de botões ou de { when, verbs }');
+        else {
+          const known = v => PAD_VERBS[v] || ((def.ui && def.ui.padVerbs) || {})[v];
+          const check = (list, vp) => asArray(list).forEach(v => { if (!known(v)) err(vp, `botão desconhecido "${v}"`); });
+          if (loc.verbs.length && typeof loc.verbs[0] === 'object') loc.verbs.forEach((v, i) => { checkCond(v.when, `${p}.verbs[${i}].when`); check(v.verbs, `${p}.verbs[${i}]`); });
+          else check(loc.verbs, p + '.verbs');
+        }
+      }
+      if (loc.curtain != null && !(loc.curtain > 0)) err(p + '.curtain', 'deve ser um tempo em milissegundos');
       for (const [dir, ex] of Object.entries(loc.exits || {})) {
         const ep = `${p}.exits.${dir}`;
         if (!dirNames.has(dir)) err(ep, `direção desconhecida (use ${[...dirNames].join(', ')})`);
@@ -365,6 +375,8 @@
       else if (!isLoc(at) && at !== INV && at !== NOWHERE) err(p + '.at', `lugar inexistente "${at}"`);
       if (it.description != null) checkText(it.description, p + '.description');
       checkCond(it.visibleWhen, p + '.visibleWhen');
+      if (it.tap != null && !(PAD_VERBS[it.tap] || ((def.ui && def.ui.padVerbs) || {})[it.tap])) err(p + '.tap', `botão desconhecido "${it.tap}"`);
+      if (it.act != null && !(DEFAULT_VERBS[it.act] || ((def.lexicon && def.lexicon.verbs) || {})[it.act])) err(p + '.act', `verbo desconhecido "${it.act}"`);
     }
     for (const [n, owners] of Object.entries(nounOwners)) {
       if (owners.length > 1) {
@@ -1120,11 +1132,26 @@
   const PAD_DEFAULT = ['olhar', 'pegar', 'usar', 'falar'];
   const GO_WORD = { dentro: 'entrar', fora: 'sair', cima: 'subir', baixo: 'descer' };
 
-  /** Verbos de botão desta aventura ([] = sem camada de botões). */
-  function padVerbs(world) {
+  /** Definição de um verbo de botão: a da aventura (ui.padVerbs) ou a padrão. */
+  function padSpec(world, id) {
+    const own = world.ui && world.ui.padVerbs;
+    return (own && own[id]) || PAD_VERBS[id];
+  }
+
+  /**
+   * Verbos de botão desta aventura ([] = sem camada de botões). Com o estado
+   * `s`, o local pode trocar a lista (`locations.x.verbs`: lista, ou variantes `{ when, verbs }`).
+   */
+  function padVerbs(world, s) {
     const b = world.ui && world.ui.buttons;
     if (!b) return [];
-    return (Array.isArray(b) ? b : PAD_DEFAULT).filter(v => PAD_VERBS[v]);
+    let here = s && world.locations[s.location].verbs;
+    // Variantes: [{ when, verbs }], a primeira que valer.
+    if (here && here.length && typeof here[0] === 'object') {
+      const v = here.find(x => test(world, s, x.when));
+      here = v ? v.verbs : null;
+    }
+    return (here || (Array.isArray(b) ? b : PAD_DEFAULT)).filter(v => padSpec(world, v));
   }
 
   /**
@@ -1132,13 +1159,14 @@
    * pronta (sem passar pelo texto: funciona em qualquer língua).
    */
   function padIntents(world, s) {
-    const verbs = padVerbs(world);
+    const verbs = padVerbs(world, s);
     const c = clickables(world, s);
     const things = c.here.concat(c.held);
     const out = c.exits.map(x => x.intent);
     const I = (verb, object, w) => ({ kind: 'intent', verb, object: object || null, with: w || null });
+    for (const x of c.acts) out.push(I(x.act, x.id));
     for (const id of verbs) {
-      const v = PAD_VERBS[id];
+      const v = padSpec(world, id);
       const canon = v.verb || id;
       if (v.bare) out.push({ kind: 'intent', verb: v.bareVerb || id });
       if (v.only) continue;
@@ -1147,7 +1175,7 @@
         if (v.two) for (const b of things) if (b.id !== a.id) out.push(I(canon, a.id, b.id));
       }
     }
-    if (!verbs.includes('olhar')) for (const a of things) out.push(I('examinar', a.id));
+    if (verbs.length && !verbs.includes('olhar')) for (const a of things) out.push(I('examinar', a.id));
     return out;
   }
 
@@ -1189,18 +1217,24 @@
 
   /**
    * O que a camada de botões mostra agora:
-   * { here: [{id,label,phrase}], held: [...], exits: [{dir,to,label}] }.
+   * { here: [{id,label,phrase}], held: [...], exits: [{dir,to,label}],
+   *   acts: [{id,label,act}] }.
+   * Item com `act: verbo` vira botão de ação: um toque já executa o verbo nele.
    * Item com `clickable: false` fica de fora (cenário puro).
    */
   function clickables(world, s) {
-    const out = { here: [], held: [], exits: [] };
+    const out = { here: [], held: [], exits: [], acts: [] };
     if (s.ending) return out;
     for (const id of visibleItems(world, s)) {
       const it = world.items[id];
       if (it.clickable === false) continue;
-      const phrase = nounPhrase(world, s, id);
+      if (it.act) { out.acts.push({ id, label: itemLabel(it), act: it.act }); continue; }
+      // Sem campo de texto (ui.input: false) ninguém digita: não precisa de frase.
+      const phrase = nounPhrase(world, s, id) || (world.ui && world.ui.input === false ? itemLabel(it) : null);
       if (!phrase) continue;
-      (s.items[id] === INV ? out.held : out.here).push({ id, label: itemLabel(it), phrase });
+      const x = { id, label: itemLabel(it), phrase };
+      if (it.tap) x.tap = it.tap;
+      (s.items[id] === INV ? out.held : out.here).push(x);
     }
     const loc = world.locations[s.location];
     const dests = new Set();
@@ -1411,11 +1445,45 @@
     return [...needed].filter(id => world.items[id].portable && !refused(id));
   }
 
+  // ------------------------------------------------------------ duas línguas
+
+  const LANG_FREE = new Set(['nouns', 'adjectives', 'aliases', 'messages', 'lexicon', 'langs', 'note', 'search', 'language', 'langLabel', 'langName', 'labels', 'joins', 'cmd', 'bare']);
+  const LANG_TEXT = new Set(['name', 'description', 'text', 'else', 'label', 'title', 'say', 'moreLabel', 'aloneLabel']);
+
+  /**
+   * Duas versões da mesma aventura precisam ter exatamente o mesmo mundo: só o
+   * texto muda. É isso que permite trocar de língua no meio da partida com um
+   * save só. Devolve a lista de diferenças ([] = combinam).
+   */
+  function compareLanguages(a, b) {
+    const out = [];
+    const walk = (x, y, path, key) => {
+      if (LANG_FREE.has(key)) return;
+      const tx = x === null ? 'null' : Array.isArray(x) ? 'list' : typeof x;
+      const ty = y === null ? 'null' : Array.isArray(y) ? 'list' : typeof y;
+      if (tx !== ty) { out.push(`${path}: ${tx} numa língua, ${ty} na outra`); return; }
+      if (tx === 'list') {
+        if (x.length !== y.length) { out.push(`${path}: ${x.length} entradas numa língua, ${y.length} na outra`); return; }
+        x.forEach((v, i) => walk(v, y[i], `${path}[${i}]`, LANG_TEXT.has(key) ? key : null));
+      } else if (tx === 'object') {
+        for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+          if (LANG_FREE.has(k)) continue;
+          if (!(k in x) || !(k in y)) { out.push(`${path}.${k}: só existe numa das línguas`); continue; }
+          walk(x[k], y[k], `${path}.${k}`, k);
+        }
+      } else if (LANG_TEXT.has(key) && tx === 'string') {
+        if (!x.trim() !== !y.trim()) out.push(`${path}: texto vazio numa das línguas`);
+      } else if (x !== y) out.push(`${path}: "${x}" numa língua, "${y}" na outra`);
+    };
+    walk(a, b, 'aventura', null);
+    return out;
+  }
+
   return {
     ENGINE_VERSION, FORMAT, INV, NOWHERE, CONSUMED,
     normalize, validate, compile, newGame, parse, execute, step, newSession,
     serialize, load, checkInvariants, describeLocation, currentArt, visibleItems,
     explore, candidateIntents, test, stable, clickables, nounPhrase,
-    PAD_VERBS, padVerbs, padIntents, stepIntent, exploreClicks
+    PAD_VERBS, padSpec, padVerbs, compareLanguages, padIntents, stepIntent, exploreClicks
   };
 });

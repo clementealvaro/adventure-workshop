@@ -112,3 +112,16 @@ Verbo de dois objetos (Usar, Dar): se a ação com um objeto só já funciona na
 ## Outra língua
 
 Mensagens do motor ficam em `messages` (inclui `and`, `or`, `dirNames` e `ui*` da interface). Verbos novos ou traduzidos vão em `lexicon.verbs` apontando para o verbo canônico em português.
+
+## Duas línguas no mesmo jogo (0.4)
+
+`"langs": { "uk": "adventure.uk.json" }` no `adventure.json` embute outra versão da mesma aventura. O build exige que as duas tenham exatamente o mesmo mundo (`AW.compareLanguages`): ids, condições, regras e efeitos iguais, só o texto muda. O estado e o save são únicos; trocar de língua refaz a última ação na outra, a partir do estado anterior, só para mostrar o texto. `meta.langName` aparece na escolha inicial e `meta.langLabel` no alto da tela.
+
+## Jogo só de toques (0.4)
+
+- `ui.input: false` esconde o campo de texto. Os itens não precisam ter frase que o parser entenda, e cada linha do texto vira um parágrafo. No fim aparece um botão de recomeçar (`messages.uiRestart`).
+- `ui.padVerbs: { id: { label, cmd, two?, bare?, only?, verb?, sep? } }` cria botões de verbo próprios (o verbo também precisa estar em `lexicon.verbs`).
+- `locations.x.verbs`: os botões daquele lugar, como lista ou como variantes `[{ when, verbs }]`. `[]` deixa só os botões de ação.
+- Item com `act: "<verbo>"` vira botão de ação: um toque já executa o verbo nele.
+- Item com `tap: "<botão>"`: tocar nele sem verbo escolhido começa aquele verbo em vez de olhar.
+- `locations.x.curtain: ms`: a tela escurece, os botões somem e só voltam depois desse tempo. Se o jogo for fechado ali, ele reabre já executando a primeira ação do lugar.

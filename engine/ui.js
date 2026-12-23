@@ -163,8 +163,8 @@
     const start = startBox ? startBox.top : $log.scrollHeight;
     const end = boxes.length ? boxes[boxes.length - 1].bottom : $log.scrollHeight;
     if (end - start <= h) { setPaging(false); showWindow(restTop(boxes), boxes); armCurtain(); return; }
+    setPaging(true); // com ui.fullPage os botões saem e a página cresce: medir só depois
     showWindow(start, boxes);
-    setPaging(true);
   }
 
   function more() {
@@ -173,7 +173,10 @@
     // Próxima página começa na primeira linha que não coube inteira.
     const next = boxes.find(b => b.bottom > top + h + 0.5);
     const end = boxes.length ? boxes[boxes.length - 1].bottom : $log.scrollHeight;
-    if (!next || end - next.top <= h) { setPaging(false); showWindow($log.scrollHeight, boxes); armCurtain(); return; }
+    if (UI.fullPage) setPaging(false); // a última página precisa caber com os botões de volta
+    const fits = !next || end - next.top <= $log.clientHeight;
+    if (UI.fullPage && !fits) setPaging(true);
+    if (fits) { setPaging(false); showWindow($log.scrollHeight, boxes); armCurtain(); return; }
     showWindow(next.top, boxes);
   }
 
@@ -183,6 +186,7 @@
     $prompt.textContent = on ? (UI.moreLabel || '[MAIS]') : '>';
     $form.classList.toggle('more', on);
     $pad.classList.toggle('wait', on);
+    $pad.classList.toggle('away', on && !!UI.fullPage);
   }
 
   function refit() {

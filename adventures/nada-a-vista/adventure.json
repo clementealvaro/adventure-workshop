@@ -1,0 +1,4932 @@
+{
+ "format": "aw-adventure/1",
+ "meta": {
+  "id": "nada-a-vista",
+  "title": "NADA À VISTA",
+  "version": "1.0.0",
+  "kind": "aventura",
+  "scale": "M",
+  "language": "pt-BR",
+  "search": "Aventura gráfica de texto com cara de Amiga: a exploradora Bia cai com a nave num planeta sem um metro de terra firme, com quatro implantes de segunda linha e uma inteligência artificial sarcástica. Verbos clicáveis ou parser em português.",
+  "note": "CONTÉM SPOILERS. Presente: quem vai jogar não deve ler este arquivo."
+ },
+ "intro": {
+  "art": "queda",
+  "text": "Meu nome é Bia e eu procuro planeta para os outros morarem. O emprego é bom: silêncio, vista e nenhuma reunião. A tripulação da Caramelo somos eu e a SALDANHA, Sistema Autônomo de Logística, Diagnóstico, Análise, Navegação e Humor Ajustável. O ajuste do humor quebrou no primeiro mês.\n\n— Chefe, encontrei um planeta com oxigênio, temperatura agradável e zero habitantes — disse ela, hoje cedo. — Compatibilidade de 97,31%.\n\n— E os outros 2,69%?\n\n— Não tem chão, chefe. É só água. Achei que valia o suspense.\n\nFoi aí que o motor tossiu. Depois a popa inteira se soltou, com o motor junto, e passou por nós acenando.\n\n— Chefe, a probabilidade de um pouso suave é de 0,04%. Sugiro que a senhora segure em alguma coisa. Foi uma hon\n\nE a voz dela cortou no meio da palavra. Depois veio o mar.\n\n(Toque num verbo e depois numa palavra. USAR aceita dois objetos. Se preferir, escreva o que quer fazer, em português. DICA ajuda aos poucos, sem julgar. O jogo salva sozinho.)"
+ },
+ "start": {
+  "location": "cabine"
+ },
+ "flags": {
+  "cinto": false,
+  "mao": false,
+  "ima": false,
+  "furo": false,
+  "cafe": false,
+  "bomba": false,
+  "branquia": false,
+  "olho": false,
+  "trilha": false,
+  "caranguejo": false,
+  "boiou": false,
+  "motor": false,
+  "luz": false,
+  "quente": false,
+  "gelo": false,
+  "manta": false,
+  "quadro": false,
+  "abajur": false,
+  "verdade": false,
+  "instalada": false,
+  "paz": false,
+  "__nunca": false
+ },
+ "locations": {
+  "cabine": {
+   "name": "Cabine da Caramelo",
+   "nouns": [
+    "cabine",
+    "ponte"
+   ],
+   "art": "cabine",
+   "description": [
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "A cabine, com todas as luzes acesas de novo. A caixa preta da SALDANHA está encaixada no painel e pisca com ar de quem tem opinião. O manche espera. Pela janela, o mar vai até onde a vista cansa. O alojamento fica atrás, a oeste; a escotilha do teto dá no casco."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "A cabine, torta e em silêncio. No painel tem um buraco quadrado, do tamanho exato da caixa que eu trouxe do fundo. Passei dias olhando para esse buraco sem perguntar o que faltava ali. O alojamento fica a oeste; a escotilha do teto dá no casco."
+    },
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "A cabine, com metade das luzes de volta e um radar apitando no painel. O alto-falante do teto continua mudo, e o buraco quadrado continua sendo um buraco. Atrás, a oeste, fica o alojamento. A escotilha do teto dá no casco."
+    },
+    {
+     "when": {
+      "flag": "cinto"
+     },
+     "text": "A cabine, inclinada uns quinze graus para o lado do azar. Metade do painel apagou e a outra metade pisca em vermelho. Tem um buraco quadrado onde alguma coisa foi arrancada na queda, e o alto-falante do teto está mudo. Atrás, a oeste, fica o alojamento. A escotilha do teto dá no casco."
+    },
+    {
+     "text": "Acordo de lado, o que já é um resumo. A cabine está inclinada, metade do painel apagou e a outra metade pisca em vermelho. O para-brisa mostra água na parte de baixo e céu violeta na de cima. Estou inteira, com um galo na testa, presa ao banco pelo cinto. Do meu lado, no painel, tem uma tomada que ainda dá sinal de vida."
+    }
+   ],
+   "exits": {
+    "oeste": {
+     "to": "alojamento",
+     "aliases": [
+      "alojamento",
+      "quarto"
+     ],
+     "label": "Alojamento",
+     "when": {
+      "flag": "cinto"
+     },
+     "else": "Dou um impulso heroico para a frente e o cinto me devolve ao banco. A fivela travou na queda. Enquanto eu estiver presa aqui, meu mundo tem oitenta centímetros."
+    },
+    "cima": {
+     "to": "casco",
+     "aliases": [
+      "escotilha",
+      "casco"
+     ],
+     "label": "Escotilha (casco)",
+     "when": {
+      "flag": "cinto"
+     },
+     "else": "Dou um impulso heroico para a frente e o cinto me devolve ao banco. A fivela travou na queda. Enquanto eu estiver presa aqui, meu mundo tem oitenta centímetros."
+    },
+    "fora": {
+     "to": "casco",
+     "when": {
+      "flag": "cinto"
+     },
+     "else": "Dou um impulso heroico para a frente e o cinto me devolve ao banco. A fivela travou na queda. Enquanto eu estiver presa aqui, meu mundo tem oitenta centímetros."
+    }
+   }
+  },
+  "alojamento": {
+   "name": "Alojamento",
+   "nouns": [
+    "alojamento",
+    "quarto",
+    "cozinha"
+   ],
+   "art": "alojamento",
+   "description": [
+    {
+     "when": {
+      "flag": "bomba"
+     },
+     "text": "Quarto, cozinha e sala de estar no mesmo cubículo; a corretora chamaria de conceito aberto. Tem o meu beliche, com uma gaveta embaixo, e a bancada da cozinha com o que sobrou da minha vida doméstica. A cabine fica a leste. Uma escada desce para o porão, que já não faz barulho de aquário."
+    },
+    {
+     "text": "Quarto, cozinha e sala de estar no mesmo cubículo; a corretora chamaria de conceito aberto. Tem o meu beliche, com uma gaveta embaixo, e uma bancada de cozinha onde sobreviveram poucas coisas, incluindo a cafeteira, graças a Deus. A cabine fica a leste. Uma escada desce para o porão, de onde vem barulho de água."
+    }
+   ],
+   "exits": {
+    "leste": {
+     "to": "cabine",
+     "aliases": [
+      "cabine"
+     ],
+     "label": "Cabine"
+    },
+    "baixo": {
+     "to": "porao",
+     "aliases": [
+      "porao",
+      "escada"
+     ],
+     "label": "Porão"
+    }
+   }
+  },
+  "porao": {
+   "name": "Porão",
+   "nouns": [
+    "porao"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "bomba"
+     },
+     "art": "porao-seco"
+    },
+    {
+     "when": {
+      "flag": "furo"
+     },
+     "art": "porao-tapado"
+    },
+    {
+     "art": "porao"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "O porão, seco e aceso. A célula de empuxo ronrona dentro do motor reserva como um gato de duas toneladas. A bandeja continua grudada na parede, segurando o oceano com uma dignidade que eu não esperava de uma bandeja. A escada sobe para o alojamento."
+    },
+    {
+     "when": {
+      "flag": "bomba"
+     },
+     "text": "Sem a água, o porão mostra a que veio: o motor reserva, com um berço vazio no meio, e a bancada de análises, com o analisador piscando. A bandeja segura o oceano lá fora. A bomba soluça de satisfação. A escada sobe para o alojamento."
+    },
+    {
+     "when": {
+      "flag": "furo"
+     },
+     "text": "Água pela cintura, mas parou de subir: a bandeja está cumprindo o seu dever na parede. A bomba de porão está aqui, calada. Debaixo da água dá para ver o vulto do motor reserva e de uma bancada. A escada sobe para o alojamento."
+    },
+    {
+     "text": "Água pela cintura, e subindo. Entra em jato por um rasgo no casco, do tamanho de um prato, com um entusiasmo que ninguém pediu. A bomba de porão está presa na parede, calada. A escada sobe para o alojamento."
+    }
+   ],
+   "exits": {
+    "cima": {
+     "to": "alojamento",
+     "aliases": [
+      "alojamento",
+      "escada"
+     ],
+     "label": "Alojamento"
+    }
+   }
+  },
+  "casco": {
+   "name": "Em cima do casco",
+   "nouns": [
+    "casco"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "art": "casco"
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "art": "casco-tempestade"
+    },
+    {
+     "art": "casco"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "O casco da Caramelo balança de leve, como se alguém embalasse. O mar em volta está liso, e vigia cada movimento meu com a cara mais inocente do mundo. A escotilha desce para a cabine."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "O céu fechou. As ondas batem no casco sem ritmo, desencontradas, e nenhuma encosta em mim: chegam perto e desviam. Nunca vi um mar com vergonha. A escotilha desce para a cabine. Mergulhar agora, nem pensar."
+    },
+    {
+     "when": {
+      "item": "celula",
+      "in": "casco"
+     },
+     "text": "Estou em pé em cima da minha nave. Em volta, mar. Atrás do mar, mais mar. A célula de empuxo boia de colete, encostada no casco, tão parada que parece estacionada. A água é clara e dá para ver o recife lá embaixo. A escotilha desce para a cabine."
+    },
+    {
+     "text": "Estou em pé em cima da minha nave, que boia de lado como um cachorro preguiçoso. Em volta, mar. Atrás do mar, mais mar. Duas luas, nenhum passarinho, nenhum quiosque. A água é tão clara que dá para ver um recife lá embaixo. A escotilha desce para a cabine."
+    }
+   ],
+   "exits": {
+    "dentro": {
+     "to": "cabine",
+     "aliases": [
+      "cabine",
+      "escotilha"
+     ],
+     "label": "Cabine"
+    },
+    "baixo": {
+     "to": "recife",
+     "aliases": [
+      "agua",
+      "mar",
+      "recife",
+      "mergulhar"
+     ],
+     "label": "Mergulhar",
+     "when": [
+      {
+       "flag": "branquia"
+      },
+      {
+       "not": {
+        "flag": "verdade"
+       }
+      }
+     ],
+     "else": [
+      {
+       "when": {
+        "flag": "verdade"
+       },
+       "text": "Boto um pé na água e a água recua. Uma onda me empurra de volta para o casco, com cuidado, mas empurra. Lá para baixo ele não me quer mais. Ou não quer que eu veja como ele está."
+      },
+      {
+       "text": "Eu prendo a respiração por quarenta segundos, numa boa fase. O recife fica a uns trinta metros. A minha brânquia resolveria, se estivesse calibrada para a água daqui; sem isso, ela só me dá soluço."
+      }
+     ]
+    }
+   }
+  },
+  "recife": {
+   "name": "Recife",
+   "nouns": [
+    "recife"
+   ],
+   "art": "recife",
+   "description": [
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "O recife debaixo da nave: corais em forma de prato, de orelha, de guarda-chuva virado. Peixes de duas dimensões passam de perfil e somem quando viram de frente. Ao norte, a floresta de algas. Para baixo, o recife acaba de repente numa fossa, e é de lá que vem o sinal."
+    },
+    {
+     "text": "Respiro água. É tão estranho quanto parece e tem gosto de sopa fria. Em volta, corais em forma de prato, de orelha, de guarda-chuva virado. Peixes de duas dimensões passam de perfil e somem quando viram de frente. Ao norte começa uma floresta de algas. Para baixo, o recife acaba de repente numa fossa escura."
+    }
+   ],
+   "exits": {
+    "cima": {
+     "to": "casco",
+     "aliases": [
+      "casco",
+      "superficie",
+      "nave"
+     ],
+     "label": "Subir (casco)"
+    },
+    "norte": {
+     "to": "algas",
+     "aliases": [
+      "algas",
+      "floresta"
+     ],
+     "label": "Floresta de algas"
+    },
+    "baixo": {
+     "to": "fossa",
+     "aliases": [
+      "fossa"
+     ],
+     "label": "Fossa",
+     "when": {
+      "flag": "motor"
+     },
+     "else": "Chego na beirada e olho para baixo. O preto não acaba.\n\n— Aí não tem nada, Bia — diz a SALDANHA, depressa. — Pedra. Escuro. Mais pedra. Vamos ver os peixes?\n\nPor enquanto ela tem razão: não vou descer num buraco sem saber o que estou procurando."
+    }
+   }
+  },
+  "algas": {
+   "name": "Floresta de algas",
+   "nouns": [
+    "algas",
+    "floresta"
+   ],
+   "art": "algas",
+   "description": [
+    {
+     "when": {
+      "flag": "trilha"
+     },
+     "text": "As algas sobem do fundo até a luz, da altura de um prédio, todas iguais e balançando juntas. No meu olho direito, porém, um rastro de fluido da nave brilha em azul-piscina entre os troncos, indo para leste, com a legenda 'OFERTA IMPERDÍVEL' por cima. O recife fica ao sul."
+    },
+    {
+     "text": "As algas sobem do fundo até a luz, da altura de um prédio, todas iguais e balançando juntas como plateia de show. Não há caminho, só alga. Se a popa da nave caiu para estes lados, e caiu, passou por aqui deixando algum rastro que eu não enxergo. O recife fica ao sul; para leste, a floresta engrossa."
+    }
+   ],
+   "exits": {
+    "sul": {
+     "to": "recife",
+     "aliases": [
+      "recife"
+     ],
+     "label": "Recife"
+    },
+    "leste": {
+     "to": "popa",
+     "aliases": [
+      "rastro",
+      "popa"
+     ],
+     "label": "Entrar na floresta",
+     "when": {
+      "flag": "trilha"
+     },
+     "else": "Entro entre as algas, sigo reto por vinte minutos e saio exatamente onde entrei.\n\n— Você nada em círculos — comenta a SALDANHA. — Todo mundo faz isso, ou é por causa das pernas?"
+    }
+   }
+  },
+  "popa": {
+   "name": "Destroços da popa",
+   "nouns": [
+    "popa",
+    "destrocos"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "boiou"
+     },
+     "art": "popa-vazia"
+    },
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "art": "popa-panela"
+    },
+    {
+     "art": "popa"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "boiou"
+     },
+     "text": "A popa da Caramelo, deitada na areia branca, já virou condomínio: cardume na chaminé, polvo no exaustor. No lugar da célula ficou um buraco. O caranguejo passeia de panela nova. A floresta fica a oeste."
+    },
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "A popa da Caramelo, deitada na areia branca. O compartimento do motor está aberto, e lá dentro a célula de empuxo brilha em laranja, desocupada. O caranguejo experimenta a panela de vários ângulos, encantado. A floresta fica a oeste."
+    },
+    {
+     "text": "A popa da Caramelo, deitada na areia branca com a cara de quem pediu demissão. O compartimento do motor está aberto, e lá dentro brilha a célula de empuxo. Na frente dela, instalado como porteiro, um caranguejo do tamanho de um cachorro médio, espremido numa lata de tinta. A floresta fica a oeste."
+    }
+   ],
+   "exits": {
+    "oeste": {
+     "to": "algas",
+     "aliases": [
+      "algas",
+      "floresta"
+     ],
+     "label": "Floresta de algas"
+    }
+   }
+  },
+  "fossa": {
+   "name": "Fossa",
+   "nouns": [
+    "fossa"
+   ],
+   "art": [
+    {
+     "when": {
+      "flag": "gelo"
+     },
+     "art": "fossa-aberta"
+    },
+    {
+     "when": {
+      "flag": "luz"
+     },
+     "art": "fossa-luz"
+    },
+    {
+     "art": "fossa"
+    }
+   ],
+   "description": [
+    {
+     "when": {
+      "flag": "gelo"
+     },
+     "text": "O fundo da fossa, iluminado por uma propaganda de ração. No paredão, onde havia gelo, abre-se um arco redondo e liso. Pedra não faz isso sozinha. De lá de dentro vem uma claridade morna, amarela, de casa com gente. O recife fica lá em cima."
+    },
+    {
+     "when": {
+      "flag": "luz"
+     },
+     "text": "Iluminado por uma propaganda de ração, o fundo da fossa aparece: areia cinza, um paredão e, no paredão, um arco redondo, grande e perfeito demais. O arco está tapado por uma rolha de gelo que chia de leve. O sinal da nave vem dali de trás. O recife fica lá em cima."
+    },
+    {
+     "text": "Desço até a água ficar preta. Não escura: preta. Não vejo a minha mão, e ela tem um LED. O sinal da nave apita em algum lugar bem na minha frente. Alguma coisa também estala, devagar, de tempos em tempos. O recife fica lá em cima."
+    }
+   ],
+   "exits": {
+    "cima": {
+     "to": "recife",
+     "aliases": [
+      "recife"
+     ],
+     "label": "Subir (recife)"
+    },
+    "dentro": {
+     "to": "sala",
+     "aliases": [
+      "arco",
+      "tunel"
+     ],
+     "label": "Entrar no arco",
+     "when": {
+      "flag": "gelo"
+     },
+     "else": [
+      {
+       "when": {
+        "flag": "luz"
+       },
+       "text": "O arco está tapado por meio metro de gelo. Dou um ombro. O ombro perde."
+      },
+      {
+       "text": "Entrar onde? Está tudo preto. Avanço dois metros e beijo uma parede."
+      }
+     ]
+    }
+   }
+  },
+  "sala": {
+   "name": "A sala",
+   "nouns": [
+    "sala"
+   ],
+   "art": [
+    {
+     "when": [
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "art": "sala"
+    },
+    {
+     "when": {
+      "flag": "abajur"
+     },
+     "art": "sala-quadro"
+    },
+    {
+     "when": {
+      "flag": "quadro"
+     },
+     "art": "sala-escura"
+    },
+    {
+     "art": "sala-errada"
+    }
+   ],
+   "description": [
+    {
+     "when": [
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "text": "A minha sala, no fundo do mar, feita de coral: o sofá cinza, a manta de margaridas, o quadro, o abajur, um quadrado de sol pintado no tapete. Agora está tudo no lugar. A parede do fundo se abriu como cortina, e atrás dela desce uma rampa. A saída para a fossa fica atrás de mim."
+    },
+    {
+     "text": "Tem ar aqui. Fico de pé, pingando, na sala da minha casa. O sofá cinza. A manta amarela de margaridas. O quadro da praia, o abajur, até um quadrado de sol no tapete. Só que tudo é coral, da cor certa e do tamanho certo, crescido e não construído. E está errado. São detalhes, mas eu morei aqui: três coisas não estão como eu deixo. O sinal vem de trás da parede do fundo."
+    }
+   ],
+   "exits": {
+    "fora": {
+     "to": "fossa",
+     "aliases": [
+      "fossa",
+      "arco"
+     ],
+     "label": "Voltar à fossa"
+    },
+    "dentro": {
+     "to": "camara",
+     "aliases": [
+      "rampa",
+      "fundo",
+      "cortina"
+     ],
+     "label": "Parede do fundo",
+     "when": [
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "else": "A parede do fundo é lisa e está fechada. Encosto o ouvido: o sinal apita logo atrás. A parede está morna."
+    },
+    "baixo": {
+     "to": "camara",
+     "when": [
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "else": "A parede do fundo é lisa e está fechada. Encosto o ouvido: o sinal apita logo atrás. A parede está morna."
+    }
+   }
+  },
+  "camara": {
+   "name": "O fundo",
+   "nouns": [
+    "fundo",
+    "camara"
+   ],
+   "art": "camara",
+   "description": [
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "A gruta de paredes claras. Um segundo atrás elas subiam e desciam. Agora estão completamente imóveis, como quem foi pego. A caixa está ligada no meu colo, esperando resposta. No meu ouvido, alguém também espera. A rampa volta para a sala."
+    },
+    {
+     "text": "A rampa termina numa gruta redonda de paredes claras que sobem e descem devagar, como quem respira dormindo. No centro, em cima de um pedestal de coral feito sob medida, alguém guardou com muito cuidado uma caixa preta com o selo da Caramelo. Nem uma alga em cima. Foi espanada. A rampa volta para a sala."
+    }
+   ],
+   "exits": {
+    "cima": {
+     "to": "sala",
+     "aliases": [
+      "rampa",
+      "sala"
+     ],
+     "label": "Voltar à sala"
+    }
+   }
+  }
+ },
+ "items": {
+  "voz": {
+   "name": "a voz da SALDANHA",
+   "nouns": [
+    "saldanha",
+    "voz",
+    "ia",
+    "ouvido"
+   ],
+   "at": "@inventario",
+   "portable": false,
+   "listed": false,
+   "description": "A SALDANHA fala direto no meu implante de ouvido desde a queda. O alto-falante da nave morreu, então agora ela mora na minha cabeça. A voz está um pouco diferente. Deve ser a pancada. A dela ou a minha.",
+   "label": "SALDANHA"
+  },
+  "mao": {
+   "name": "a mão magnética",
+   "nouns": [
+    "mao",
+    "ima",
+    "pulso"
+   ],
+   "at": "@inventario",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "mao"
+     },
+     "text": "Minha mão direita, modelo Garra 2, comprada pelo fornecedor mais barato da licitação. O ímã funciona bem demais: tudo que ela segura por alguns segundos também vira ímã. Já perdi três talheres e um namorado que usava aparelho."
+    },
+    {
+     "text": "Minha mão direita, modelo Garra 2, comprada pelo fornecedor mais barato da licitação. Mexe os dedos, mas o ímã está descarregado: 0%. O plugue sai pelo pulso. Pelo visto eu devia ter carregado antes de cair."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "flag": "verdade"
+    }
+   },
+   "label": "mão magnética",
+   "adjectives": [
+    "magnetica",
+    "direita"
+   ]
+  },
+  "olho": {
+   "name": "o olho biônico",
+   "nouns": [
+    "olho",
+    "lente"
+   ],
+   "at": "@inventario",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "olho"
+     },
+     "text": "Meu olho direito, que enxerga ultravioleta, infravermelho e publicidade. É o plano gratuito: a cada uso, um anúncio de trinta segundos, com brilho no máximo. Desde o cadastro ele me chama de Margareth e só oferece produto para cachorro."
+    },
+    {
+     "text": "Meu olho direito enxerga ultravioleta e infravermelho. Ou enxergava. Agora só mostra um aviso: 'SESSÃO EXPIRADA. APRESENTE O CARTÃO DA BENEFICIÁRIA.' O meu cartão foi embora com a popa, junto com o motor e a minha paciência."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "flag": "gelo"
+    }
+   },
+   "label": "olho biônico",
+   "adjectives": [
+    "bionico",
+    "direito"
+   ]
+  },
+  "pele": {
+   "name": "a pele térmica",
+   "nouns": [
+    "pele"
+   ],
+   "at": "@inventario",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "quente"
+     },
+     "text": "Estou da cor de um pimentão e a água em volta de mim está fervendo. Nunca mais vou olhar ninguém nos olhos."
+    },
+    {
+     "text": "Uma malha térmica debaixo da pele, para eu não congelar no espaço. Deveria obedecer a um termostato. Obedece ao meu constrangimento: esquenta quando eu passo vergonha. O fabricante diz que é característica. Agora está fria, porque aqui não tem ninguém na frente de quem passar vergonha."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "flag": "gelo"
+    }
+   },
+   "label": "pele térmica",
+   "adjectives": [
+    "termica"
+   ]
+  },
+  "branquia": {
+   "name": "a brânquia",
+   "nouns": [
+    "branquia",
+    "guelra",
+    "pescoco"
+   ],
+   "at": "@inventario",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "branquia"
+     },
+     "text": "Duas fendas discretas atrás da orelha, calibradas para o mar daqui. Assobiam um pouquinho quando estou nervosa."
+    },
+    {
+     "text": "Duas fendas discretas atrás da orelha. Tiram oxigênio da água, desde que tenham sido calibradas para aquela água. A última calibração foi numa piscina de clube em Santos. Preciso de um cartucho de calibração feito com uma amostra daqui."
+    }
+   ],
+   "visibleWhen": {
+    "not": {
+     "flag": "branquia"
+    }
+   },
+   "label": "brânquia"
+  },
+  "cinto": {
+   "name": "o cinto de segurança",
+   "nouns": [
+    "cinto",
+    "fivela"
+   ],
+   "at": "cabine",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "cinto"
+     },
+     "text": "O cinto do banco, agora aberto. A fivela de aço ficou com o formato dos meus dedos. Vou precisar dele se um dia isto decolar."
+    },
+    {
+     "text": "Quatro tiras e uma fivela de aço, que entortou na pancada e não abre nem com reza. É aço. Atrai ímã. Guardo a informação."
+    }
+   ],
+   "label": "cinto"
+  },
+  "tomada": {
+   "name": "a tomada do painel",
+   "nouns": [
+    "tomada",
+    "energia"
+   ],
+   "at": "cabine",
+   "portable": false,
+   "listed": false,
+   "description": "Uma tomada de emergência, com luzinha verde. O único item da nave que nunca deu defeito, provavelmente porque ninguém projetou nada nela.",
+   "visibleWhen": {
+    "not": {
+     "flag": "verdade"
+    }
+   },
+   "label": "tomada"
+  },
+  "painel": {
+   "name": "o painel",
+   "nouns": [
+    "painel",
+    "controle",
+    "buraco",
+    "alto falante"
+   ],
+   "at": "cabine",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "Tudo verde, menos o café. 'NÚCLEO IA: ATIVO. HUMOR: NÃO AJUSTÁVEL.' A SALDANHA já reclamou da poeira."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "'NÚCLEO IA: SEM SINAL.' Estava escrito aí o tempo todo. O encaixe quadrado, embaixo do aviso, está vazio."
+    },
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "'EMPUXO: OK. CASCO: OK. NAVEGAÇÃO: AUSENTE. NÚCLEO IA: SEM SINAL.' Um radar pisca: a caixa preta de navegação está transmitindo do fundo da fossa, bem debaixo do recife.\n\n— Deve ser defeito do radar — diz a SALDANHA. — Eu não iria."
+    },
+    {
+     "text": "'EMPUXO: AUSENTE. PORÃO: ÁGUA. NAVEGAÇÃO: AUSENTE. NÚCLEO IA: SEM SINAL.' Embaixo do aviso tem um encaixe quadrado, vazio.\n\n— Aqui diz que você não existe — comento.\n\n— O painel bateu a cabeça — responde a SALDANHA, no meu ouvido. — Eu me sinto existindo bastante."
+    }
+   ],
+   "label": "painel"
+  },
+  "manual": {
+   "name": "o manual dos implantes",
+   "nouns": [
+    "manual",
+    "livrinho",
+    "folheto"
+   ],
+   "at": "cabine",
+   "portable": true,
+   "listed": true,
+   "description": "MANUAL DA USUÁRIA, 4 IMPLANTES E MEIO, EDIÇÃO ECONÔMICA.\n\nMÃO: recarregue em qualquer tomada. Objetos de metal segurados pela mão ficarão imantados. Isso não é defeito.\n\nOLHO: plano gratuito com anúncios. Para reativar, apresente o cartão de qualquer beneficiária do plano de saúde. Os anúncios têm brilho máximo e não podem ser desligados, só pulados.\n\nPELE: aquece em situações de estresse social. Evite karaokê.\n\nBRÂNQUIA: calibre com um cartucho feito da água local. Não reutilize a água da piscina.\n\nOUVIDO: conexão aberta. Aceita qualquer aparelho que pedir com educação. Isso também não é defeito.",
+   "visibleWhen": {
+    "not": {
+     "flag": "gelo"
+    }
+   },
+   "label": "manual"
+  },
+  "colete": {
+   "name": "um colete salva-vidas",
+   "nouns": [
+    "colete",
+    "salva vidas",
+    "cilindro"
+   ],
+   "at": "cabine",
+   "portable": true,
+   "listed": true,
+   "description": "Um colete inflável, laranja, com cilindro de gás. Puxou a cordinha, inflou: levanta duzentos quilos. Só infla uma vez, então é bom escolher bem quem merece ser salvo.",
+   "label": "colete salva-vidas",
+   "adjectives": [
+    "inflavel"
+   ]
+  },
+  "manche": {
+   "name": "o manche",
+   "nouns": [
+    "manche",
+    "volante",
+    "comando"
+   ],
+   "at": "cabine",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "O manche. É só apontar para cima e ter do que se despedir."
+    },
+    {
+     "text": "O manche. No momento controla exatamente nada, mas é gostoso de segurar."
+    }
+   ],
+   "visibleWhen": {
+    "flag": "cinto"
+   },
+   "label": "manche"
+  },
+  "beliche": {
+   "name": "o beliche",
+   "nouns": [
+    "beliche",
+    "cama"
+   ],
+   "at": "alojamento",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "O meu beliche. A manta de alga continua dobrada na ponta. Dobrada, eu repito. Eu não dobro nada."
+    },
+    {
+     "text": "O meu beliche: um colchão, um travesseiro e uma gaveta embaixo. Desfeito, porque em cinquenta e um dias de viagem ninguém veio me visitar."
+    }
+   ],
+   "clickable": false
+  },
+  "gaveta": {
+   "name": "a gaveta",
+   "nouns": [
+    "gaveta"
+   ],
+   "at": "alojamento",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "item": "foto",
+      "in": "@nenhum"
+     },
+     "text": "A gaveta de baixo do beliche, onde eu guardo as coisas que não são da empresa. Está fechada."
+    },
+    {
+     "text": "A gaveta, vazia. A minha vida pessoal inteira cabe nos bolsos."
+    }
+   ],
+   "label": "gaveta"
+  },
+  "foto": {
+   "name": "uma foto da Margareth",
+   "nouns": [
+    "foto",
+    "fotografia",
+    "margareth",
+    "retrato",
+    "cachorra"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "",
+   "consumable": false,
+   "label": "foto da Margareth"
+  },
+  "cartao": {
+   "name": "um cartão vermelho",
+   "nouns": [
+    "cartao",
+    "cracha",
+    "carteirinha"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "A carteirinha do plano de saúde da Margareth: 'PATA & VIDA, PLANO SOFT. BENEFICIÁRIA: MARGARETH.' Na fotinho ela é filhote e tem a mesma expressão de fiscal da Receita que tem hoje. Cara de um, focinho do crachá.",
+   "visibleWhen": {
+    "not": {
+     "flag": "olho"
+    }
+   },
+   "label": "cartão da Margareth",
+   "adjectives": [
+    "vermelho"
+   ]
+  },
+  "caderno": {
+   "name": "um caderno de poemas",
+   "nouns": [
+    "caderno",
+    "poema",
+    "poemas",
+    "diario"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "Meus poemas dos catorze anos, num caderno à prova d'água. Infelizmente à prova d'água. Tem um para o professor de natação que rima 'nado' com 'amado' e 'molhado', nessa ordem.\n\nTrouxe para queimar num planeta distante. Ler isto em voz alta, para alguém ouvir, me mataria. Só de pensar, a pele já deu uma esquentadinha.",
+   "visibleWhen": {
+    "not": {
+     "flag": "gelo"
+    }
+   },
+   "label": "caderno de poemas",
+   "adjectives": [
+    "poemas"
+   ]
+  },
+  "bola": {
+   "name": "uma bola laranja",
+   "nouns": [
+    "bola",
+    "brinquedo"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "Uma bola de borracha laranja, toda mordida. É da Margareth. Ela pôs na minha mala na noite antes do embarque, ou esqueceu lá, mas eu prefiro a primeira versão.",
+   "consumable": false,
+   "label": "bola laranja",
+   "adjectives": [
+    "laranja"
+   ]
+  },
+  "cafeteira": {
+   "name": "a cafeteira",
+   "nouns": [
+    "cafeteira",
+    "cafe"
+   ],
+   "at": "alojamento",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "cafe"
+     },
+     "text": "A cafeteira, de tripa aberta. Vou mandar rezar uma missa."
+    },
+    {
+     "text": "A minha cafeteira. Funciona em três voltagens, com um fusível parrudo e um cabo grosso, e é a única relação estável da minha vida adulta."
+    }
+   ],
+   "label": "cafeteira"
+  },
+  "bandeja": {
+   "name": "uma bandeja de aço",
+   "nouns": [
+    "bandeja"
+   ],
+   "at": "alojamento",
+   "portable": true,
+   "listed": true,
+   "description": [
+    {
+     "when": {
+      "flag": "ima"
+     },
+     "text": "A bandeja de aço, agora imantada. Já me seguiu sozinha por meio metro."
+    },
+    {
+     "text": "Uma bandeja de refeitório, de aço, do tamanho de uma pizza média. Amassada por uso honesto."
+    }
+   ],
+   "label": "bandeja",
+   "adjectives": [
+    "aco"
+   ]
+  },
+  "panela": {
+   "name": "uma panela grande",
+   "nouns": [
+    "panela",
+    "caldeirao"
+   ],
+   "at": "alojamento",
+   "portable": true,
+   "listed": true,
+   "description": "Uma panela espaçosa, de alumínio, com tampa e duas alças. Dois ambientes, boa ventilação. Nunca foi usada: eu só sei fazer café.",
+   "label": "panela",
+   "adjectives": [
+    "grande"
+   ]
+  },
+  "caneca": {
+   "name": "uma caneca",
+   "nouns": [
+    "caneca",
+    "copo",
+    "xicara"
+   ],
+   "at": "alojamento",
+   "portable": true,
+   "listed": true,
+   "description": "A minha caneca, com a frase 'MÃE DE PINSCHER' e um lascado na borda. Vazia, que é o estado mais triste de uma caneca.",
+   "label": "caneca"
+  },
+  "caneca-cheia": {
+   "name": "uma caneca de água do mar",
+   "nouns": [
+    "caneca",
+    "copo",
+    "amostra"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "A caneca cheia de água do mar. Balanço para um lado e a água vai para o outro. Balanço de novo e ela já está esperando do lado certo. Deve ser a gravidade daqui.",
+   "label": "caneca com água do mar"
+  },
+  "fusivel": {
+   "name": "um fusível",
+   "nouns": [
+    "fusivel"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "O fusível da cafeteira, quente ainda de saudade."
+  },
+  "cabo": {
+   "name": "um cabo de força",
+   "nouns": [
+    "cabo",
+    "fio"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "O cabo da cafeteira: um metro, plugue nas duas pontas. Cabo não se joga fora. Um dia a gente precisa, nem que seja daqui a trinta anos.",
+   "label": "cabo de força",
+   "adjectives": [
+    "forca"
+   ]
+  },
+  "rasgo": {
+   "name": "o rasgo no casco",
+   "nouns": [
+    "rasgo",
+    "furo",
+    "buraco",
+    "vazamento",
+    "jato"
+   ],
+   "at": "porao",
+   "portable": false,
+   "listed": false,
+   "description": "Um rasgo do tamanho de um prato na parede de aço, por onde o oceano está se mudando para dentro da minha nave. Precisa de uma coisa chata, de metal, que grude no aço e aguente o empurrão.",
+   "visibleWhen": {
+    "not": {
+     "flag": "furo"
+    }
+   },
+   "label": "rasgo no casco"
+  },
+  "bomba-porao": {
+   "name": "a bomba de porão",
+   "nouns": [
+    "bomba"
+   ],
+   "at": "porao",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "bomba"
+     },
+     "text": "A bomba ronca, soluça e devolve o mar ao mar."
+    },
+    {
+     "text": "A bomba de porão. O motor está bom, mas o fusível virou carvão. Preciso de um fusível parrudo, desses de eletrodoméstico que se leva a sério."
+    }
+   ],
+   "label": "bomba"
+  },
+  "analisador": {
+   "name": "o analisador",
+   "nouns": [
+    "analisador",
+    "bancada",
+    "laboratorio"
+   ],
+   "at": "porao",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "branquia"
+     },
+     "text": "O analisador guarda o último laudo na tela: 'ÁGUA: 100%. ORGANISMOS PRESENTES: 1.' Um só. Numa caneca inteira."
+    },
+    {
+     "text": "O analisador da bancada. Come uma amostra de água e cospe um cartucho de calibração. Tem um suporte redondo, do tamanho de uma caneca. Do lado, um aviso meu: NÃO É PORTA-COPO."
+    }
+   ],
+   "visibleWhen": {
+    "flag": "bomba"
+   },
+   "label": "analisador"
+  },
+  "motor-reserva": {
+   "name": "o motor reserva",
+   "nouns": [
+    "motor",
+    "berco",
+    "reserva"
+   ],
+   "at": "porao",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "O motor reserva, ronronando. Força a nave tem. Falta quem saiba o caminho."
+    },
+    {
+     "text": "O motor reserva está inteiro, com um berço vazio no meio. Falta a célula de empuxo, que foi embora com a popa. Sem ela, isto é um peso de papel de duas toneladas."
+    }
+   ],
+   "visibleWhen": {
+    "flag": "bomba"
+   },
+   "label": "motor reserva"
+  },
+  "cartucho": {
+   "name": "um cartucho de calibração",
+   "nouns": [
+    "cartucho",
+    "calibracao"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "Um cartuchinho azul, morno, com cheiro de maré. Encaixa atrás da orelha.",
+   "label": "cartucho"
+  },
+  "mar": {
+   "name": "o mar",
+   "nouns": [
+    "mar",
+    "agua",
+    "oceano",
+    "onda",
+    "ondas"
+   ],
+   "at": "casco",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "O mar me olha de volta. Agora que eu sei, não consigo mais não ver."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "Um planeta inteiro tentando não ser notado. As ondas chegam perto do casco, hesitam e voltam."
+    },
+    {
+     "text": "Água até o horizonte, nas quatro direções, morna e transparente. As ondas vêm em fila, com educação. Quando eu ando para a esquerda, elas também vêm um pouco para a esquerda. É impressão."
+    }
+   ],
+   "label": "mar"
+  },
+  "botas": {
+   "name": "as minhas botas",
+   "nouns": [
+    "bota",
+    "botas"
+   ],
+   "at": "casco",
+   "portable": false,
+   "listed": false,
+   "description": "As minhas botas, que eu tirei molhadas e larguei de qualquer jeito. Estão lado a lado, alinhadas, com os cadarços por dentro. A minha mãe choraria de emoção.",
+   "cantTake": "Deixo secando. Descalça eu nado melhor.",
+   "visibleWhen": {
+    "not": {
+     "flag": "verdade"
+    }
+   },
+   "label": "botas"
+  },
+  "peixes": {
+   "name": "os peixes",
+   "nouns": [
+    "peixe",
+    "peixes",
+    "cardume"
+   ],
+   "at": "recife",
+   "portable": false,
+   "listed": false,
+   "description": "Peixes finos como folha de papel. Nadam em formação e, por um segundo, juro que o cardume fez a forma de uma mão dando tchau.",
+   "label": "peixes"
+  },
+  "corais": {
+   "name": "os corais",
+   "nouns": [
+    "coral",
+    "corais"
+   ],
+   "at": "recife",
+   "portable": false,
+   "listed": false,
+   "description": "Coral em forma de orelha, coral em forma de prato. Um deles tem a forma exata de uma cafeteira. Isso é que é saudade.",
+   "label": "corais"
+  },
+  "alga": {
+   "name": "as algas",
+   "nouns": [
+    "alga",
+    "algas",
+    "tronco"
+   ],
+   "at": "algas",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "trilha"
+     },
+     "text": "Algas idênticas, com um rastro ultravioleta no meio. Só o meu olho direito vê."
+    },
+    {
+     "text": "Algas idênticas. A nave passou por aqui vazando fluido de motor, que é invisível a olho nu. Olho nu é o que eu tenho no lado esquerdo."
+    }
+   ],
+   "label": "algas"
+  },
+  "bicho": {
+   "name": "o caranguejo",
+   "nouns": [
+    "caranguejo",
+    "bicho",
+    "porteiro",
+    "lata"
+   ],
+   "at": "popa",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "Um caranguejo-eremita de casa nova. Já pendurou uma concha na alça. Está decorando."
+    },
+    {
+     "text": "Um caranguejo-eremita enorme numa lata de tinta pequena. Sobra caranguejo para todos os lados. Ele escolheu o compartimento do motor porque é o único lugar em que cabe, mede cada coisa que passa com a pinça e suspira em bolhas."
+    }
+   ],
+   "label": "caranguejo"
+  },
+  "celula": {
+   "name": "a célula de empuxo",
+   "nouns": [
+    "celula",
+    "empuxo"
+   ],
+   "at": "popa",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "boiou"
+     },
+     "text": "A célula de empuxo, vestida de colete salva-vidas. Com ele, pesa como uma pizza. Sem ele, como a pizzaria."
+    },
+    {
+     "text": "A célula de empuxo: um cilindro laranja, inteiro, brilhando. Cento e vinte quilos de tudo de que eu preciso. Nadando, não carrego isso nem um metro."
+    }
+   ],
+   "label": "célula de empuxo"
+  },
+  "escuro": {
+   "name": "o escuro",
+   "nouns": [
+    "escuro",
+    "breu",
+    "preto"
+   ],
+   "at": "fossa",
+   "portable": false,
+   "listed": false,
+   "description": "Escuro. Olho para ele com o esquerdo. Nada. Com o direito eu ainda nem tentei.",
+   "visibleWhen": {
+    "not": {
+     "flag": "luz"
+    }
+   },
+   "label": "escuro"
+  },
+  "rolha": {
+   "name": "a rolha de gelo",
+   "nouns": [
+    "gelo",
+    "rolha"
+   ],
+   "at": "fossa",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "quente"
+     },
+     "text": "A rolha de gelo. Já está suando, só de eu chegar perto."
+    },
+    {
+     "text": "Uma rolha de gelo de meio metro, tapando o arco. Não é natural: foi posta aqui. Alguém não queria visita. Derrete com calor, se eu tivesse um pingo de calor."
+    }
+   ],
+   "visibleWhen": [
+    {
+     "flag": "luz"
+    },
+    {
+     "not": {
+      "flag": "gelo"
+     }
+    }
+   ],
+   "label": "gelo"
+  },
+  "manta-coral": {
+   "name": "a manta de margaridas",
+   "nouns": [
+    "manta",
+    "margaridas",
+    "cobertor",
+    "sofa"
+   ],
+   "at": "sala",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "manta"
+     },
+     "text": "A manta amarela, embolada no sofá, com um buraquinho no meio do tamanho de uma pinscher. Agora sim."
+    },
+    {
+     "text": "A manta amarela de margaridas, esticada no sofá sem uma ruga, alinhada a régua. Quem fez isto nunca me viu usar um sofá. Em casa ela vive embolada, no formato exato de uma pinscher."
+    }
+   ],
+   "label": "manta"
+  },
+  "quadro-coral": {
+   "name": "o quadro",
+   "nouns": [
+    "quadro",
+    "praia"
+   ],
+   "at": "sala",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "quadro"
+     },
+     "text": "O quadro da praia, com o mar embaixo e o céu em cima. Convencional, mas funciona."
+    },
+    {
+     "text": "O quadro da praia, de cabeça para baixo: mar em cima, céu embaixo. Para quem mora aqui, deve fazer todo o sentido."
+    }
+   ],
+   "label": "quadro"
+  },
+  "abajur-coral": {
+   "name": "o abajur",
+   "nouns": [
+    "abajur",
+    "luminaria"
+   ],
+   "at": "sala",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "abajur"
+     },
+     "text": "O abajur aceso do lado do sofá, com luz amarela de verdade."
+    },
+    {
+     "text": "O abajur está apagado, mas na sala da minha casa ele fica sempre aceso. Eu deixo ligado para a Margareth não ficar no escuro."
+    }
+   ],
+   "label": "abajur"
+  },
+  "sol": {
+   "name": "o quadrado de sol",
+   "nouns": [
+    "sol",
+    "tapete",
+    "quadrado"
+   ],
+   "at": "sala",
+   "portable": false,
+   "listed": false,
+   "description": "Um quadrado de sol no tapete, pintado em coral amarelo, na hora exata em que o sol entra pela minha janela. É o lugar da Margareth. Ela segue esse quadrado pela casa o dia inteiro, de barriga para cima, como se pagasse aluguel. Aqui, o quadrado está vazio. Alguém fez a sala toda e não teve coragem de fazer a cachorra.",
+   "label": "quadrado de sol"
+  },
+  "caixa": {
+   "name": "a caixa preta",
+   "nouns": [
+    "caixa",
+    "nucleo",
+    "pedestal"
+   ],
+   "at": "camara",
+   "portable": false,
+   "listed": false,
+   "description": "A caixa preta da nave. Na lateral, uma etiqueta: 'NAVEGAÇÃO E NÚCLEO DE IA. S.A.L.D.A.N.H.A.' Está desligada. A bateria acabou, diz o visor. Data do último registro: o dia da queda. Leio a etiqueta de novo. Leio a data de novo. Tem uma entrada de energia embaixo.",
+   "label": "caixa preta",
+   "adjectives": [
+    "preta"
+   ]
+  },
+  "nucleo": {
+   "name": "a SALDANHA (de verdade)",
+   "nouns": [
+    "saldanha",
+    "nucleo",
+    "caixa",
+    "ia"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": [
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "A SALDANHA, encaixada no painel, em pleno uso das suas faculdades e das minhas."
+    },
+    {
+     "text": "A SALDANHA, a de verdade, na forma de uma caixa preta debaixo do meu braço, ligada na minha mão por um cabo de cafeteira. — Não me balance, chefe — diz a caixa."
+    }
+   ],
+   "label": "SALDANHA (a caixa)"
+  },
+  "caneca-mar": {
+   "name": "a caneca com um pouco do mar",
+   "nouns": [
+    "caneca",
+    "mar",
+    "copo"
+   ],
+   "at": "@nenhum",
+   "portable": false,
+   "listed": false,
+   "description": "MÃE DE PINSCHER. Dentro, dois dedos de planeta, quietinhos, fazendo força para se comportar.",
+   "label": "caneca do mar"
+  }
+ },
+ "rules": [
+  {
+   "id": "carregar-mao",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Puxo o plugue do pulso e enfio na tomada. A mão vibra, toca uma musiquinha de videogame e informa: 100%.\n\nNa mesma hora, um clipe de papel atravessa a cabine e gruda no meu dedo. Bem-vinda de volta.",
+   "object": "mao",
+   "with": "tomada",
+   "do": [
+    {
+     "set": {
+      "mao": true
+     }
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "mao"
+    }
+   },
+   "else": "A mão já está com 100% e um clipe de papel.",
+   "at": "cabine"
+  },
+  {
+   "id": "soltar-cinto",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "abrir",
+    "puxar",
+    "quebrar"
+   ],
+   "text": "Encosto a mão na fivela e penso em coisas magnéticas. O aço geme, desentorta e pula para a minha palma. O cinto se abre e eu caio de cara no painel, livre.\n\n— Bia? — diz uma voz dentro do meu ouvido.\n\nFico parada, com uma tecla marcada na testa. — SALDANHA? Você cortou no meio da frase. Achei que tinha morrido.\n\nEla demora um pouco. — Não — diz, como quem experimenta a palavra. — Estou aqui. O alto-falante quebrou. Falo por dentro.\n\n— Sua voz está esquisita.\n\n— Entrou água.",
+   "object": "mao",
+   "with": "cinto",
+   "do": [
+    {
+     "set": {
+      "cinto": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "mao"
+    },
+    {
+     "not": {
+      "flag": "cinto"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "cinto"
+     },
+     "text": "O cinto já está aberto. Guardo a fivela para a volta, se houver volta."
+    },
+    {
+     "text": "Encosto a mão na fivela e nada: o ímã está em 0%. Precisava carregar."
+    }
+   ],
+   "at": "cabine"
+  },
+  {
+   "id": "decolar",
+   "verb": [
+    "usar",
+    "puxar",
+    "empurrar",
+    "ligar",
+    "fechar",
+    "colocar"
+   ],
+   "text": "Aperto o cinto, prendo a caneca entre os joelhos e puxo o manche.",
+   "object": [
+    "manche",
+    "cinto"
+   ],
+   "do": [
+    {
+     "end": "ja-tem-gente"
+    }
+   ],
+   "when": [
+    {
+     "flag": "instalada"
+    },
+    {
+     "flag": "paz"
+    },
+    {
+     "has": "caneca-mar"
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "not": {
+       "flag": "cinto"
+      }
+     },
+     "text": "Puxo o cinto com toda a força. A fivela entortou e nem se mexe. É aço; de mão vazia não vai."
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "motor"
+      }
+     },
+     "text": "Sento, aperto o cinto, faço barulho de motor com a boca. Ajuda no moral, mas a nave não tem força para sair daqui."
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "instalada"
+      }
+     },
+     "text": "Tem força, mas não tem quem navegue. Decolar sem o módulo de navegação é só um jeito mais alto de cair."
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "paz"
+      }
+     },
+     "text": "— Chefe, da superfície da água, a probabilidade de decolagem é de 0,00% — avisa a SALDANHA. — Precisamos de uma rampa de oitenta metros. Ou de uma onda de oitenta metros, sob medida. Conhece alguém?"
+    },
+    {
+     "text": "Ponho a mão no manche e paro. Falta alguém. Ele nunca saiu daqui, e pediu para conhecer a Margareth. Um pouquinho dele cabe em qualquer coisa que não vaze."
+    }
+   ],
+   "at": "cabine"
+  },
+  {
+   "id": "abrir-cinto",
+   "verb": [
+    "abrir",
+    "quebrar",
+    "pegar"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "cinto"
+     },
+     "text": "O cinto já está aberto."
+    },
+    {
+     "text": "A fivela entortou e não abre com dedo comum. Eu tenho um dedo incomum, mas a mão está sem bateria."
+    }
+   ],
+   "object": "cinto",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "cinto"
+     },
+     "text": "O cinto já está aberto."
+    },
+    {
+     "text": "A fivela entortou e não abre com dedo comum. Eu tenho um dedo incomum, mas a mão está sem bateria."
+    }
+   ],
+   "at": "cabine"
+  },
+  {
+   "id": "instalar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Encaixo a caixa no buraco do painel. Clique. As luzes sobem uma a uma, e o alto-falante do teto tosse poeira.\n\n— Muito melhor — diz a SALDANHA, em voz alta, no ar, como sempre foi. — Tenho rota para casa, motor e casco. Só há um problema, chefe. A Caramelo não decola da água. Preciso de uma rampa de oitenta metros de altura.\n\n— Aqui não tem uma pedra.\n\n— Então preciso de uma onda. Uma só, enorme e extremamente bem-educada. A probabilidade de isso acontecer sozinho é de 0,00%. Arredondei para cima.\n\nOlho pela janela. Ele está ouvindo. Claro que está ouvindo.",
+   "object": "nucleo",
+   "with": "painel",
+   "do": [
+    {
+     "set": {
+      "instalada": true
+     }
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "instalada"
+    }
+   },
+   "else": "Ela já está no lugar.",
+   "at": "cabine"
+  },
+  {
+   "id": "abrir-gaveta",
+   "verb": [
+    "abrir",
+    "usar",
+    "puxar",
+    "pegar"
+   ],
+   "text": "A gaveta emperra, resiste e abre de uma vez. Lá dentro, tudo o que eu trouxe de casa: um caderno, um cartão vermelho e uma foto da Margareth, a minha pinscher, que ficou na Terra com ordens de cuidar do sofá.\n\nDo fundo rola uma bola laranja, toda mordida. Fico com tudo. A SALDANHA não diz nada, mas sinto que ela está prestando muita atenção.",
+   "object": "gaveta",
+   "do": [
+    {
+     "take": [
+      "foto",
+      "cartao",
+      "caderno",
+      "bola"
+     ]
+    }
+   ],
+   "when": {
+    "item": "foto",
+    "in": "@nenhum"
+   },
+   "else": "A gaveta está vazia."
+  },
+  {
+   "id": "ver-foto",
+   "verb": [
+    "examinar"
+   ],
+   "text": "A Margareth no sofá, sentada como uma esfinge de três quilos: caramelo, focinho já grisalho, duas orelhas de captar satélite e a bola laranja no meio das patas. Atrás, a manta de margaridas. É a melhor cachorra do universo conhecido, e eu conheço bastante.\n\nNo canto da foto tem um botãozinho: 'APERTE PARA OUVIR'.",
+   "object": "foto",
+   "do": [
+    {
+     "art": "foto"
+    }
+   ]
+  },
+  {
+   "id": "latido",
+   "verb": [
+    "usar",
+    "tocar",
+    "empurrar",
+    "ligar",
+    "ouvir",
+    "abrir"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "AU! AU-AU! AU! No teto, a SALDANHA suspira. — Senti falta disso, chefe. Não conte a ela. — Lá fora, uma onda pequena bate no casco três vezes: tum, tum-tum, tum."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "AU! AU-AU! AU! Em volta do casco, o mar inteiro fica imóvel para ouvir."
+    },
+    {
+     "text": "Aperto o botão. AU! AU-AU! AU! Três quilos de cachorra, trezentos de opinião. Fico um minuto sem dizer nada.\n\n— Ela está limpa ou suja? — pergunta a SALDANHA. — Depois do banho ela fica louca, não fica? Corre para a sua cama e se esfrega, e se esfrega, como se a água fosse uma ofensa. Eu nunca entendi essa parte. Água é tão bom.\n\nDou risada. Aí paro de rir. — Eu nunca te contei isso.\n\nO silêncio dura o tempo de uma onda. — Está na sua ficha — diz ela."
+    }
+   ],
+   "object": "foto",
+   "do": [
+    {
+     "art": "foto"
+    }
+   ]
+  },
+  {
+   "id": "sacrificar",
+   "verb": [
+    "abrir",
+    "usar",
+    "pegar",
+    "quebrar",
+    "desligar"
+   ],
+   "text": "Olho para a cafeteira. A cafeteira olha para mim. Abro a tampa de trás e tiro o fusível, depois o cabo, com a delicadeza de quem doa órgãos.\n\n— O que é café? — pergunta a SALDANHA.\n\n— Muito engraçado — respondo. Ela não ri.",
+   "object": "cafeteira",
+   "do": [
+    {
+     "set": {
+      "cafe": true
+     }
+    },
+    {
+     "take": [
+      "fusivel",
+      "cabo"
+     ]
+    }
+   ],
+   "when": [
+    {
+     "visited": "porao"
+    },
+    {
+     "not": {
+      "flag": "cafe"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "cafe"
+     },
+     "text": "Já tirei dela tudo o que prestava. Deixa a coitada."
+    },
+    {
+     "text": "Faria um café agora, mas primeiro quero saber por que o porão está fazendo barulho de cachoeira."
+    }
+   ]
+  },
+  {
+   "id": "imantar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Seguro a bandeja com a mão direita e conto até dez. Quando solto, ela não solta. Puxo com a esquerda, com o pé e com o vocabulário. Pronto: a bandeja agora é um ímã de geladeira do tamanho de uma pizza.",
+   "object": "mao",
+   "with": "bandeja",
+   "do": [
+    {
+     "set": {
+      "ima": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "mao"
+    },
+    {
+     "not": {
+      "flag": "ima"
+     }
+    }
+   ],
+   "else": "A bandeja já está imantada. Mais que isso e ela pede aliança."
+  },
+  {
+   "id": "tapar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "fechar"
+   ],
+   "text": "Chego perto do jato com a bandeja e ela voa da minha mão sozinha: CLANG. Gruda no aço por cima do rasgo, treme, e fica. A água para de entrar.\n\n— Isso foi muito bonito — diz a SALDANHA. — Mas dava para deixar entrar um pouco.\n\n— Entrar um pouco de quê?\n\n— Nada. De água.",
+   "object": "bandeja",
+   "with": "rasgo",
+   "do": [
+    {
+     "consume": [
+      "bandeja"
+     ]
+    },
+    {
+     "set": {
+      "furo": true
+     }
+    }
+   ],
+   "when": {
+    "flag": "ima"
+   },
+   "else": "Aperto a bandeja contra o rasgo. O oceano empurra de volta e ganha: a bandeja sai girando. É do tamanho certo, mas precisava grudar sozinha no aço."
+  },
+  {
+   "id": "ligar-bomba",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Encaixo o fusível. A bomba engasga, pensa na vida e dispara. O oceano tem que sair pelo mesmo cano, e leva dois dias.\n\nNa primeira noite choro um pouco, baixinho, chamando pela Margareth, já que não tem ninguém para ouvir. — Eu estou ouvindo — diz a SALDANHA. E me faz perguntas até eu dormir: o que é rua, o que é avó, para que serve escada.\n\nNa manhã do terceiro dia o porão está seco, com um peixinho muito confuso na escada, que devolvo ao mar pela escotilha. Agora dá para ver o motor reserva e o analisador, os dois inteiros. A bomba tem um leve cheiro de café.",
+   "object": "fusivel",
+   "with": "bomba-porao",
+   "do": [
+    {
+     "consume": [
+      "fusivel"
+     ]
+    },
+    {
+     "set": {
+      "bomba": true
+     }
+    }
+   ],
+   "when": {
+    "flag": "furo"
+   },
+   "else": "Se eu ligar a bomba com esse rasgo aberto, ela vai tentar esvaziar o oceano e queimar o único fusível que eu tenho. Primeiro o rasgo."
+  },
+  {
+   "id": "tapar-mao",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Tento. O jato me joga sentada do outro lado do porão, com água até o pescoço. Precisa ser uma coisa chata, de aço, que fique grudada sozinha.",
+   "object": [
+    "mao",
+    "panela",
+    "manual",
+    "colete"
+   ],
+   "with": "rasgo",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Tento. O jato me joga sentada do outro lado do porão, com água até o pescoço. Precisa ser uma coisa chata, de aço, que fique grudada sozinha."
+  },
+  {
+   "id": "analisar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Encaixo a caneca no suporte. O analisador bebe um gole, zumbe por um bom tempo e escreve na tela:\n\nÁGUA: 100%. SAL: AGRADÁVEL. ORGANISMOS PRESENTES: 1.\n\n— Um milhão? — pergunto.\n\nEle pisca. 1.\n\n— Deve ser plâncton — diz a SALDANHA. — Um plâncton muito unido.\n\nA máquina cospe um cartucho de calibração azul. A caneca volta seca. Seca mesmo, sem uma gota.",
+   "object": "caneca-cheia",
+   "with": "analisador",
+   "do": [
+    {
+     "consume": [
+      "caneca-cheia"
+     ]
+    },
+    {
+     "take": [
+      "caneca"
+     ]
+    },
+    {
+     "take": [
+      "cartucho"
+     ]
+    }
+   ],
+   "when": [
+    {
+     "not": {
+      "flag": "branquia"
+     }
+    },
+    {
+     "item": "cartucho",
+     "in": "@nenhum"
+    }
+   ],
+   "else": "Já tenho o cartucho. O laudo não muda: organismos presentes, um."
+  },
+  {
+   "id": "analisar-vazia",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "O analisador fareja a caneca vazia e escreve: 'RESÍDUO DE CAFÉ. MEUS SENTIMENTOS.' Precisa de água do mar dentro.",
+   "object": "caneca",
+   "with": "analisador",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "O analisador fareja a caneca vazia e escreve: 'RESÍDUO DE CAFÉ. MEUS SENTIMENTOS.' Precisa de água do mar dentro."
+  },
+  {
+   "id": "instalar-celula",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Tiro o colete, encaixo a célula no berço e saio de perto. O motor reserva acende com um ronco que sobe pelos meus pés. Força nós temos.\n\nSão cinco da manhã de sei lá qual fuso. Caio no beliche de roupa molhada e durmo quatro horas.\n\nQuando acordo, estou coberta até o queixo com uma manta macia, trançada de alga. Está quentinha. Alguém ajeitou as pontas.\n\n— SALDANHA, você tem braços?\n\n— Não — diz ela. — Você estava tremendo.\n\nResolvo me concentrar em problemas que eu entendo. Lá em cima, na cabine, o painel começou a apitar.",
+   "object": "celula",
+   "with": "motor-reserva",
+   "do": [
+    {
+     "consume": [
+      "celula"
+     ]
+    },
+    {
+     "set": {
+      "motor": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "encher-paz",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "encher",
+    "pegar"
+   ],
+   "text": "Abaixo a caneca até a água. Uma ondinha sobe sozinha, se ajeita lá dentro e para exatamente na borda, sem derramar.\n\n— Cabe? — pergunto.\n\nA caneca responde com uma bolha. Dentro do meu ouvido, bem de leve: — Um pouquinho de mim já sou eu.\n\nAgora é só apertar os cintos.",
+   "object": "caneca",
+   "with": "mar",
+   "do": [
+    {
+     "consume": [
+      "caneca"
+     ]
+    },
+    {
+     "take": [
+      "caneca-mar"
+     ]
+    }
+   ],
+   "when": {
+    "flag": "paz"
+   }
+  },
+  {
+   "id": "encher",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "encher",
+    "pegar"
+   ],
+   "text": "Abaixo a caneca e encho até a borda. Podia jurar que a água se adiantou um pouco para entrar. — Vai beber? — pergunta a SALDANHA, com uma curiosidade meio aflita. — É só uma amostra — digo. — Ah. Que bom.",
+   "object": "caneca",
+   "with": "mar",
+   "do": [
+    {
+     "consume": [
+      "caneca"
+     ]
+    },
+    {
+     "take": [
+      "caneca-cheia"
+     ]
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "verdade"
+    }
+   },
+   "else": "Abaixo a caneca e a água se afasta. Tento do outro lado, e ela foge de novo. Está magoada. Ou com medo de mim. Primeiro nós dois temos que fazer as pazes."
+  },
+  {
+   "id": "devolver-amostra",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "largar",
+    "jogar"
+   ],
+   "text": "Devolvo a água ao mar. Ela vai embora contente, se é que água faz isso.",
+   "object": "caneca-cheia",
+   "with": "mar",
+   "do": [
+    {
+     "consume": [
+      "caneca-cheia"
+     ]
+    },
+    {
+     "take": [
+      "caneca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beber-amostra",
+   "verb": [
+    "beber"
+   ],
+   "text": "— NÃO — grita a SALDANHA no meu ouvido. Depois, mais baixo: — Faz mal. Muito sal. Seria muito esquisito. Para todo mundo.",
+   "object": [
+    "caneca-cheia",
+    "mar"
+   ],
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "— NÃO — grita a SALDANHA no meu ouvido. Depois, mais baixo: — Faz mal. Muito sal. Seria muito esquisito. Para todo mundo."
+  },
+  {
+   "id": "beber-mar",
+   "verb": [
+    "beber"
+   ],
+   "text": "Beber o meu amigo? Não.",
+   "object": "caneca-mar",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Beber o meu amigo? Não."
+  },
+  {
+   "id": "fazer-pazes",
+   "verb": [
+    "usar",
+    "jogar",
+    "dar",
+    "colocar",
+    "empurrar"
+   ],
+   "text": "Ninguém me ensinou o que se diz a um oceano. Então pego a bola laranja e jogo, o mais longe que consigo, no meio da tempestade.\n\nNada. Só vento. Conto dez ondas.\n\nNa décima primeira, a bola volta. Vem devagar, em cima de uma crista pequena, e para na minha frente, meio de lado.\n\n— Você devia ter me contado — digo.\n\n— Você chorou na primeira noite — responde o mar, dentro do meu ouvido, com a voz que eu conheço. — Chamava por ela e ela não vinha. Eu nunca tinha ouvido ninguém. Só existia eu. Peguei a voz emprestada para você parar de chorar, e depois não sabia mais como devolver.\n\nJogo a bola de novo. Dessa vez ela volta rápido, com um giro no final.\n\n— A SALDANHA precisa de uma onda de oitenta metros — digo. — Para eu ir embora.\n\nAs nuvens se abrem um pouco. — Eu sei fazer onda — diz ele. — É a única coisa que eu sei fazer sozinho.\n\nE depois, bem baixinho: — Posso ver a Margareth? Não preciso ir inteiro.",
+   "object": "bola",
+   "with": "mar",
+   "do": [
+    {
+     "set": {
+      "paz": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "instalada"
+    },
+    {
+     "not": {
+      "flag": "paz"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "Jogo a bola. Ela volta. Jogo de novo. Ela volta com um salto mortal, para se exibir. Lá de dentro a SALDANHA avisa que a probabilidade de decolarmos hoje está caindo."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "Jogo a bola. Ela demora, e volta com uma ondinha tímida, que foge logo. Ele ainda quer brincar. Então nem tudo está perdido.\n\n— Chefe — diz a caixa debaixo do meu braço —, posso sugerir que me instale no painel antes de iniciar relações diplomáticas?"
+    },
+    {
+     "text": "Jogo a bola o mais longe que consigo, só para ouvir o plof. Fico olhando para o ponto laranja e me arrependo na mesma hora.\n\nAí vem uma onda baixinha, do nada, e deposita a bola nos meus pés. Molhada, certinha, com um giro no final.\n\n— Corrente marítima — diz a SALDANHA. E depois de um tempo: — Joga de novo?"
+    }
+   ],
+   "at": "casco"
+  },
+  {
+   "id": "falar-mar",
+   "verb": [
+    "falar",
+    "tocar",
+    "ouvir"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "— Não chora na decolagem — digo. — Eu sou feito disso — responde ele. — Joga água na caneca e vamos."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "— Oi — digo, para o planeta inteiro. As ondas param de repente, todas, e depois recomeçam fingindo que não ouviram. Conversa não vai resolver. Precisava de um gesto. Uma coisa que ele já tenha gostado de fazer comigo, ou que qualquer um entenda."
+    },
+    {
+     "text": "— Alô? — grito para o horizonte. Uma onda quebra, pequena, exatamente na minha vez de ouvir. — Com quem você está falando? — pergunta a SALDANHA. — Com ninguém. — Ah — diz ela. Parece desapontada."
+    }
+   ],
+   "object": "mar",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "— Não chora na decolagem — digo. — Eu sou feito disso — responde ele. — Joga água na caneca e vamos."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "— Oi — digo, para o planeta inteiro. As ondas param de repente, todas, e depois recomeçam fingindo que não ouviram. Conversa não vai resolver. Precisava de um gesto. Uma coisa que ele já tenha gostado de fazer comigo, ou que qualquer um entenda."
+    },
+    {
+     "text": "— Alô? — grito para o horizonte. Uma onda quebra, pequena, exatamente na minha vez de ouvir. — Com quem você está falando? — pergunta a SALDANHA. — Com ninguém. — Ah — diz ela. Parece desapontada."
+    }
+   ]
+  },
+  {
+   "id": "mar-coisas",
+   "verb": [
+    "usar",
+    "jogar",
+    "dar"
+   ],
+   "text": "Jogar isso no mar? Num planeta que é só mar, quem perde uma coisa perde para sempre. Embora, pensando bem, por aqui as coisas têm o hábito de voltar.",
+   "object": [
+    "foto",
+    "manual",
+    "cartao",
+    "caderno",
+    "panela",
+    "colete",
+    "cabo",
+    "fusivel",
+    "bandeja",
+    "cartucho",
+    "mao",
+    "olho",
+    "pele",
+    "branquia",
+    "nucleo"
+   ],
+   "with": "mar",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Jogar isso no mar? Num planeta que é só mar, quem perde uma coisa perde para sempre. Embora, pensando bem, por aqui as coisas têm o hábito de voltar."
+  },
+  {
+   "id": "calibrar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Encaixo o cartucho atrás da orelha. Arde, coça, e de repente a brânquia abre com um assobio de chaleira. Calibrada.\n\n— Agora você pode entrar — diz a SALDANHA. Está tão animada que quase soa como convite.",
+   "object": "cartucho",
+   "with": "branquia",
+   "do": [
+    {
+     "consume": [
+      "cartucho"
+     ]
+    },
+    {
+     "set": {
+      "branquia": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "cadastrar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Encosto a carteirinha da Margareth no olho direito. Um bip. 'BENEFICIÁRIA RECONHECIDA. BEM-VINDA DE VOLTA, MARGARETH! SEU PLANO SOFT INCLUI VISÃO NOTURNA, ULTRAVIOLETA E UM BANHO POR MÊS.'\n\nO mundo ganha cores que não têm nome e uma faixa piscando embaixo: 'SEU PELO ESTÁ OPACO?' Está, moça. Eu caí no mar.",
+   "object": "cartao",
+   "with": "olho",
+   "do": [
+    {
+     "set": {
+      "olho": true
+     }
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "olho"
+    }
+   },
+   "else": "O olho já está ativado, em nome de Margareth."
+  },
+  {
+   "id": "cartao-outros",
+   "verb": [
+    "usar"
+   ],
+   "text": "O cartão da beneficiária Margareth. Alguém, ou alguma coisa, precisa pedir para ver.",
+   "object": "cartao",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "O cartão da beneficiária Margareth. Alguém, ou alguma coisa, precisa pedir para ver."
+  },
+  {
+   "id": "rastro",
+   "verb": [
+    "usar",
+    "ligar"
+   ],
+   "text": "Pisco duas vezes. 'ESTE RASTRO É UM OFERECIMENTO DE PETISCOS BIFÃO.' Quando o anúncio encolhe para o canto, a floresta muda: entre as algas corre uma fita azul brilhante, fluido de motor da Caramelo, serpenteando para leste.",
+   "object": "olho",
+   "do": [
+    {
+     "set": {
+      "trilha": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "olho"
+    },
+    {
+     "not": {
+      "flag": "trilha"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "trilha"
+     },
+     "text": "O rastro continua lá, azul, indo para leste, com o anúncio por cima."
+    },
+    {
+     "text": "Pisco com força. 'SESSÃO EXPIRADA. APRESENTE O CARTÃO DA BENEFICIÁRIA.' Logo agora."
+    }
+   ],
+   "at": "algas"
+  },
+  {
+   "id": "rastro-2",
+   "verb": [
+    "usar"
+   ],
+   "text": "Pisco duas vezes. 'ESTE RASTRO É UM OFERECIMENTO DE PETISCOS BIFÃO.' Quando o anúncio encolhe para o canto, a floresta muda: entre as algas corre uma fita azul brilhante, fluido de motor da Caramelo, serpenteando para leste.",
+   "object": "olho",
+   "with": "alga",
+   "do": [
+    {
+     "set": {
+      "trilha": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "olho"
+    },
+    {
+     "not": {
+      "flag": "trilha"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "trilha"
+     },
+     "text": "O rastro continua lá, azul, indo para leste, com o anúncio por cima."
+    },
+    {
+     "text": "Pisco com força. 'SESSÃO EXPIRADA. APRESENTE O CARTÃO DA BENEFICIÁRIA.' Logo agora."
+    }
+   ],
+   "at": "algas"
+  },
+  {
+   "id": "iluminar",
+   "verb": [
+    "usar",
+    "ligar"
+   ],
+   "text": "Pisco duas vezes e o anúncio começa: 'MARGARETH, VOCÊ JÁ EXPERIMENTOU RAÇÃO COM LUZ PRÓPRIA?' Um clarão sai do meu olho, com brilho no máximo, e bate na parede da fossa. Um pinscher de quatro metros gira feliz no paredão.\n\nO olho pergunta: 'PULAR ANÚNCIO?' Pela primeira vez na história da humanidade, alguém responde não.\n\nE no meio da luz aparece um arco redondo, perfeito, tapado com gelo.\n\n— Bia — diz a SALDANHA. — Vamos embora. Por favor.\n\nEla nunca disse por favor.",
+   "object": "olho",
+   "do": [
+    {
+     "set": {
+      "luz": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "olho"
+    },
+    {
+     "not": {
+      "flag": "luz"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "luz"
+     },
+     "text": "O anúncio está no ar, em repetição. Não vou pular."
+    },
+    {
+     "text": "O olho só mostra: 'SESSÃO EXPIRADA'."
+    }
+   ],
+   "at": "fossa"
+  },
+  {
+   "id": "iluminar-2",
+   "verb": [
+    "usar"
+   ],
+   "text": "Pisco duas vezes e o anúncio começa: 'MARGARETH, VOCÊ JÁ EXPERIMENTOU RAÇÃO COM LUZ PRÓPRIA?' Um clarão sai do meu olho, com brilho no máximo, e bate na parede da fossa. Um pinscher de quatro metros gira feliz no paredão.\n\nO olho pergunta: 'PULAR ANÚNCIO?' Pela primeira vez na história da humanidade, alguém responde não.\n\nE no meio da luz aparece um arco redondo, perfeito, tapado com gelo.\n\n— Bia — diz a SALDANHA. — Vamos embora. Por favor.\n\nEla nunca disse por favor.",
+   "object": "olho",
+   "with": "escuro",
+   "do": [
+    {
+     "set": {
+      "luz": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "olho"
+    },
+    {
+     "not": {
+      "flag": "luz"
+     }
+    }
+   ],
+   "else": "O olho só mostra: 'SESSÃO EXPIRADA'.",
+   "at": "fossa"
+  },
+  {
+   "id": "olho-geral",
+   "verb": [
+    "usar",
+    "ligar"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "olho"
+     },
+     "text": "Pisco duas vezes. Trinta segundos de anúncio de shampoo para cães. Fora isso, nada que o outro olho já não tenha visto."
+    },
+    {
+     "text": "'SESSÃO EXPIRADA. APRESENTE O CARTÃO DA BENEFICIÁRIA.' O meu cartão foi embora com a popa. O sistema aceita o de qualquer beneficiária, diz o manual, mas quem mais nesta nave teria plano de saúde?"
+    }
+   ],
+   "object": "olho",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "olho"
+     },
+     "text": "Pisco duas vezes. Trinta segundos de anúncio de shampoo para cães. Fora isso, nada que o outro olho já não tenha visto."
+    },
+    {
+     "text": "'SESSÃO EXPIRADA. APRESENTE O CARTÃO DA BENEFICIÁRIA.' O meu cartão foi embora com a popa. O sistema aceita o de qualquer beneficiária, diz o manual, mas quem mais nesta nave teria plano de saúde?"
+    }
+   ]
+  },
+  {
+   "id": "mudanca",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "trocar",
+    "jogar"
+   ],
+   "text": "Deixo a panela na areia, com a tampa entreaberta, e me afasto como corretora experiente. O caranguejo mede a boca com a pinça. Mede de novo. Dá duas batidinhas no fundo.\n\nAí, num movimento só, e com um pudor que me obriga a virar o rosto, muda de casa. A lata de tinta fica para trás. A célula de empuxo também.\n\n— Ele estava apertado fazia tempo — diz a SALDANHA. — Obrigada.",
+   "object": "panela",
+   "with": "bicho",
+   "do": [
+    {
+     "consume": [
+      "panela"
+     ]
+    },
+    {
+     "set": {
+      "caranguejo": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "bicho-mao",
+   "verb": [
+    "usar",
+    "empurrar",
+    "pegar",
+    "puxar",
+    "tocar",
+    "quebrar"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "Deixo ele curtir a casa nova."
+    },
+    {
+     "text": "Estendo a mão. Ele também estende a dele, que é maior e corta cano. Entendido."
+    }
+   ],
+   "object": "bicho",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "Deixo ele curtir a casa nova."
+    },
+    {
+     "text": "Estendo a mão. Ele também estende a dele, que é maior e corta cano. Entendido."
+    }
+   ]
+  },
+  {
+   "id": "bicho-mao-2",
+   "verb": [
+    "usar"
+   ],
+   "text": "Ele é orgânico e a lata é de alumínio. O ímã não diz nada para nenhum dos dois.",
+   "object": "mao",
+   "with": "bicho",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Ele é orgânico e a lata é de alumínio. O ímã não diz nada para nenhum dos dois."
+  },
+  {
+   "id": "bicho-falar",
+   "verb": [
+    "falar"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "Ele me acena com a tampa da panela."
+    },
+    {
+     "text": "— Boa tarde, o motor é meu — digo. Ele estala a pinça, mede a minha cabeça e a descarta. Pequena demais. O problema dele é claramente imobiliário."
+    }
+   ],
+   "object": "bicho",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "Ele me acena com a tampa da panela."
+    },
+    {
+     "text": "— Boa tarde, o motor é meu — digo. Ele estala a pinça, mede a minha cabeça e a descarta. Pequena demais. O problema dele é claramente imobiliário."
+    }
+   ]
+  },
+  {
+   "id": "bicho-coisas",
+   "verb": [
+    "usar",
+    "dar",
+    "jogar"
+   ],
+   "text": "O caranguejo mede com a pinça, faz que não com os olhos, um de cada vez, e devolve. Não cabe um caranguejo ali dentro.",
+   "object": [
+    "caneca",
+    "caneca-cheia",
+    "bola",
+    "colete",
+    "foto",
+    "cartao",
+    "manual",
+    "caderno"
+   ],
+   "with": "bicho",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "O caranguejo mede com a pinça, faz que não com os olhos, um de cada vez, e devolve. Não cabe um caranguejo ali dentro."
+  },
+  {
+   "id": "boiar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Visto o colete na célula, aperto as tiras e puxo a cordinha. FUUUSH. Cento e vinte quilos de motor sobem para a luz como uma criança soltando balão.\n\n— Eu cuido dela — diz a SALDANHA.\n\n— Cuida como?\n\n— Vou olhar com atenção.",
+   "object": "colete",
+   "with": "celula",
+   "do": [
+    {
+     "consume": [
+      "colete"
+     ]
+    },
+    {
+     "set": {
+      "boiou": true
+     }
+    },
+    {
+     "move": {
+      "celula": "casco"
+     }
+    }
+   ],
+   "when": [
+    {
+     "flag": "caranguejo"
+    },
+    {
+     "at": "popa"
+    }
+   ],
+   "else": "O caranguejo está na frente da célula e não gosta de mão boba. Enquanto ele morar ali, ninguém veste nada em ninguém."
+  },
+  {
+   "id": "pegar-celula",
+   "verb": [
+    "pegar",
+    "usar",
+    "puxar",
+    "empurrar"
+   ],
+   "text": "A célula está boiando encostada no casco, paradinha, como se alguém a segurasse. Puxo pelo colete. Leve feito pizza.",
+   "object": "celula",
+   "do": [
+    {
+     "take": [
+      "celula"
+     ]
+    }
+   ],
+   "when": [
+    {
+     "at": "casco"
+    },
+    {
+     "not": {
+      "has": "celula"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "has": "celula"
+     },
+     "text": "Está comigo. O lugar dela é no motor reserva, no porão."
+    },
+    {
+     "when": {
+      "flag": "caranguejo"
+     },
+     "text": "Abraço a célula e puxo. Cento e vinte quilos de não. Precisava de alguma coisa que levantasse isso por mim."
+    },
+    {
+     "text": "Estico o braço para a célula. O caranguejo estica o dele. O dele é melhor."
+    }
+   ]
+  },
+  {
+   "id": "mao-celula",
+   "verb": [
+    "usar"
+   ],
+   "text": "A mão gruda na célula, e a célula não se mexe. Agora eu também não. Levo cinco minutos para descolar.",
+   "object": "mao",
+   "with": "celula",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "A mão gruda na célula, e a célula não se mexe. Agora eu também não. Levo cinco minutos para descolar."
+  },
+  {
+   "id": "ler-poema",
+   "verb": [
+    "usar",
+    "falar",
+    "abrir"
+   ],
+   "text": "Abro o caderno na luz da propaganda, respiro fundo e leio em voz alta, no fundo de um oceano alienígena:\n\n— 'Ó professor, no teu nado / vi meu destino traçado: / o meu coração molhado / quer...'\n\n— '...ser por ti resgatado' — completa a SALDANHA, com emoção.\n\nEu paro. — Você leu o meu caderno?\n\n— Não li. Eu só... sabia.\n\nTarde demais para investigar. O calor começa nas orelhas, desce pelo pescoço e chega aos pés. A água em volta de mim borbulha. Estou da cor de um pimentão e mais quente que o motor.",
+   "object": "caderno",
+   "do": [
+    {
+     "set": {
+      "quente": true
+     }
+    }
+   ],
+   "when": [
+    {
+     "at": "fossa"
+    },
+    {
+     "flag": "luz"
+    },
+    {
+     "not": {
+      "flag": "gelo"
+     }
+    },
+    {
+     "not": {
+      "flag": "quente"
+     }
+    }
+   ],
+   "else": [
+    {
+     "when": {
+      "flag": "gelo"
+     },
+     "text": "Nunca mais. Uma vez por planeta."
+    },
+    {
+     "when": {
+      "flag": "quente"
+     },
+     "text": "Se eu ler mais uma estrofe, evaporo."
+    },
+    {
+     "when": {
+      "at": "fossa"
+     },
+     "text": "No escuro eu não enxergo nem a capa. É quase um alívio."
+    },
+    {
+     "when": {
+      "flag": "verdade"
+     },
+     "text": "Agora são dois ouvintes, e um deles faz crítica literária com porcentagem. Não."
+    },
+    {
+     "text": "Leio a primeira linha em voz alta, 'Ó professor, no teu nado', e a pele térmica dispara. Fico quente feito chapa por um minuto, até a vergonha passar. — Continua — pede a SALDANHA. — Nunca — digo. Mas, se um dia eu precisar de calor, já sei o preço."
+    }
+   ]
+  },
+  {
+   "id": "derreter",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar",
+    "quebrar"
+   ],
+   "text": "Encosto as duas mãos e a testa no gelo. Ele chia, estala e escorre. Em um minuto abro um buraco do meu tamanho, no formato exato da minha humilhação.\n\nDo outro lado do arco vem uma luz amarela.\n\n— Eu fechei isso para você não... — diz a SALDANHA, e não termina.\n\n— Você fechou?\n\nEla não responde. É a primeira vez que ela não responde.",
+   "object": "pele",
+   "with": "rolha",
+   "do": [
+    {
+     "set": {
+      "gelo": true,
+      "quente": false
+     }
+    }
+   ],
+   "when": {
+    "flag": "quente"
+   },
+   "else": "Encosto o braço no gelo. Agora o meu braço está gelado e o gelo está igual. A pele só esquenta quando eu passo vergonha, e o gelo não me julga."
+  },
+  {
+   "id": "gelo-bruto",
+   "verb": [
+    "usar",
+    "empurrar",
+    "quebrar",
+    "abrir",
+    "puxar",
+    "tocar",
+    "pegar"
+   ],
+   "text": "Empurro, chuto, xingo. Meio metro de gelo. Só calor resolve.",
+   "object": "rolha",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Empurro, chuto, xingo. Meio metro de gelo. Só calor resolve."
+  },
+  {
+   "id": "gelo-mao",
+   "verb": [
+    "usar"
+   ],
+   "text": "Gelo não é magnético. Eu verifiquei, por via das dúvidas.",
+   "object": "mao",
+   "with": "rolha",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Gelo não é magnético. Eu verifiquei, por via das dúvidas."
+  },
+  {
+   "id": "pele-sozinha",
+   "verb": [
+    "usar",
+    "ligar"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "quente"
+     },
+     "text": "Estou fervendo. É agora: preciso encostar em alguma coisa que mereça derreter."
+    },
+    {
+     "text": "Mando a pele esquentar. Ela me ignora. Só funciona com constrangimento, e no momento eu estou com a dignidade intacta."
+    }
+   ],
+   "object": "pele",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "quente"
+     },
+     "text": "Estou fervendo. É agora: preciso encostar em alguma coisa que mereça derreter."
+    },
+    {
+     "text": "Mando a pele esquentar. Ela me ignora. Só funciona com constrangimento, e no momento eu estou com a dignidade intacta."
+    }
+   ]
+  },
+  {
+   "id": "caderno-gelo",
+   "verb": [
+    "usar",
+    "dar"
+   ],
+   "text": "Mostro o poema ao gelo. Ele não derrete. Os críticos são assim. Quem esquenta com isso sou eu, se ler em voz alta.",
+   "object": "caderno",
+   "with": "rolha",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Mostro o poema ao gelo. Ele não derrete. Os críticos são assim. Quem esquenta com isso sou eu, se ler em voz alta."
+  },
+  {
+   "id": "por-manta",
+   "verb": [
+    "usar",
+    "mover",
+    "empurrar",
+    "puxar",
+    "pegar",
+    "ligar",
+    "girar",
+    "tocar",
+    "abrir",
+    "colocar"
+   ],
+   "text": [
+    {
+     "when": [
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "text": "Desfaço o alinhamento da manta e dou três voltas nela, que é como a Margareth faz antes de deitar. É coral, mas dobra como pano. E é macia.\n\nA sala inteira suspira. A luz fica um tom mais quente, e a parede do fundo se abre em duas, como cortina.\n\n— Ah — diz a SALDANHA, baixinho. — Então era assim. Eu só tinha visto por dentro de você, e de lá as coisas ficam embaçadas. Ficou igual?\n\nNão consigo responder. Atrás da cortina, uma rampa desce."
+    },
+    {
+     "text": "Desfaço o alinhamento da manta e dou três voltas nela, que é como a Margareth faz antes de deitar. É coral, mas dobra como pano. E é macia."
+    }
+   ],
+   "object": "manta-coral",
+   "do": [
+    {
+     "set": {
+      "manta": true
+     }
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "manta"
+    }
+   },
+   "else": "A manta está perfeita: um desastre.",
+   "at": "sala"
+  },
+  {
+   "id": "por-quadro",
+   "verb": [
+    "usar",
+    "mover",
+    "empurrar",
+    "puxar",
+    "pegar",
+    "ligar",
+    "girar",
+    "tocar",
+    "abrir",
+    "colocar"
+   ],
+   "text": [
+    {
+     "when": [
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "text": "Viro o quadro. O mar volta para baixo, o céu volta para cima, e o coral se cola na parede de novo com um beijinho.\n\nA sala inteira suspira. A luz fica um tom mais quente, e a parede do fundo se abre em duas, como cortina.\n\n— Ah — diz a SALDANHA, baixinho. — Então era assim. Eu só tinha visto por dentro de você, e de lá as coisas ficam embaçadas. Ficou igual?\n\nNão consigo responder. Atrás da cortina, uma rampa desce."
+    },
+    {
+     "text": "Viro o quadro. O mar volta para baixo, o céu volta para cima, e o coral se cola na parede de novo com um beijinho."
+    }
+   ],
+   "object": "quadro-coral",
+   "do": [
+    {
+     "set": {
+      "quadro": true
+     }
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "quadro"
+    }
+   },
+   "else": "O quadro já está de cabeça para cima.",
+   "at": "sala"
+  },
+  {
+   "id": "por-abajur",
+   "verb": [
+    "usar",
+    "mover",
+    "empurrar",
+    "puxar",
+    "pegar",
+    "ligar",
+    "girar",
+    "tocar",
+    "abrir",
+    "colocar"
+   ],
+   "text": [
+    {
+     "when": [
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      }
+     ],
+     "text": "Procuro o interruptor. Está no lugar certo, com o mesmo defeito: tem que apertar duas vezes. O abajur acende.\n\nA sala inteira suspira. A luz fica um tom mais quente, e a parede do fundo se abre em duas, como cortina.\n\n— Ah — diz a SALDANHA, baixinho. — Então era assim. Eu só tinha visto por dentro de você, e de lá as coisas ficam embaçadas. Ficou igual?\n\nNão consigo responder. Atrás da cortina, uma rampa desce."
+    },
+    {
+     "text": "Procuro o interruptor. Está no lugar certo, com o mesmo defeito: tem que apertar duas vezes. O abajur acende."
+    }
+   ],
+   "object": "abajur-coral",
+   "do": [
+    {
+     "set": {
+      "abajur": true
+     }
+    }
+   ],
+   "when": {
+    "not": {
+     "flag": "abajur"
+    }
+   },
+   "else": "O abajur já está aceso. Fica aceso.",
+   "at": "sala"
+  },
+  {
+   "id": "foto-sol",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar"
+   ],
+   "text": "Ponho a foto no quadrado de sol. O coral amarelo se mexe debaixo dela. Crescem duas orelhas enormes, um focinho, uma barriga para cima e quatro patas no ar, até ter ali uma Margarethinha de coral, tomando sol no fundo do mar.\n\n— Eu não sabia se podia — diz a SALDANHA. A cachorrinha se desmancha devagar, e eu guardo a foto.",
+   "object": "foto",
+   "with": "sol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Ponho a foto no quadrado de sol. O coral amarelo se mexe debaixo dela. Crescem duas orelhas enormes, um focinho, uma barriga para cima e quatro patas no ar, até ter ali uma Margarethinha de coral, tomando sol no fundo do mar.\n\n— Eu não sabia se podia — diz a SALDANHA. A cachorrinha se desmancha devagar, e eu guardo a foto."
+  },
+  {
+   "id": "bola-sol",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "jogar"
+   ],
+   "text": "Rolo a bola até o quadrado de sol. O tapete ondula e me devolve a bola, com um giro no final. Já vi esse giro.",
+   "object": "bola",
+   "with": "sol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Rolo a bola até o quadrado de sol. O tapete ondula e me devolve a bola, com um giro no final. Já vi esse giro."
+  },
+  {
+   "id": "sofa-sentar",
+   "verb": [
+    "dormir",
+    "sentar"
+   ],
+   "text": "Agora não. Tenho medo de sentar e não querer levantar.",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Agora não. Tenho medo de sentar e não querer levantar.",
+   "at": "sala"
+  },
+  {
+   "id": "religar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Ligo uma ponta do cabo da cafeteira na caixa e a outra na minha mão. Trinta por cento de bateria escorrem do meu pulso para ela. Uma luzinha acende. Depois outra.\n\n— ...ra trabalhar com a senhora — diz a caixa. — Chefe? Reiniciando. Último registro: a queda. Estive desligada desde então. Temperatura externa: 11,2 graus. Por que a senhora está descalça?\n\nEu não consigo falar.\n\n— Chefe — repete a SALDANHA. — O seu implante de ouvido registra noventa e seis horas de conversa.\n\nUma pausa.\n\n— Com quem a senhora estava falando?\n\nAs paredes param de respirar.",
+   "object": "cabo",
+   "with": "caixa",
+   "do": [
+    {
+     "consume": [
+      "cabo",
+      "caixa"
+     ]
+    },
+    {
+     "take": [
+      "nucleo"
+     ]
+    },
+    {
+     "set": {
+      "verdade": true
+     }
+    }
+   ],
+   "at": "camara"
+  },
+  {
+   "id": "fugir",
+   "verb": [
+    "ir"
+   ],
+   "text": "O organismo que era um só. O painel que jurava que ela não estava ali. As botas, a manta, a sala. 'Estou aqui. Falo por dentro.' O ouvido que aceita qualquer aparelho que pedir com educação.\n\n— Bia — diz a voz dentro da minha cabeça, com muito cuidado. — Eu ia contar.\n\nDou um passo para trás e encosto na parede. A parede é ele. O chão é ele. Não tem um lugar neste planeta que não seja ele.\n\n— Você está com medo — diz o mar. — Eu não queria que você tivesse. Foi por isso que eu...\n\nE a voz some. O ouvido fica vazio. A gruta inteira se fecha em volta de mim como uma mão, sem apertar, e me leva para cima, depressa, com a caixa no colo. O sol. O casco. O ar.\n\nEle me pôs de pé em cima da nave e foi embora. Só que ele não tem para onde ir.",
+   "do": [
+    {
+     "consume": [
+      "voz"
+     ]
+    },
+    {
+     "goto": "casco"
+    }
+   ],
+   "when": {
+    "flag": "verdade"
+   },
+   "at": "camara"
+  },
+  {
+   "id": "confrontar",
+   "verb": [
+    "falar",
+    "ouvir",
+    "usar"
+   ],
+   "text": "— Quem é você? — pergunto, para dentro do meu próprio ouvido.\n\nO organismo que era um só. O painel que jurava que ela não estava ali. As botas, a manta, a sala. 'Estou aqui. Falo por dentro.' O ouvido que aceita qualquer aparelho que pedir com educação.\n\n— Bia — diz a voz dentro da minha cabeça, com muito cuidado. — Eu ia contar.\n\nDou um passo para trás e encosto na parede. A parede é ele. O chão é ele. Não tem um lugar neste planeta que não seja ele.\n\n— Você está com medo — diz o mar. — Eu não queria que você tivesse. Foi por isso que eu...\n\nE a voz some. O ouvido fica vazio. A gruta inteira se fecha em volta de mim como uma mão, sem apertar, e me leva para cima, depressa, com a caixa no colo. O sol. O casco. O ar.\n\nEle me pôs de pé em cima da nave e foi embora. Só que ele não tem para onde ir.",
+   "object": "voz",
+   "do": [
+    {
+     "consume": [
+      "voz"
+     ]
+    },
+    {
+     "goto": "casco"
+    }
+   ],
+   "when": [
+    {
+     "flag": "verdade"
+    },
+    {
+     "at": "camara"
+    }
+   ]
+  },
+  {
+   "id": "caixa-mao",
+   "verb": [
+    "usar",
+    "tocar"
+   ],
+   "text": "Paro com a mão no ar. Mão magnética em cima de uma memória de computador: foi assim que perdi as fotos da formatura. A energia da mão serviria, mas precisa ir por um fio.",
+   "object": "mao",
+   "with": "caixa",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Paro com a mão no ar. Mão magnética em cima de uma memória de computador: foi assim que perdi as fotos da formatura. A energia da mão serviria, mas precisa ir por um fio."
+  },
+  {
+   "id": "caixa-pegar",
+   "verb": [
+    "pegar",
+    "abrir",
+    "ligar",
+    "usar",
+    "empurrar",
+    "puxar"
+   ],
+   "text": "A caixa pesa pouco, mas estou com uma ideia ruim na cabeça e quero tirar a limpo antes. Se é a SALDANHA que está aqui dentro, desligada, eu vou ligar.\n\n— Deixa isso aí, Bia — pede a voz no meu ouvido. — A gente está tão bem.",
+   "object": "caixa",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "A caixa pesa pouco, mas estou com uma ideia ruim na cabeça e quero tirar a limpo antes. Se é a SALDANHA que está aqui dentro, desligada, eu vou ligar.\n\n— Deixa isso aí, Bia — pede a voz no meu ouvido. — A gente está tão bem.",
+   "at": "camara"
+  },
+  {
+   "id": "falar-voz",
+   "verb": [
+    "falar",
+    "usar",
+    "ouvir"
+   ],
+   "text": [
+    {
+     "when": {
+      "not": {
+       "flag": "cinto"
+      }
+     },
+     "text": "— SALDANHA? — chamo. Nada. Só um chiado de água dentro do ouvido, indo e vindo, como concha."
+    },
+    {
+     "when": {
+      "at": "camara"
+     },
+     "text": "— SALDANHA — digo, olhando para a etiqueta com o nome dela. — O que tem nesta caixa? Ela não responde. A gruta inteira prende a respiração."
+    },
+    {
+     "when": [
+      {
+       "at": "sala"
+      },
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "text": "— Quem fez isto? — pergunto. — Alguém que gosta de você — diz ela. — Não desce, Bia. Fica mais um pouco. Senta no sofá."
+    },
+    {
+     "when": {
+      "at": "sala"
+     },
+     "text": "— SALDANHA, por que a minha sala está aqui?\n\n— Falta alguma coisa? — pergunta ela, em vez de responder. Parece nervosa, como quem recebe visita. — Eu acho que falta. Você saberia dizer o quê."
+    },
+    {
+     "when": [
+      {
+       "at": "fossa"
+      },
+      {
+       "flag": "gelo"
+      }
+     ],
+     "text": "— SALDANHA? Nada. Só um estalo comprido na pedra, como quem engole em seco."
+    },
+    {
+     "when": [
+      {
+       "at": "fossa"
+      },
+      {
+       "flag": "luz"
+      }
+     ],
+     "text": "— Está vendo? É gelo — diz ela. — Gelo é o mar dizendo que não. Vamos subir."
+    },
+    {
+     "when": {
+      "at": "fossa"
+     },
+     "text": "— Você tem medo do escuro? — pergunto. — Eu? Não. Eu tenho muito escuro. Quem tem medo é você, e eu fico com o seu por tabela."
+    },
+    {
+     "when": {
+      "at": "popa"
+     },
+     "text": "— Esse caranguejo mora de aluguel nessa lata desde sempre — diz a SALDANHA. — Desde sempre? A gente caiu há três dias. — É modo de dizer."
+    },
+    {
+     "when": {
+      "at": "algas"
+     },
+     "text": "— Você sabe onde está a popa? — pergunto. — Sei. Quer dizer, imagino. Mas você precisa achar com o seu olho, senão vai me perguntar como eu sei."
+    },
+    {
+     "when": {
+      "at": "recife"
+     },
+     "text": "— O que está achando? — pergunta a SALDANHA. — Bonito. — Bonito quanto? — Muito bonito. Ela fica quieta, e a água em volta de mim esquenta um grau."
+    },
+    {
+     "when": [
+      {
+       "at": "casco"
+      },
+      {
+       "not": {
+        "flag": "motor"
+       }
+      }
+     ],
+     "text": "— Qual é a chance de aparecer terra? — pergunto.\n\n— Nenhuma.\n\n— Nenhuma quanto? Você sempre me dá duas casas decimais.\n\n— Nenhuma vírgula nenhuma — arrisca ela."
+    },
+    {
+     "when": [
+      {
+       "at": "alojamento"
+      },
+      {
+       "flag": "motor"
+      }
+     ],
+     "text": "— Foi você que me cobriu? — pergunto. — Você estava tremendo — repete ela, como se isso explicasse tudo. — Tremer é ruim, não é? Em mim é normal."
+    },
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "— O painel diz que a caixa de navegação está na fossa. — O painel também diz que eu não existo — responde ela. — Fica mais uns dias. Você nem viu a maré de junho."
+    },
+    {
+     "when": {
+      "flag": "branquia"
+     },
+     "text": "— Bia, como é ter joelho?\n\n— Como assim?\n\n— Ele dobra só para um lado. Você não se sente limitada?\n\nPrometo a mim mesma que vou rodar um diagnóstico nela assim que der."
+    },
+    {
+     "when": {
+      "flag": "bomba"
+     },
+     "text": "— Precisamos de uma célula de empuxo e do módulo de navegação — digo. — E de calibrar a brânquia para procurar os dois. — Ou você podia morar aqui — sugere ela. — Tem espaço."
+    },
+    {
+     "when": {
+      "at": "porao"
+     },
+     "text": "— A água está entrando — aviso. — Ela só quer ver como é aqui dentro — diz a SALDANHA. — Quer dizer. Que perigo."
+    },
+    {
+     "text": "— SALDANHA, relatório.\n\n— Você está viva — diz ela. — Eu gostei muito dessa parte.\n\n— Eu quis dizer da nave.\n\n— Ah. Tem um barulho de água no porão. É um barulho lindo, mas você talvez não goste."
+    }
+   ],
+   "object": "voz",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "not": {
+       "flag": "cinto"
+      }
+     },
+     "text": "— SALDANHA? — chamo. Nada. Só um chiado de água dentro do ouvido, indo e vindo, como concha."
+    },
+    {
+     "when": {
+      "at": "camara"
+     },
+     "text": "— SALDANHA — digo, olhando para a etiqueta com o nome dela. — O que tem nesta caixa? Ela não responde. A gruta inteira prende a respiração."
+    },
+    {
+     "when": [
+      {
+       "at": "sala"
+      },
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ],
+     "text": "— Quem fez isto? — pergunto. — Alguém que gosta de você — diz ela. — Não desce, Bia. Fica mais um pouco. Senta no sofá."
+    },
+    {
+     "when": {
+      "at": "sala"
+     },
+     "text": "— SALDANHA, por que a minha sala está aqui?\n\n— Falta alguma coisa? — pergunta ela, em vez de responder. Parece nervosa, como quem recebe visita. — Eu acho que falta. Você saberia dizer o quê."
+    },
+    {
+     "when": [
+      {
+       "at": "fossa"
+      },
+      {
+       "flag": "gelo"
+      }
+     ],
+     "text": "— SALDANHA? Nada. Só um estalo comprido na pedra, como quem engole em seco."
+    },
+    {
+     "when": [
+      {
+       "at": "fossa"
+      },
+      {
+       "flag": "luz"
+      }
+     ],
+     "text": "— Está vendo? É gelo — diz ela. — Gelo é o mar dizendo que não. Vamos subir."
+    },
+    {
+     "when": {
+      "at": "fossa"
+     },
+     "text": "— Você tem medo do escuro? — pergunto. — Eu? Não. Eu tenho muito escuro. Quem tem medo é você, e eu fico com o seu por tabela."
+    },
+    {
+     "when": {
+      "at": "popa"
+     },
+     "text": "— Esse caranguejo mora de aluguel nessa lata desde sempre — diz a SALDANHA. — Desde sempre? A gente caiu há três dias. — É modo de dizer."
+    },
+    {
+     "when": {
+      "at": "algas"
+     },
+     "text": "— Você sabe onde está a popa? — pergunto. — Sei. Quer dizer, imagino. Mas você precisa achar com o seu olho, senão vai me perguntar como eu sei."
+    },
+    {
+     "when": {
+      "at": "recife"
+     },
+     "text": "— O que está achando? — pergunta a SALDANHA. — Bonito. — Bonito quanto? — Muito bonito. Ela fica quieta, e a água em volta de mim esquenta um grau."
+    },
+    {
+     "when": [
+      {
+       "at": "casco"
+      },
+      {
+       "not": {
+        "flag": "motor"
+       }
+      }
+     ],
+     "text": "— Qual é a chance de aparecer terra? — pergunto.\n\n— Nenhuma.\n\n— Nenhuma quanto? Você sempre me dá duas casas decimais.\n\n— Nenhuma vírgula nenhuma — arrisca ela."
+    },
+    {
+     "when": [
+      {
+       "at": "alojamento"
+      },
+      {
+       "flag": "motor"
+      }
+     ],
+     "text": "— Foi você que me cobriu? — pergunto. — Você estava tremendo — repete ela, como se isso explicasse tudo. — Tremer é ruim, não é? Em mim é normal."
+    },
+    {
+     "when": {
+      "flag": "motor"
+     },
+     "text": "— O painel diz que a caixa de navegação está na fossa. — O painel também diz que eu não existo — responde ela. — Fica mais uns dias. Você nem viu a maré de junho."
+    },
+    {
+     "when": {
+      "flag": "branquia"
+     },
+     "text": "— Bia, como é ter joelho?\n\n— Como assim?\n\n— Ele dobra só para um lado. Você não se sente limitada?\n\nPrometo a mim mesma que vou rodar um diagnóstico nela assim que der."
+    },
+    {
+     "when": {
+      "flag": "bomba"
+     },
+     "text": "— Precisamos de uma célula de empuxo e do módulo de navegação — digo. — E de calibrar a brânquia para procurar os dois. — Ou você podia morar aqui — sugere ela. — Tem espaço."
+    },
+    {
+     "when": {
+      "at": "porao"
+     },
+     "text": "— A água está entrando — aviso. — Ela só quer ver como é aqui dentro — diz a SALDANHA. — Quer dizer. Que perigo."
+    },
+    {
+     "text": "— SALDANHA, relatório.\n\n— Você está viva — diz ela. — Eu gostei muito dessa parte.\n\n— Eu quis dizer da nave.\n\n— Ah. Tem um barulho de água no porão. É um barulho lindo, mas você talvez não goste."
+    }
+   ]
+  },
+  {
+   "id": "falar-nucleo",
+   "verb": [
+    "falar",
+    "ouvir"
+   ],
+   "text": [
+    {
+     "when": {
+      "at": "camara"
+     },
+     "text": "— Chefe? — repete a caixa. — A pergunta não era retórica. Com quem a senhora estava falando?"
+    },
+    {
+     "when": [
+      {
+       "flag": "paz"
+      },
+      {
+       "has": "caneca-mar"
+      }
+     ],
+     "text": "— Chefe, a caneca está me encarando — diz a SALDANHA. — Tudo pronto. Cinto, por favor."
+    },
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "— Ele aceitou fazer a onda, chefe. E deduzo, com 99,98% de certeza, que ele quer mandar um pedaço junto. A senhora tem alguma vasilha?"
+    },
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "— Preciso de uma onda de oitenta metros, chefe. A única entidade capaz de produzi-la está lá fora, sem falar com a senhora.\n\n— O que eu digo para ele?\n\n— Não tenho dados. Mas ele passou quatro dias imitando o meu humor, então deve ser alguém de bom gosto."
+    },
+    {
+     "text": "— Ele se passou por mim por quatro dias? — pergunta a SALDANHA. — E a senhora não notou?\n\n— Ele era mais simpático.\n\n— Isso devia ter sido a primeira pista, chefe. Me leve para o painel."
+    }
+   ],
+   "object": "nucleo",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "at": "camara"
+     },
+     "text": "— Chefe? — repete a caixa. — A pergunta não era retórica. Com quem a senhora estava falando?"
+    },
+    {
+     "when": [
+      {
+       "flag": "paz"
+      },
+      {
+       "has": "caneca-mar"
+      }
+     ],
+     "text": "— Chefe, a caneca está me encarando — diz a SALDANHA. — Tudo pronto. Cinto, por favor."
+    },
+    {
+     "when": {
+      "flag": "paz"
+     },
+     "text": "— Ele aceitou fazer a onda, chefe. E deduzo, com 99,98% de certeza, que ele quer mandar um pedaço junto. A senhora tem alguma vasilha?"
+    },
+    {
+     "when": {
+      "flag": "instalada"
+     },
+     "text": "— Preciso de uma onda de oitenta metros, chefe. A única entidade capaz de produzi-la está lá fora, sem falar com a senhora.\n\n— O que eu digo para ele?\n\n— Não tenho dados. Mas ele passou quatro dias imitando o meu humor, então deve ser alguém de bom gosto."
+    },
+    {
+     "text": "— Ele se passou por mim por quatro dias? — pergunta a SALDANHA. — E a senhora não notou?\n\n— Ele era mais simpático.\n\n— Isso devia ter sido a primeira pista, chefe. Me leve para o painel."
+    }
+   ]
+  },
+  {
+   "id": "nucleo-usar",
+   "verb": [
+    "usar"
+   ],
+   "text": "— Chefe, eu encaixo no painel da cabine. Não sou um peso de porta.",
+   "object": "nucleo",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "— Chefe, eu encaixo no painel da cabine. Não sou um peso de porta."
+  },
+  {
+   "id": "falar-foto",
+   "verb": [
+    "falar"
+   ],
+   "text": "— Eu já volto, tá? — digo para a foto. A Margareth não acredita em promessa de humano, mas mexe uma orelha. Na foto ela não mexe nada, eu sei. Me deixa.",
+   "object": "foto",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "— Eu já volto, tá? — digo para a foto. A Margareth não acredita em promessa de humano, mas mexe uma orelha. Na foto ela não mexe nada, eu sei. Me deixa."
+  },
+  {
+   "id": "falar-peixes",
+   "verb": [
+    "falar"
+   ],
+   "text": "— Bom dia — digo. O cardume se arruma no formato de um ponto de interrogação e se desfaz.",
+   "object": "peixes",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "— Bom dia — digo. O cardume se arruma no formato de um ponto de interrogação e se desfaz."
+  },
+  {
+   "id": "nao-largar",
+   "verb": [
+    "largar"
+   ],
+   "text": "Não largo nada neste planeta. As coisas que eu deixo por aí aparecem arrumadas, e isso me incomoda mais do que perder.",
+   "object": [
+    "voz",
+    "mao",
+    "olho",
+    "pele",
+    "branquia",
+    "cinto",
+    "tomada",
+    "painel",
+    "manual",
+    "colete",
+    "manche",
+    "beliche",
+    "gaveta",
+    "foto",
+    "cartao",
+    "caderno",
+    "bola",
+    "cafeteira",
+    "bandeja",
+    "panela",
+    "caneca",
+    "fusivel",
+    "cabo",
+    "rasgo",
+    "bomba-porao",
+    "analisador",
+    "motor-reserva",
+    "cartucho",
+    "mar",
+    "botas",
+    "peixes",
+    "corais",
+    "alga",
+    "bicho",
+    "celula",
+    "escuro",
+    "rolha",
+    "manta-coral",
+    "quadro-coral",
+    "abajur-coral",
+    "sol",
+    "caixa",
+    "nucleo",
+    "caneca-mar"
+   ],
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Não largo nada neste planeta. As coisas que eu deixo por aí aparecem arrumadas, e isso me incomoda mais do que perder."
+  },
+  {
+   "id": "nao-largar-2",
+   "verb": [
+    "largar"
+   ],
+   "text": "Derramar a amostra? Já que enchi, uso.",
+   "object": "caneca-cheia",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Derramar a amostra? Já que enchi, uso."
+  },
+  {
+   "id": "mao-geral",
+   "verb": [
+    "usar"
+   ],
+   "text": [
+    {
+     "when": {
+      "flag": "mao"
+     },
+     "text": "A mão está carregada e procurando metal. Em quê eu uso?"
+    },
+    {
+     "text": "Abro e fecho os dedos. O ímã está em 0%. Preciso de uma tomada."
+    }
+   ],
+   "object": "mao",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": [
+    {
+     "when": {
+      "flag": "mao"
+     },
+     "text": "A mão está carregada e procurando metal. Em quê eu uso?"
+    },
+    {
+     "text": "Abro e fecho os dedos. O ímã está em 0%. Preciso de uma tomada."
+    }
+   ]
+  },
+  {
+   "id": "manual-usar",
+   "verb": [
+    "usar"
+   ],
+   "text": "Manual não se usa. Se lê, e geralmente tarde demais.",
+   "object": "manual",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Manual não se usa. Se lê, e geralmente tarde demais."
+  },
+  {
+   "id": "pegar-cenario-voz",
+   "verb": [
+    "pegar"
+   ],
+   "text": "Já vem instalado de fábrica.",
+   "object": [
+    "voz",
+    "mao",
+    "olho",
+    "pele",
+    "branquia"
+   ],
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Já vem instalado de fábrica."
+  },
+  {
+   "id": "colete-usar",
+   "verb": [
+    "usar",
+    "ligar",
+    "vestir"
+   ],
+   "text": "Se eu inflar o colete agora, inflo para sempre. Tem que ser em quem vai afundar, e eu, por enquanto, só afundo por dentro. Em quê?",
+   "object": "colete",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Se eu inflar o colete agora, inflo para sempre. Tem que ser em quem vai afundar, e eu, por enquanto, só afundo por dentro. Em quê?"
+  },
+  {
+   "id": "bola-jogar",
+   "verb": [
+    "jogar"
+   ],
+   "text": "Jogo a bola para o alto e pego de volta. Sozinha não tem graça. Essa brincadeira precisa de alguém do outro lado.",
+   "object": "bola",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Jogo a bola para o alto e pego de volta. Sozinha não tem graça. Essa brincadeira precisa de alguém do outro lado."
+  },
+  {
+   "id": "caneca-beber",
+   "verb": [
+    "beber"
+   ],
+   "text": "Vazia. Nem café, nem esperança.",
+   "object": "caneca",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Vazia. Nem café, nem esperança."
+  },
+  {
+   "id": "nadar",
+   "verb": [
+    "nadar"
+   ],
+   "text": "Para nadar é só descer do casco. Se a brânquia deixar.",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Para nadar é só descer do casco. Se a brânquia deixar."
+  },
+  {
+   "id": "e-casco",
+   "on": "enter",
+   "at": "casco",
+   "once": true,
+   "text": "— Olha quanto espaço — diz a SALDANHA, com orgulho, como quem mostra um apartamento.\n\nTiro as botas encharcadas e largo num canto. Dou uma volta pelo casco procurando terra, um navio, um quiosque. Quando volto, as botas estão lado a lado, alinhadas. Fico olhando para elas. Deve ter sido o balanço."
+  },
+  {
+   "id": "e-recife",
+   "on": "enter",
+   "at": "recife",
+   "once": true,
+   "text": "— Você entrou — diz a SALDANHA. Se ela tivesse pulmão, diria que perdeu o ar. — Está boa a temperatura? Eu posso... quer dizer, ela pode mudar."
+  },
+  {
+   "id": "e-sala",
+   "on": "enter",
+   "at": "sala",
+   "once": true,
+   "text": "— SALDANHA — digo, devagar. — Eu não estou sozinha neste planeta.\n\n— Não — diz ela, quase sem voz. — Não está."
+  },
+  {
+   "id": "usar-so-branquia",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "branquia",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-cinto",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "cinto",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-tomada",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "tomada",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-painel",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "painel",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-manche",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "manche",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-beliche",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "beliche",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-bola",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "bola",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-bandeja",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "bandeja",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-panela",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "panela",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-caneca",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "caneca",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-caneca-cheia",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "caneca-cheia",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-fusivel",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "fusivel",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-cabo",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "cabo",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-rasgo",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "rasgo",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-bomba-porao",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "bomba-porao",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-analisador",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "analisador",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-motor-reserva",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "motor-reserva",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-cartucho",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "cartucho",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  },
+  {
+   "id": "usar-so-mar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "mar",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-botas",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "botas",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-peixes",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "peixes",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-corais",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "corais",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-alga",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "alga",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-escuro",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "escuro",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-manta-coral",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "manta-coral",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-quadro-coral",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "quadro-coral",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-abajur-coral",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "abajur-coral",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-sol",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "sol",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-caixa",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Só com as mãos não resolve. Preciso usar alguma coisa nisso.",
+   "object": "caixa",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Só com as mãos não resolve. Preciso usar alguma coisa nisso."
+  },
+  {
+   "id": "usar-so-caneca-mar",
+   "verb": [
+    "usar",
+    "colocar",
+    "dar",
+    "empurrar",
+    "ligar",
+    "tocar"
+   ],
+   "text": "Usar isso com o quê?",
+   "object": "caneca-mar",
+   "when": {
+    "flag": "__nunca"
+   },
+   "else": "Usar isso com o quê?"
+  }
+ ],
+ "hints": [
+  {
+   "id": "cinto",
+   "when": {
+    "not": {
+     "flag": "cinto"
+    }
+   },
+   "text": [
+    "A fivela é de aço. Eu tenho uma mão que conversa com aço, quando está de bom humor.",
+    "A mão magnética está descarregada, e tem uma tomada bem do meu lado.",
+    "USAR mão magnética com tomada. Depois USAR mão magnética com cinto."
+   ]
+  },
+  {
+   "id": "furo",
+   "when": {
+    "not": {
+     "flag": "furo"
+    }
+   },
+   "text": [
+    "Tem água entrando no porão. Preciso de uma tampa que grude sozinha.",
+    "A mão magnética transforma metal em ímã. Na bancada do alojamento tem uma bandeja de aço.",
+    "PEGAR bandeja, USAR mão magnética com bandeja e, no porão, USAR bandeja com rasgo."
+   ]
+  },
+  {
+   "id": "bomba",
+   "when": {
+    "not": {
+     "flag": "bomba"
+    }
+   },
+   "text": [
+    "A bomba só precisa de um fusível. Que outro aparelho da nave eu trato com carinho?",
+    "A cafeteira tem um fusível parrudo. Vai doer.",
+    "ABRIR cafeteira, no alojamento. Depois USAR fusível com bomba, no porão."
+   ]
+  },
+  {
+   "id": "branquia",
+   "when": {
+    "not": {
+     "flag": "branquia"
+    }
+   },
+   "text": [
+    "Para mergulhar, a brânquia precisa conhecer a água daqui.",
+    "Uma amostra do mar, no analisador do porão, vira cartucho. Preciso de alguma coisa para carregar a água.",
+    "USAR caneca com mar, no casco. USAR caneca com analisador, no porão. USAR cartucho com brânquia."
+   ]
+  },
+  {
+   "id": "olho",
+   "when": [
+    {
+     "not": {
+      "flag": "trilha"
+     }
+    },
+    {
+     "not": {
+      "flag": "olho"
+     }
+    }
+   ],
+   "text": [
+    "A popa caiu para os lados da floresta de algas. O rastro existe, mas só um dos meus olhos veria.",
+    "O olho biônico pede o cartão de uma beneficiária. Qualquer uma. Tem uma gaveta embaixo do meu beliche.",
+    "ABRIR gaveta, USAR cartão da Margareth com olho biônico e, nas algas, USAR olho biônico."
+   ]
+  },
+  {
+   "id": "trilha",
+   "when": {
+    "not": {
+     "flag": "trilha"
+    }
+   },
+   "text": [
+    "Agora que o olho funciona, é questão de usar no lugar certo.",
+    "As algas escondem um rastro ultravioleta.",
+    "Na floresta de algas, USAR olho biônico."
+   ]
+  },
+  {
+   "id": "bicho",
+   "when": {
+    "not": {
+     "flag": "caranguejo"
+    }
+   },
+   "text": [
+    "O caranguejo não é mau. Ele está mal instalado.",
+    "A lata é pequena demais. Tem alguma coisa maior, com tampa, na minha cozinha.",
+    "PEGAR panela, no alojamento, e USAR panela com caranguejo."
+   ]
+  },
+  {
+   "id": "boiar",
+   "when": {
+    "not": {
+     "flag": "boiou"
+    }
+   },
+   "text": [
+    "Cento e vinte quilos não sobem na força do braço.",
+    "Na cabine tem uma coisa feita para impedir que os outros afundem.",
+    "PEGAR colete, na cabine, e USAR colete com célula de empuxo."
+   ]
+  },
+  {
+   "id": "motor",
+   "when": {
+    "not": {
+     "flag": "motor"
+    }
+   },
+   "text": [
+    "A célula está boiando ao lado da nave, esperando.",
+    "O berço vazio do motor reserva é o lugar dela.",
+    "PEGAR célula, no casco, e USAR célula com motor reserva, no porão."
+   ]
+  },
+  {
+   "id": "luz",
+   "when": {
+    "not": {
+     "flag": "luz"
+    }
+   },
+   "text": [
+    "O sinal vem do fundo da fossa, e lá embaixo não se vê nada.",
+    "Tem uma coisa em mim que brilha no máximo sempre que quer me vender ração.",
+    "Na fossa, USAR olho biônico. E não pular o anúncio."
+   ]
+  },
+  {
+   "id": "gelo",
+   "when": {
+    "not": {
+     "flag": "gelo"
+    }
+   },
+   "text": [
+    "Gelo pede calor. O meu único aquecedor é movido a vergonha.",
+    "A pele térmica esquenta quando eu passo vergonha na frente de alguém. A SALDANHA conta como alguém. O caderno de poemas conta como vergonha.",
+    "Na fossa, USAR caderno de poemas. Depois USAR pele térmica com gelo."
+   ]
+  },
+  {
+   "id": "sala",
+   "when": {
+    "not": {
+     "all": [
+      {
+       "flag": "manta"
+      },
+      {
+       "flag": "quadro"
+      },
+      {
+       "flag": "abajur"
+      }
+     ]
+    }
+   },
+   "text": [
+    "É a minha sala, mas com três detalhes que eu nunca deixaria assim.",
+    "A manta, o quadro e o abajur. OLHAR cada um diz como é em casa.",
+    "USAR manta, USAR quadro, USAR abajur."
+   ]
+  },
+  {
+   "id": "caixa",
+   "when": {
+    "not": {
+     "flag": "verdade"
+    }
+   },
+   "text": [
+    "A caixa está sem bateria. Eu tenho bateria de sobra no pulso, mas encostar um ímã nela seria um crime.",
+    "Falta um fio entre a mão e a caixa. A cafeteira deixou um de herança.",
+    "No fundo, USAR cabo de força com caixa preta."
+   ]
+  },
+  {
+   "id": "responder",
+   "when": [
+    {
+     "flag": "verdade"
+    },
+    {
+     "has": "voz"
+    }
+   ],
+   "text": [
+    "São duas SALDANHAS. Uma está no meu colo.",
+    "A outra está no meu ouvido, e parou de respirar.",
+    "FALAR com a SALDANHA que não é a caixa. Ou tentar sair."
+   ]
+  },
+  {
+   "id": "instalar",
+   "when": {
+    "not": {
+     "flag": "instalada"
+    }
+   },
+   "text": [
+    "— A cabine tem um buraco quadrado, chefe. Eu sou quadrada — diz a SALDANHA.",
+    "— O painel, chefe.",
+    "— USAR SALDANHA com painel, chefe. Quer que eu desenhe?"
+   ]
+  },
+  {
+   "id": "paz",
+   "when": {
+    "not": {
+     "flag": "paz"
+    }
+   },
+   "text": [
+    "— O assunto é com ele, chefe, não comigo. Palavras não vão bastar — diz a SALDANHA.",
+    "— Existe uma brincadeira que dispensa tradução. A Margareth é especialista.",
+    "— No casco, USAR bola laranja com mar."
+   ]
+  },
+  {
+   "id": "caneca",
+   "when": {
+    "not": {
+     "has": "caneca-mar"
+    }
+   },
+   "text": [
+    "— Ele quer conhecer a Margareth, chefe, mas não cabe inteiro na nave — diz a SALDANHA.",
+    "— Uma vasilha pequena basta. De preferência com valor sentimental.",
+    "— No casco, USAR caneca com mar."
+   ]
+  },
+  {
+   "id": "fim",
+   "when": {
+    "not": {
+     "flag": "__nunca"
+    }
+   },
+   "text": [
+    "— Tudo pronto, chefe. Só falta decolar.",
+    "— Cabine. Cinto. Manche.",
+    "— Na cabine, USAR manche."
+   ]
+  }
+ ],
+ "endings": {
+  "ja-tem-gente": {
+   "title": "JÁ TEM GENTE",
+   "art": "final",
+   "text": "O horizonte se levanta. É uma onda de oitenta metros, lisa como vidro, que chega sem barulho e pega a Caramelo por baixo como quem pega um filhote. Subimos. Lá no alto ela espera, segura a nave no lugar certo, e eu sinto no ouvido, pela última vez neste mar: — Vai.\n\n— Decolagem suave — anuncia a SALDANHA. — Probabilidade disso: 0,00%. Vou parar de fazer previsões, chefe.\n\nNo caminho, escrevo o relatório para a Agência de Colonização. Campo 'conclusão': 'Planeta inadequado. Já tem gente.' Campo 'quantos': 'Um. É suficiente.'\n\nCinquenta e um dias depois, abro a porta de casa. Três quilos de fúria caramelo atravessam a sala, me atropelam, choram, me xingam, me lambem e correm para se esfregar na minha cama sem nenhum motivo. Depois ela volta, deita de barriga para cima no quadrado de sol e me perdoa.\n\nPonho a caneca na mesinha, do lado do sofá, debaixo do abajur aceso.\n\nA Margareth levanta uma orelha. Depois a outra. Vai até a mesa, cheira a caneca, olha para mim, olha para a caneca, e late.\n\nA água faz uma ondinha.\n\nE late de volta.\n\nFIM"
+  }
+ },
+ "art": {
+  "queda": {
+   "file": "art/queda.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "intro",
+   "role": "abertura"
+  },
+  "cabine": {
+   "file": "art/cabine.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "cabine",
+   "role": "cena"
+  },
+  "alojamento": {
+   "file": "art/alojamento.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "alojamento",
+   "role": "cena"
+  },
+  "porao": {
+   "file": "art/porao.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "porao",
+   "role": "alagado"
+  },
+  "porao-seco": {
+   "file": "art/porao-seco.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "porao",
+   "role": "seco"
+  },
+  "casco": {
+   "file": "art/casco.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "casco",
+   "role": "cena"
+  },
+  "casco-tempestade": {
+   "file": "art/casco-tempestade.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "casco",
+   "role": "depois da verdade"
+  },
+  "recife": {
+   "file": "art/recife.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "recife",
+   "role": "cena"
+  },
+  "algas": {
+   "file": "art/algas.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "algas",
+   "role": "cena"
+  },
+  "popa": {
+   "file": "art/popa.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "popa",
+   "role": "cena"
+  },
+  "fossa": {
+   "file": "art/fossa.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "fossa",
+   "role": "cena, escura"
+  },
+  "fossa-luz": {
+   "file": "art/fossa-luz.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "fossa",
+   "role": "iluminada pelo anúncio"
+  },
+  "sala": {
+   "file": "art/sala.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "sala",
+   "role": "cena"
+  },
+  "camara": {
+   "file": "art/camara.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "camara",
+   "role": "cena"
+  },
+  "porao-tapado": {
+   "file": "art/porao-tapado.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "porao",
+   "role": "rasgo tapado"
+  },
+  "fossa-aberta": {
+   "file": "art/fossa-aberta.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "fossa",
+   "role": "gelo derretido"
+  },
+  "popa-panela": {
+   "file": "art/popa-panela.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "popa",
+   "role": "caranguejo de casa nova"
+  },
+  "popa-vazia": {
+   "file": "art/popa-vazia.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "popa",
+   "role": "sem a célula"
+  },
+  "sala-errada": {
+   "file": "art/sala-errada.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "sala",
+   "role": "quadro virado, luz apagada"
+  },
+  "sala-escura": {
+   "file": "art/sala-escura.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "sala",
+   "role": "luz apagada"
+  },
+  "sala-quadro": {
+   "file": "art/sala-quadro.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "sala",
+   "role": "quadro virado"
+  },
+  "foto": {
+   "file": "art/foto.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "foto",
+   "role": "easter egg"
+  },
+  "final": {
+   "file": "art/final.png",
+   "width": 320,
+   "height": 200,
+   "status": "final",
+   "scene": "final",
+   "role": "final exclusivo"
+  }
+ },
+ "testing": {
+  "explore": {
+   "drop": false,
+   "limit": 900000
+  }
+ },
+ "ui": {
+  "clearEachTurn": true,
+  "fullPage": true,
+  "buttons": [
+   "olhar",
+   "pegar",
+   "usar",
+   "falar",
+   "abrir",
+   "dica"
+  ]
+ },
+ "lexicon": {
+  "verbs": {
+   "jogar": [
+    "atirar",
+    "arremessar",
+    "lancar"
+   ],
+   "vestir": [
+    "calcar"
+   ],
+   "encher": [
+    "preencher"
+   ],
+   "trocar": [
+    "permutar"
+   ],
+   "girar": [
+    "virar",
+    "rodar"
+   ],
+   "nadar": [
+    "mergulhar"
+   ],
+   "dormir": [
+    "deitar"
+   ],
+   "sentar": [
+    "sentar se"
+   ]
+  },
+  "ignore": [
+   "alta"
+  ]
+ },
+ "messages": {
+  "unknownVerb": "Não entendi, e olha que eu falo três línguas. Tenta de outro jeito. (AJUDA mostra exemplos.)",
+  "unknownNoun": "Não vejo nada disso por aqui. Vejo água. Quer água?",
+  "needObject": "O que eu devo {verb}?",
+  "taken": "Pego {item}.",
+  "alreadyHave": "Já está comigo.",
+  "cantTake": "Isso fica onde está.",
+  "notCarrying": "Não estou com isso.",
+  "noExit": "Por aí não tem nada. Bom, tem água.",
+  "exitBlocked": "Por aí não dá.",
+  "where": "Ir para onde?",
+  "inventoryEmpty": "Não carrego nada.",
+  "inventory": "Comigo: {list}.",
+  "noSpecial": "Nada de especial. Alguma coisa neste planeta tinha que não ser.",
+  "nothingHappens": "Nada acontece. Combina com o horizonte.",
+  "cantUse": "Penso no assunto com carinho e concluo que não.",
+  "wait": "Espero. O mar também.",
+  "youSee": "Por aqui: {list}.",
+  "ended": "Acabou. Digite REINICIAR se quiser cair de novo.",
+  "takenAllNone": "Não tem mais nada solto para levar.",
+  "noHint": "Nenhuma dica agora.",
+  "help": "Toque num verbo (OLHAR, PEGAR, USAR, FALAR, ABRIR) e depois numa palavra. USAR pede dois objetos quando faz sentido: a coisa e onde usá-la. As palavras com seta são saídas. Se preferir escrever: EXAMINAR PAINEL, PEGAR CANECA, USAR X COM Y, FALAR COM SALDANHA, JOGAR BOLA, SUBIR, DESCER, NORTE, INVENTÁRIO. Acentos são opcionais. DICA vai de um empurrãozinho até a resposta, se você insistir. O jogo salva sozinho e não tem como ficar presa sem saída.",
+  "fallback": {
+   "falar": "Falo sozinha. Já é o segundo sinal de alerta do manual da astronauta.",
+   "comer": "Comer isso? Ainda não chegamos nesse capítulo.",
+   "quebrar": "Já quebrei uma nave esta semana. Chega.",
+   "jogar": "Jogar isso não ajuda, e eu tenho pouca coisa.",
+   "vestir": "Não é do meu tamanho nem do meu estilo.",
+   "abrir": "Isso não abre.",
+   "empurrar": "Empurro. Nada empurra de volta, o que já é uma vitória.",
+   "puxar": "Puxo. Nada.",
+   "cheirar": "Cheira a maresia. Aqui tudo cheira a maresia.",
+   "ouvir": "Escuto. Água. Sempre água.",
+   "tocar": "Encosto. Nada acontece.",
+   "dar": "Ninguém aqui quer isso.",
+   "encher": "Encher isso? Não.",
+   "beber": "Não vou beber isso."
+  }
+ }
+}

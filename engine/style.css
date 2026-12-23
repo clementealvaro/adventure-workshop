@@ -54,6 +54,7 @@ body { display: flex; justify-content: center; align-items: stretch; padding: 3v
 #pad { border-top: 2px solid var(--desk); padding: 8px 20px 0; display: flex; flex-direction: column; gap: 6px; }
 #pad[hidden] { display: none; }
 #pad.wait { opacity: 0.35; }
+#pad.away { display: none; } /* ui.fullPage: durante o [MAIS] o texto usa a tela toda */
 #verbs, #things { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 #pad button {
   font: inherit; font-size: 0.9em; cursor: pointer; padding: 1px 10px;
@@ -68,7 +69,7 @@ body { display: flex; justify-content: center; align-items: stretch; padding: 3v
 #things button.on { background: var(--echo); color: #000; }
 #things .sep { width: 100%; height: 0; }
 #cmd input::placeholder { color: var(--echo); opacity: 0.8; }
-@media (max-width: 600px) { #screen { font-size: 15px; } body { padding: 0; } #frame, #log, #pad { padding-left: 10px; padding-right: 10px; } }
+@media (max-width: 600px) { #screen { font-size: 15px; } body { padding: 0; } #frame, #log, #pad { padding-left: 10px; padding-right: 10px; } #pad:not([hidden]) { gap: 4px; } }
 
 /* Tema "livro": prancha de livro ilustrado ucraniano do início do século XX.
    Papel creme, tinta de nanquim, vermelho desbotado e verde-musgo. */
@@ -176,3 +177,5 @@ body.curtain #pad { visibility: hidden; }
   .theme-livro.no-input #screen { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 }
 @media (max-width: 600px) { .theme-livro #title { text-align: left; } .theme-livro #langs { top: 8px; right: 14px; } }
+/* Celular estreito, tema Amiga: linhas de objetos mais juntas, para sobrar texto. */
+@media (max-width: 600px) { body:not(.theme-livro) #things { gap: 2px 6px; } body:not(.theme-livro) #pad button { line-height: 1.6; padding-left: 8px; padding-right: 8px; } body:not(.theme-livro) #things button { padding: 0 3px; } }
